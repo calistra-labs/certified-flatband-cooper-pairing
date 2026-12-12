@@ -9,6 +9,17 @@
  pdfauthor={Chance Kremer},bookmarksnumbered=true}
 \begin{document}
 \fi
+% Link to the article in the combined edition. Check the standalone
+% number against the article label on every resolved combined build.
+\newcommand{\mainref}[2]{%
+  \ifdefined\FullEdition
+    \ifnum\getrefnumber{#1}>0\relax
+      \ifnum\getrefnumber{#1}=#2\relax\else
+        \PackageError{Supplement}{Stale article number for #1}{Update the standalone number in the supplement.}%
+      \fi
+    \fi
+    \ref{#1}%
+  \else#2\fi}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}Two-hole binding on an infinite Hubbard strip \quad Supplement}
 \thispagestyle{plain}
 \begin{center}

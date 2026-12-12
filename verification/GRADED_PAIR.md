@@ -497,8 +497,8 @@ and annihilates the other inputs. All more distant terms of length one
 annihilate all three inputs.
 
 An A term has zero expectation on each of the three individual
-vectors. A cross term between arms would require both outer rings
-in the support and hence an interior mark. A center-to-arm element
+vectors. On the line, a cross term between arms would require both
+outer rings in the support and hence an interior mark. A center-to-arm element
 requires the mark to be at the designated end and the support to
 extend towards that arm. This gives at most one placement per length
 on that side. The odd piece of the length-two primary flips the
@@ -546,6 +546,14 @@ works by the same inequalities. Thus each positive error displayed
 inside the maximum costs at most its stated coefficient times
 $\lambda^2$, and the gain has at least its stated magnitude times
 $\lambda^2$. The maximum covers zero coupling as well.
+
+For the periodic trial with $L\ge5$, each arm has a different parity
+on both $1$ and $L-1$. A proper arc avoiding the mark $0$ can connect
+them only if it contains both sites, so it must be $\{1,\ldots,L-1\}$.
+Its bond length is $L-2$. The total norm on this one arc is at most
+$(A+O)/W_{L-2}=(A+O)/((L-1)x^{L-2})$. This bounds its extra cross
+term after normalization since $2ab\le a^2+b^2$ for the two arm norms.
+This error and the first-wrap bound $(A+B)x^{1-L}$ vanish separately.
 
 ## Why adjusting these estimates cannot reach one tenth
 

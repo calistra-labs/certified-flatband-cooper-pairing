@@ -1,9 +1,11 @@
 # Certified two-hole binding on an infinite repulsive Hubbard strip
 
 **Chance Kremer** · Calistra Labs · [contact@calistra.org](mailto:contact@calistra.org)  
-12 December 2026 · Preprint v1.0.0
+12 December 2026 · Preprint v1.0.1
 
-[Read the complete paper (76 pages)](https://github.com/calistra-labs/certified-flatband-cooper-pairing/releases/download/v1.0.0/Certified-two-hole-binding-Hubbard-strip.pdf) · [Download the release](https://github.com/calistra-labs/certified-flatband-cooper-pairing/releases/tag/v1.0.0) · [Citation](CITATION.cff)
+[Read the complete paper (76 pages)](https://github.com/calistra-labs/certified-flatband-cooper-pairing/releases/download/v1.0.1/Certified-two-hole-binding-Hubbard-strip.pdf) · [Download the release](https://github.com/calistra-labs/certified-flatband-cooper-pairing/releases/tag/v1.0.1) · [Citation](CITATION.cff)
+
+Version 1.0.1 corrects two signs in Supplement §13.5 and three references to the article. It also spells out the winning-block gaps in §4 and the complementary arc in §12.7. The certified bounds are unchanged.
 
 ## What is proved
 
@@ -23,7 +25,7 @@ At $t_d/t=1/2$ periodic systems of 8, 12 and 16 sites bind. A ring-singlet remov
 |---|---|---|
 | What holds uniformly in length? | Supplement §11, Tables 1–5 | [Table checks](verification/weak-hopping-replay.md) and [recorded output](verification/results/thermodynamic-limit-binding.txt) |
 | How does the estimate reach 0.073? | Supplement §12 | [Charge at a cut and the dressed pair](verification/GRADED_PAIR.md), [vacuum response](verification/VACUUM_RESPONSE.md) and [end charge](verification/END_CHARGE_BINDING.md) |
-| Which removals have a positive energy floor at half strength? | Supplement §§10, 13 | [Physical and dressed removals](verification/CHARGE_DRESSINGS.md) and [companion note](https://github.com/calistra-labs/certified-flatband-cooper-pairing/releases/download/v1.0.0/Reflected-removal.pdf) |
+| Which removals have a positive energy floor at half strength? | Supplement §§10, 13 | [Physical and dressed removals](verification/CHARGE_DRESSINGS.md) and [companion note](https://github.com/calistra-labs/certified-flatband-cooper-pairing/releases/download/v1.0.1/Reflected-removal.pdf) |
 | What did the open-strip simulations measure? | Supplement §14 | [Continuous FP64 results](verification/OPEN_STRIP_RESULTS.md) at 32, 48 and 64 rings. The choice of initial state affects the result. |
 | How are the finite-size certificates organized? | Supplement §§1–8 | [Certificate summary](certificates.json) and [file formats](verification/FORMATS.md) |
 
@@ -40,6 +42,8 @@ perl verification/check-weak-hopping-tables.pl \
 ```
 
 This exact rational comparison checks the 18 rows, four closed rectangles, 26 rounded inputs and five recorded matrix endpoints. It compares tables with the transcript. The original matrices and interval computations are separate steps.
+
+Run `perl verification/check-supplement.pl` to check the six signed identities in §13.5 and the two pole-weight bounds in §4. The script compares both TeX tables with the verifier output and uses exact rational arithmetic to prove the two strict inequalities.
 
 ## Build the paper
 
@@ -60,8 +64,8 @@ The [C11 checker](csdp1_c11_verifier.c) tests supplied finite matrix archives. T
 
 ## Version and checksums
 
-The [GitHub release manifest](https://github.com/calistra-labs/certified-flatband-cooper-pairing/releases/download/v1.0.0/SHA256SUMS.txt) covers its six assets. The Zenodo deposit has a separate manifest for its combined PDF, arXiv source and verification pack. The PDF and arXiv source match the GitHub release byte for byte. The deposit's pack uses updated citation and replay instructions and replaces internal machine names and filesystem paths with portable labels. The mathematical results are unchanged.
+The [GitHub release manifest](https://github.com/calistra-labs/certified-flatband-cooper-pairing/releases/download/v1.0.1/SHA256SUMS.txt) covers its six assets. The Zenodo deposit has a separate manifest for its combined PDF, arXiv source and verification pack. The PDF, arXiv source and verification pack are byte-identical across the two sets. Machine names and scratch paths in copied transcripts use portable labels.
 
-Zenodo has reserved `10.5281/zenodo.25124466` for the preprint. Use the [versioned GitHub release](https://github.com/calistra-labs/certified-flatband-cooper-pairing/releases/tag/v1.0.0) until the DOI is registered.
+Zenodo has reserved `10.5281/zenodo.25124466` for the preprint. Use the [versioned GitHub release](https://github.com/calistra-labs/certified-flatband-cooper-pairing/releases/tag/v1.0.1) until the DOI is registered.
 
 The accompanying software and scripts use the [MIT license](LICENSE).

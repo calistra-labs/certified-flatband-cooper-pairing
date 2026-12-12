@@ -7,7 +7,7 @@ authors:
     given-names: Chance
     affiliation: Calistra Labs
     email: contact@calistra.org
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-12"
 license: MIT
 repository-code: "https://github.com/calistra-labs/certified-flatband-cooper-pairing"
@@ -20,8 +20,8 @@ preferred-citation:
       affiliation: Calistra Labs
   year: 2026
   month: 12
-  notes: "Preprint, version 1.0.0"
-  url: "https://github.com/calistra-labs/certified-flatband-cooper-pairing/releases/tag/v1.0.0"
+  notes: "Preprint, version 1.0.1"
+  url: "https://github.com/calistra-labs/certified-flatband-cooper-pairing/releases/tag/v1.0.1"
 keywords:
   - Hubbard model
   - Cooper pairing

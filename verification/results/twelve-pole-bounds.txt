@@ -1,0 +1,13 @@
+N=12 ground_energy/t=[-9.3204825663,-9.3204825624] masks=63
+N=11 ground_energy/t=[-9.6129426167,-9.6129426143] masks=31,47,55,59,61,62
+N=10 ground_energy/t=[-9.9280681404,-9.9280681385] masks=15,51,60
+binding/t=[-0.0226654780,-0.0226654677] gap_above_3_pair_states/t>=0.01205251
+single0 pole_weight=[0.48133993,0.48310439] integrated_weight=[0.49947293,0.50052735] pole_fraction=[0.96166560,0.96722836]
+single1 pole_weight=[0.48133993,0.48310439] integrated_weight=[0.49947293,0.50052735] pole_fraction=[0.96166560,0.96722836]
+single2 pole_weight=[0.48133993,0.48310439] integrated_weight=[0.49947293,0.50052735] pole_fraction=[0.96166560,0.96722836]
+single3 pole_weight=[0.48133993,0.48310439] integrated_weight=[0.49947293,0.50052735] pole_fraction=[0.96166560,0.96722836]
+single4 pole_weight=[0.48133993,0.48310439] integrated_weight=[0.49947293,0.50052735] pole_fraction=[0.96166560,0.96722836]
+single5 pole_weight=[0.48133993,0.48310439] integrated_weight=[0.49947293,0.50052735] pole_fraction=[0.96166560,0.96722836]
+ring0 pole_weight=[0.90218992,0.90447703] integrated_weight=[0.92744552,0.92888213] pole_fraction=[0.97126416,0.97523468] holes_on_marked_ring=[1.9917358,1.9953967]
+ring1 pole_weight=[0.90218992,0.90447703] integrated_weight=[0.92744552,0.92888213] pole_fraction=[0.97126416,0.97523468] holes_on_marked_ring=[1.9917358,1.9953967]
+ring2 pole_weight=[0.90218992,0.90447703] integrated_weight=[0.92744552,0.92888213] pole_fraction=[0.97126416,0.97523468] holes_on_marked_ring=[1.9917358,1.9953967]

@@ -507,8 +507,20 @@ The gain exceeds $0.00098304985$ and the net excess is below
 $0.001944896902$. The outward comparison gives
 $m_2\le0.870678470743$. The inverse rotation of the local trial
 gives the same bound in the physical representation by
-Lemma~\ref{lem:thermo-thresholds}. The periodic trial has the
-same limiting estimate since the wrap error vanishes.
+Lemma~\ref{lem:thermo-thresholds}.
+
+On a cycle with $L\ge5$, an operator missing ring $0$ can connect
+the arms only if its support meets both $1$ and $L-1$, where the arm
+parities differ. The only proper arc avoiding $0$ that does so is
+$\{1,\ldots,L-1\}$. Its bond length is $L-2$. The sum of the norms
+on this one arc is at most
+\[
+ \frac{A+O}{W_{L-2}}=\frac{A+O}{(L-1)x^{L-2}} .
+\]
+For arm norms $a,b$ in the normalized trial, the extra cross term
+costs at most this bound times $2ab\le a^2+b^2\le1$.
+Since $x>1$, this error and the separate first-wrap bound
+$(A+B)x^{1-L}$ both vanish in the periodic limit.
 Subtracting $2\mu$ proves both claims of
 Theorem~\ref{th:graded-pair} by \eqref{eq:thermo-dd-cancel}.
 \hfill$\square$

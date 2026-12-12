@@ -253,20 +253,20 @@ The reflected \emph{sum} for $d$ is therefore the physical
  \ \ge\ \gamma_*\|f\|_2^2,\qquad \gamma_*=3\cdot2^{-21}.
 \end{equation}
 
-For completeness, on bond $i,i+1$ a summand uses the operator
-$f_i O_i+f_{i+1}O_{i+1}$ with even endpoint matrices.
-Label up annihilation, up creation, down annihilation and down
-creation by $0,1,2,3$ in that order. Two jumps $u_1,u_2$ on
-$i-1,i$ give $\{u_2,[u_1,O_i]\}=\pm1$ and remove the other
-endpoint. The local identities give the following triples
-$(\text{bond label},u_1,u_2)$ with the sign indicated.
+On the bond $\{i,i+1\}$ a summand uses $f_i O_i+f_{i+1}O_{i+1}$
+with even endpoint matrices. Label up annihilation, up creation,
+down annihilation and down creation by $0,1,2,3$, respectively.
+Both jumps $u_1,u_2$ act on the single preceding bond $\{i-1,i\}$.
+Thus $[u_1,O_{i+1}]=0$. The table gives the sign of
+$\{u_2,[u_1,O_i]\}=\pm I$ for each triple
+$(\text{gradient label},u_1,u_2)$.
 \begin{center}
 \begin{tabular}{@{}lccc@{}}
 \toprule
 Spin of $d$ & First channel & Second channel & Third channel\\
 \midrule
 Up   & $-(1,2,3)$ & $+(2,1,3)$ & $-(3,1,2)$\\
-Down & $+(0,1,3)$ & $-(1,0,3)$ & $-(3,0,1)$\\
+Down & $-(0,1,3)$ & $+(1,0,3)$ & $-(3,0,1)$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -274,8 +274,8 @@ On $[0,w]$ and $[w,2w]$, $w=3/64$, synthesize an undifferentiated
 jump in each bin. For the Gram matrices $G$ of $e^{\pm sr}$ the
 interval checks give $M'G-\mathbf1\mathbf1^{\mathsf T}\succ0$
 for $M'=86$ and $600$, respectively. The four placements in
-the two histories implement the two brackets. With three incident
-bonds, each channel contributes at least
+the two histories implement the two brackets. Exactly three bonds
+meet $\{i-1,i\}$. Since each sign has square one, each channel contributes at least
 $e^{-48w}|f_i|^2/(4\cdot86\cdot600)\ge 2^{-21}|f_i|^2$.
 Summing proves \eqref{eq:twojump}. The local identities, interval
 comparisons and sign and Gram controls are recorded in

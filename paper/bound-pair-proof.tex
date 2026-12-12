@@ -37,4 +37,22 @@ The lower endpoint follows by taking the expectation of $(H-E_0)(H-\ell)\succeq0
 For a pair transition the integer contraction uses $\sqrt2\,\Delta_y$. Its normalized amplitude differs from the exact amplitude by at most $\delta_M+\delta_{M-2}$ because $\|\Delta_y\|=1$. The total removal amplitude has error at most $\delta_M$. Bounding numerator and denominator separately gives $Z/W$. In the $N$-particle sector the spectrum of $N_y$ lies in $[0,\min(8,N)]$. Subtracting the midpoint bounds the error in its expectation by $\min(8,N)\delta_N$. In the independent eight-site site basis we project onto both lowest six-particle eigenvectors before evaluating local observables. The pole projector has off-diagonal entry below $10^{-14}$ and gives $Z/W=0.9793656291$ on either ring.
 
 \paragraph{An open neighborhood of the bound pole.}
-Keep $t$ fixed. Put $\epsilon_2=4|\delta u|+8|\delta v|$ and $\epsilon_3=6|\delta u|+16|\delta v|$. In each of the three sectors considered these bound $\|\delta H/t\|$. At three rings the positive one-body inter-ring hopping eigenvalues sum to eight per spin. Weyl's inequality changes the binding difference by at most $4\epsilon_L$ and a separating gap by at most $2\epsilon_L$. At $\epsilon_L\le10^{-3}$ the same ground sectors therefore persist, and translation still makes them degenerate. Within a winning block of unperturbed gap $g$, projecting the perturbed eigenvalue equation onto the excited subspace gives vector change at most $\sqrt2\,\epsilon_L/(g-\epsilon_L)$. Applying this to both ends of the transition and the lower bounds in Table~2 of the main text gives $Z>0.70$ on each strip throughout this region.
+Keep $t$ fixed. Put $\epsilon_2=4|\delta u|+8|\delta v|$ and $\epsilon_3=6|\delta u|+16|\delta v|$. In each of the three sectors considered these bound $\|\delta H/t\|$. At three rings the positive one-body inter-ring hopping eigenvalues sum to eight per spin. Weyl's inequality changes the binding difference by at most $4\epsilon_L$ and a separating gap by at most $2\epsilon_L$. At $\epsilon_L\le10^{-3}$ the same ground sectors therefore persist, and translation still makes them degenerate. Within a winning block of unperturbed gap $g$, projecting the perturbed eigenvalue equation onto the excited subspace gives vector change at most $\sqrt2\,\epsilon_L/(g-\epsilon_L)$.
+
+Let $\underline Z_0$ be the lower endpoint for $Z$ in Table~\mainref{tab:pole}{3} of the main text.
+The perturbation preserves each parity block, so the relevant gaps are those \emph{within} the winning blocks. For $M=8,12$, use the half-filled cutoffs $-49/8,-593/64$ and pair cutoffs $-6945/1024,-631/64$, respectively. The twelve-site full-sector bound $0.0120525$ allows competing blocks.
+With $\overline E_N\ge E_N/t$, choose $\underline g_N\le\ell_N-\overline E_N$.
+Applying the vector estimate at both ends and using $\|\Delta_y\|=1$ yields
+\[
+ \sqrt{Z(\delta u,\delta v)}\ \ge\ \sqrt{\underline Z_0}
+ -\sqrt2\,\epsilon_L\left(\frac{1}{\underline g_M-\epsilon_L}
+                       +\frac{1}{\underline g_{M-2}-\epsilon_L}\right).
+\]
+The right side is positive and smallest at $\epsilon_L=10^{-3}$. Squaring gives $Z>0.70$ on both strips.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$M$ & $\overline E_M$ & $\overline E_{M-2}$ & $\underline g_M$ & $\underline g_{M-2}$ & $Z$ lower bound\\\midrule
+8  & $-6.1820949$ & $-6.7982386$ & $0.057094$ & $0.016012$ & $0.7028$\\
+12 & $-9.3204825$ & $-9.9280681$ & $0.054857$ & $0.068693$ & $0.8148$\\\bottomrule
+\end{tabular}
+\end{center}
