@@ -21,7 +21,8 @@ preferred-citation:
   year: 2026
   month: 12
   notes: "Preprint, version 1.0.1"
-  url: "https://github.com/calistra-labs/certified-flatband-cooper-pairing/releases/tag/v1.0.1"
+  doi: "10.5281/zenodo.25124466"
+  url: "https://zenodo.org/records/25124466"
 keywords:
   - Hubbard model
   - Cooper pairing

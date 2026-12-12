@@ -3,7 +3,7 @@
 **Chance Kremer** · Calistra Labs · [contact@calistra.org](mailto:contact@calistra.org)  
 12 December 2026 · Preprint v1.0.1
 
-[Read the complete paper (76 pages)](https://github.com/calistra-labs/certified-flatband-cooper-pairing/releases/download/v1.0.1/Certified-two-hole-binding-Hubbard-strip.pdf) · [Download the release](https://github.com/calistra-labs/certified-flatband-cooper-pairing/releases/tag/v1.0.1) · [Citation](CITATION.cff)
+[Read the complete paper (76 pages)](https://github.com/calistra-labs/certified-flatband-cooper-pairing/releases/download/v1.0.1/Certified-two-hole-binding-Hubbard-strip.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25124466) · [Download the release](https://github.com/calistra-labs/certified-flatband-cooper-pairing/releases/tag/v1.0.1) · [Citation](CITATION.cff)
 
 Version 1.0.1 corrects two signs in Supplement §13.5 and three references to the article. It also spells out the winning-block gaps in §4 and the complementary arc in §12.7. The certified bounds are unchanged.
 
@@ -66,6 +66,6 @@ The [C11 checker](csdp1_c11_verifier.c) tests supplied finite matrix archives. T
 
 The [GitHub release manifest](https://github.com/calistra-labs/certified-flatband-cooper-pairing/releases/download/v1.0.1/SHA256SUMS.txt) covers its six assets. The Zenodo deposit has a separate manifest for its combined PDF, arXiv source and verification pack. The PDF, arXiv source and verification pack are byte-identical across the two sets. Machine names and scratch paths in copied transcripts use portable labels.
 
-Zenodo has reserved `10.5281/zenodo.25124466` for the preprint. Use the [versioned GitHub release](https://github.com/calistra-labs/certified-flatband-cooper-pairing/releases/tag/v1.0.1) until the DOI is registered.
+Cite the preprint as Kremer, C. (2026). *Certified two-hole binding on an infinite repulsive Hubbard strip* (Version 1.0.1). Zenodo. [https://doi.org/10.5281/zenodo.25124466](https://doi.org/10.5281/zenodo.25124466)
 
 The accompanying software and scripts use the [MIT license](LICENSE).
