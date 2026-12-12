@@ -1,0 +1,166 @@
+\section{Open strips at half-strength hopping}
+\label{sec:open-strip}
+
+\textbf{Numerical evidence.} At $U/t=3/2$ and $t_d/t=1/2$ we find
+a compact two-hole state with the lowest measured energy at all three
+lengths. A separated initial state stays extended on 48 and 64 rings.
+At those lengths even the sign of the measured binding difference
+depends on initialization. The estimates here concern finite open
+strips and have no role in the interval proofs.
+
+\subsection{Physical energies at bond dimension 1024}
+
+The Hamiltonian has open ends, no closing seam and no edge potential.
+Both dark parities are odd on every ring. Each of 16 density-matrix
+renormalization group (DMRG) trajectories used one uninterrupted
+solver call at $\chi=1024$ with native FP64 for the packed final
+contraction, at most six Krylov vectors and no inner restarts.
+We requested 12 sweeps for $L=32$ and 10 for $L=48,64$.
+All 176 full-rank sweep objectives were nonincreasing within their
+own trajectories. No sector met the $3\times10^{-10}t$ stopping test.
+
+Write $E^{(h)}$ for the physical expectation at $h$ holes after
+removing the number penalty. The centered and split two-hole starts
+share the same zero- and one-hole references at each length. We use
+$\Delta=E^{(0)}+E^{(2)}-2E^{(1)}$.
+A difference of variational energies has no one-sided error bound
+from the variational principle alone.
+
+\begin{center}
+\captionsetup{type=table}
+\caption{Open-strip energies in units of $t$. The last column
+is the largest absolute change on the final sweep among the three
+penalized objectives for the centered run.}
+\label{tab:strip-energy}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$L$ & $E^{(0)}$ & $E^{(1)}$ & $E^{(2)}$ centered & $E^{(2)}$ split & Last change\\
+\midrule
+32 & $-100.755702258$ & $-101.132655807$ & $-101.520325937$ & $-101.520301261$ & $0.00003198$\\
+48 & $-151.210842594$ & $-151.587963859$ & $-151.975185439$ & $-151.964751368$ & $0.00007305$\\
+64 & $-201.665707118$ & $-202.043279045$ & $-202.430443144$ & $-202.420252905$ & $0.00011597$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\captionsetup{type=table}
+\caption{Binding differences and one-hole participation widths.
+The last change refers to the centered difference of the penalized
+objectives. Widths use the physical one-hole density.}
+\label{tab:strip-delta}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$L$ & Sweeps & Centered $\Delta/t$ & Split $\Delta/t$ & Last change $/t$ & Width (rings)\\
+\midrule
+32 & 12 & $-0.01071658$ & $-0.01069191$ & $-0.00000305$ & $20.79$\\
+48 & 10 & $-0.01010032$ & $+0.00033375$ & $+0.00002629$ & $21.37$\\
+64 & 10 & $-0.00959217$ & $+0.00059807$ & $-0.00005424$ & $21.89$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\captionsetup{type=figure}
+\begin{tikzpicture}
+\pgfplotsset{every axis/.append style={width=.48\linewidth,height=4.65cm,
+    scale only axis=false,xmin=28,xmax=68,xtick={32,48,64},xlabel={Rings $L$},
+    axis lines=left,axis line style={muted},tick label style={font=\small},
+    label style={font=\small},ymajorgrids,grid style={black!10},clip=false}}
+\begin{axis}[name=stripenergy,ylabel={$10^3\Delta/t$},ymin=-12,ymax=2,
+    ytick={-10,-5,0}]
+\addplot[muted,densely dashed,forget plot] coordinates {(28,0)(68,0)};
+\addplot[link,thick,mark=*,mark size=2pt] coordinates
+  {(32,-10.71658)(48,-10.10032)(64,-9.59217)};
+\addplot[orange,thick,dashed,mark=square,mark size=3pt] coordinates
+  {(32,-10.69191)(48,0.33375)(64,0.59807)};
+\end{axis}
+\begin{axis}[at={(stripenergy.east)},anchor=west,xshift=1.45cm,
+    ylabel={Signed moment (rings)},ymin=0,ymax=35,ytick={0,10,20,30}]
+\addplot[link,thick,mark=*,mark size=2pt] coordinates
+  {(32,4.7611)(48,4.7890)(64,4.7790)};
+\addplot[orange,thick,dashed,mark=square,mark size=3pt] coordinates
+  {(32,4.7650)(48,19.3515)(64,31.3766)};
+\end{axis}
+\end{tikzpicture}
+\caption{Centered starts (circles) and split starts (open squares)
+nearly coincide at 32 rings. The branches separate in energy and in
+the signed moment $D_2-2D_1+D_0$ at larger $L$. Lines connect measured
+values only.}\label{fig:strip-branches}
+\end{center}
+
+\clearpage
+\subsection{What the charge correlations measure}
+
+Here $q_i=4-N_i$ denotes the signed charge deficit on ring $i$.
+The one-hole participation width in Table~\ref{tab:strip-delta} is
+$1/\sum_i\langle q_i\rangle_1^2$. It changes by only 1.10 rings
+as the strip doubles in length. For the two-hole comparison define
+\[
+ D_h=\sum_{i<j}(j-i)\langle q_iq_j\rangle_h,\qquad
+ C_{ij}=\langle q_iq_j\rangle_2-2\langle q_iq_j\rangle_1+
+             \langle q_iq_j\rangle_0 .
+\]
+The first distance moment of $C$ is $D_2-2D_1+D_0$. To check its
+interpretation, measure negative weight \emph{before} binning by
+distance. Put $C^-_{ij}=\max(0,-C_{ij})$,
+$W^-_{\rm off}=\sum_{i<j}C^-_{ij}$ and
+$W^-=W^-_{\rm off}+\tfrac12\sum_i C^-_{ii}$.
+
+\begin{center}
+\captionsetup{type=table}
+\caption{Charge moments in rings and negative weights of the
+subtracted correlation matrix. The end column is the excess hole
+charge on the two end rings together, $\langle q_0+q_{L-1}\rangle_2$.}
+\label{tab:strip-correlation}
+\small
+\begin{tabular}{@{}rlrrrrr@{}}
+\toprule
+$L$ & Start & $D_2-D_0$ & $D_2-2D_1+D_0$ & $W^-$ & $W^-_{\rm off}$ & Ends\\
+\midrule
+32 & Centered & 5.5722 & 4.7611 & 0.03921 & 0.01852 & 0.001011\\
+32 & Split    & 5.5761 & 4.7650 & 0.04384 & 0.02098 & 0.001049\\
+\addlinespace
+48 & Centered & 5.6154 & 4.7890 & 0.04690 & 0.02572 & 0.00000121\\
+48 & Split    & 20.1779 & 19.3515 & 0.41297 & 0.21983 & 0.001713\\
+\addlinespace
+64 & Centered & 5.6207 & 4.7790 & 0.05947 & 0.03518 & 0.00000074\\
+64 & Split    & 32.2183 & 31.3766 & 0.73411 & 0.41256 & 0.000863\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The end charges give little indication of trapping at the boundary.
+The centered moment stays near 4.8 rings while the split moment
+reaches 31.38 rings. Both have negative off-diagonal weight.
+Consequently neither signed moment is a mean separation under a
+probability distribution. The one-hole reference itself remains
+localized at this bond dimension.
+
+\subsection{Sensitivity and reproducibility}
+
+For the centered data the unweighted fit $\Delta/t=a+b/L^2$ gives
+$a=-0.00933819$. Omitting 32 rings gives $-0.00893885$. A free
+$a+b\exp(-L/\xi)$ interpolates the three values with
+$a=-0.00720402$ and $\xi=82.94$ rings, longer than every sample.
+That fit has no residual degrees of freedom. The penultimate
+objectives admit no decaying exponential. At 32 rings the shifted
+and sine starts give $-0.00997935$ and $-0.00993276$ with their
+own one-hole references.
+
+The largest squared spin-number deviation was $1.164\times10^{-5}$
+and the largest final-sweep bond discard was $1.671\times10^{-6}$.
+Neither bounds the energy error. The proposed $\chi=1536$ check
+would require a density matrix of order 3072, exceeding the resident
+eigensolver limit of 2048. These data therefore lack a larger-$\chi$
+check and cannot determine the sign of the thermodynamic difference.
+
+The historical restarted trajectories are excluded. The corrected
+FP64 path passed 8,704 full-rank projection comparisons on 20 rings,
+with maximum normalized defect $2.81\times10^{-14}$. The archive
+identifier, sweep records and controls are described in
+\texttt{verification/OPEN\_STRIP\_RESULTS.md}. The accompanying
+\texttt{replay\_continuous\_strip.pl} checks sector matching, penalty
+subtraction, charge sums and the signed moments.

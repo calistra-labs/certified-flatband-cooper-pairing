@@ -1,0 +1,70 @@
+Repulsive Hubbard ring strip, U/t = 3/2, t_d/t = 1/2, K = H - (3t/4) N
+Native calistra-hubbard-flatband-landmark output, AWS Zen 5 CPU workers.
+Each command below ran to exit 0. Times and positive residuals can vary with the native factorization.
+The fixed endpoints are tested directly. The conditional infinite-volume one-hole estimate requires a further uniform weighted inequality.
+
+--passivity-bootstrap reflected-charge
+REFLECTED_CHARGE local_states_per_spin=512 spin_choices=2 verified_columns=1024 static_nodal_rate=0 nodal_drift_tracial_ratio=6 two_level_tracial_floor=1/82 physical_mass_certified=0
+The local operator identity and tracial drift are checked with exact dyadic arithmetic.
+The dimension-independent tracial estimate and the charged-eigenstate identity are derived in reflected-charge-energy.md.
+
+--parity-reflected-nodal-four
+REFLECTED_NODAL L=4 neutral_residual=1.5575e-12 symmetry_error=2.4871e-12 source_norm2=0.5 physical_cost_t=0.541242549996 raw_second_t2=0.5625 reflected_weight=0.0276067423923 cross_check=0.0276067423923 density=0.371167822554 spin=0.514662977615 pair=0.227672667493 drift_ratio_in_units_s2=40.3344752467
+Four-ring numerical calculation using the interacting neutral Ritz vector.
+
+--passivity-bootstrap pair-patch-obstruction
+ISOLATED_PATCH_NEUTRAL fourK=-219453125299009528 norm=4503599860645344 quotient=-12.1820949956
+ISOLATED_PATCH_LOWER neutral_floor64=-780 pair_floor64=-630 neutral_rows=346 pair_rows=144 min_integer_residual=1937901977
+STRIP_DENSITY_FLOOR numerator64=-411 all_odd_states=4096 blocks=61 min_integer_residual=8439329363
+TWO_RING_COMPLETION bright_floor64=-902 sectors=8 rank=3136 max_block=420 min_integer_residual=7428031122
+TWO_RING_PATCH bright_floor=-902/64 auxiliary_pair_floor=775584/640000 strip_pair_energy_certified=0
+Signed auxiliary pair floor and the density-matching argument use these integer comparisons.
+Both endpoint matrices of the isolated auxiliary state and the 4096 states of the physical density check are independent of the signed 3136-state bright matrix.
+
+--passivity-bootstrap dressed-bright-bond
+STRIP_DENSITY_FLOOR numerator64=-411 all_odd_states=4096 blocks=61 min_integer_residual=8439329363
+DRESSED_BRIGHT_L3 link=1 trace=1 max_moment_error=1.4e-14 residual=1.43e-14
+DRESSED_BRIGHT_CONTROL link=1 left=-1 right=-1 div=4 ok=1 slack=0.268435
+DRESSED_BRIGHT_CONTROL link=1 left=-1 right=0 div=4 ok=1 slack=0.0139208
+DRESSED_BRIGHT_CONTROL link=1 left=0 right=0 div=4 ok=1 slack=2.60196e-06
+DRESSED_BRIGHT_CONTROL link=1 left=0 right=1 div=4 ok=1 slack=2.78947e-07
+DRESSED_BRIGHT_CONTROL link=1 left=1 right=1 div=4 ok=1 slack=8.92667e-07
+DRESSED_BRIGHT_DISK link=1 controls=5 radius=1/4 strict_floor_t=9/8 complex_amplitudes=1
+DRESSED_BRIGHT_L3 link=2 trace=1 max_moment_error=4.88e-14 residual=1.43e-14
+DRESSED_BRIGHT_CONTROL link=2 left=-1 right=-1 div=4 ok=1 slack=3.68261e-08
+DRESSED_BRIGHT_CONTROL link=2 left=-1 right=0 div=4 ok=1 slack=7.83811e-07
+DRESSED_BRIGHT_CONTROL link=2 left=0 right=0 div=4 ok=1 slack=1.08476e-07
+DRESSED_BRIGHT_CONTROL link=2 left=0 right=1 div=4 ok=1 slack=8.60451e-09
+DRESSED_BRIGHT_CONTROL link=2 left=1 right=1 div=4 ok=1 slack=7.97792e-09
+DRESSED_BRIGHT_DISK link=2 controls=5 radius=1/4 strict_floor_t=9/8 complex_amplitudes=1
+The physical infinite-chain certificate is the disk with radius 1/4 in each geometry.
+The L=3 cross-check compares three energy and three norm coefficients with a physical full-ring Hamiltonian action.
+
+--passivity-bootstrap dressed-bright-bond-probe
+DRESSED_BRIGHT_PROBE link=1 y8=-8 lower_cert=1 lower65536=30201 upper_cert=1 upper65536=901979
+DRESSED_BRIGHT_PROBE link=1 y8=-4 lower_cert=1 lower65536=110670 upper_cert=1 upper65536=672029
+DRESSED_BRIGHT_PROBE link=1 y8=-2 lower_cert=1 lower65536=149067 upper_cert=1 upper65536=632871
+DRESSED_BRIGHT_PROBE link=1 y8=0 lower_cert=1 lower65536=178623 upper_cert=1 upper65536=612683
+DRESSED_BRIGHT_PROBE link=1 y8=2 lower_cert=1 lower65536=201645 upper_cert=1 upper65536=604254
+DRESSED_BRIGHT_PROBE link=2 y8=-8 lower_cert=1 lower65536=-141372 upper_cert=1 upper65536=1467795
+DRESSED_BRIGHT_PROBE link=2 y8=-4 lower_cert=1 lower65536=35773 upper_cert=1 upper65536=496283
+DRESSED_BRIGHT_PROBE link=2 y8=-2 lower_cert=1 lower65536=175120 upper_cert=1 upper65536=443334
+DRESSED_BRIGHT_PROBE link=2 y8=0 lower_cert=1 lower65536=263232 upper_cert=1 upper65536=429820
+DRESSED_BRIGHT_PROBE link=2 y8=2 lower_cert=1 lower65536=290777 upper_cert=1 upper65536=426331
+These dyadic bounds concern only the particular bond trial at the stated real y/x = y8/8.
+
+--passivity-bootstrap tight-ceilings
+  [TIGHT m_1 shift=51179] k64=12 v64=1 | cert=1 tamper=1 bound=35966/65536 = 0.5487976074218750 t slack=4.958e-07 lam=0.0326 ms=2584+343 it=47
+  [TIGHT m_2 shift=51179] k64=11 v64=3 | cert=1 tamper=1 bound=71584/65536 = 1.0922851562500000 t slack=3.148e-06 lam=0.0299 ms=2454+395 it=45
+  [TIGHT m_1 shift=50280] k64=12 v64=1 | cert=1 tamper=1 bound=36250/65536 = 0.5531311035156250 t slack=4.480e-07 lam=0.0325 ms=1519+345 it=27
+--passivity-bootstrap polar-integral
+      a_1(S, L) / t >= (1831648 / 50331648) * r_1 + (6441444 / 50331648) * r_2
+      Finite L>=3 cutoff (vs 36250/65536): r_1 >= 16 or r_2 >= 5 ruled out!
+      Infinite    cutoff (vs 35966/65536): r_1 >= 16 or r_2 >= 5 ruled out!
+All 16 homotopy steps passed their exact endpoint and tamper checks.
+
+--passivity-bootstrap kinetic-matching
+KINETIC_MATCHING sign=-1 bond_states=64 star_states=512 bond_upper=257/64 star_upper=718/64 density_upper=688/64 density_multiplier=3/4 two_ring_upper=705/64 two_ring_multiplier=1/4 one_ring_upper=712/64 one_ring_multiplier=1/8 sum_rules_exact=1
+KINETIC_MATCHING sign=+1 bond_states=64 star_states=512 bond_upper=257/64 star_upper=718/64 density_upper=688/64 density_multiplier=3/4 two_ring_upper=705/64 two_ring_multiplier=1/4 one_ring_upper=712/64 one_ring_multiplier=1/8 sum_rules_exact=1
+--parity-singlet-repair 4 0
+Original projected one-hole repair replay passed on Zen 5.

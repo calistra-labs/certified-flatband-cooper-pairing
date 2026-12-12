@@ -1,0 +1,509 @@
+\clearpage
+\section{Charge at low energies and the cost of changing a dark orbital}
+\label{sec:lowcharge}
+Number the sites of each ring by $j$ modulo four. Hopping joins $j$
+to $j\pm1$ on its own ring with amplitude $-t$ and to $j\pm1$ on
+either adjacent ring with amplitude $-t_d$. Take $U/t=3/2$, $t_d/t=1/2$,
+zero flux, and $K=H-(U/2)\widehat N$ for the repulsive Hubbard
+Hamiltonian $H$. Write $k_0(L)$ for its centered neutral ground energy
+and $a_h(L)$ for the increase of the centered minimum at $4L-h$ electrons.
+Let $\omega$ be any local weak limit of periodic neutral ground states.
+Write $H_* = K_\omega/t$ for the nonnegative dimensionless excitation
+Hamiltonian, $\Omega$ for the reference vector and $P_x=\mathbf{1}_{[0,x]}(H_*)$.
+Charge $-h$ means that an operator removes $h$ net electrons. Its spectral
+threshold in this representation is $m_h/t$. We allow a mixed reference.
+
+\begin{theorem}[Low-energy transitions]\label{th:low-transition}
+Let $A$ have nonzero integer charge and support in rings $[-r,r]$,
+$r\ge1$, or in any translate of this interval. For $x>0$,
+\begin{equation}
+ \|P_x A P_x\|\le \|A\|\min\{1,(2^{210}rx)^{1/300}\}.
+ \label{eq:local-low-weight}
+\end{equation}
+In particular, zero is not an eigenvalue in any nonzero charge sector.
+The estimate holds also when every dark orbital stays singly occupied.
+\end{theorem}
+
+\begin{theorem}[Parity and energy bounds]\label{th:reflected-cost}
+A mark is a dark orbital whose occupation parity changes from odd to even.
+For any fixed pattern of $n$ marks, at \emph{any} charge, the excitation
+energy in units of $t$ is at least
+\[
+ \frac{6912632}{100663296}\,n\ \ge\ \frac{35}{512}\,n.
+\]
+This holds on each periodic strip of $L\ge3$ rings and for finite patterns in
+every such weak limit. The energy ceilings are
+\[
+ \frac{a_1(L)}t < \frac{35761}{65536}\quad(L\ge3),\qquad
+ \frac{m_1}t < \frac{35521}{65536},\qquad
+ \frac{m_2}t < \frac{70641}{65536}.
+\]
+Consequently at most seven marks need be considered for the one-hole
+threshold, including the possibility of no marks. At most fifteen need
+be considered for the infinite two-hole threshold.
+\end{theorem}
+
+\paragraph{Implications for binding.}
+The first theorem gives a quantitative restriction on a possible gapless
+spectrum. For instance, a sequence of contractions $A_j$ of nonzero charge
+with $r_j x_j\to0$ cannot place weight bounded away from zero below
+$x_jt$. It can still place \emph{vanishing} weight there. The second theorem
+gives a genuine gap in every marked sector. Eight marks cost at least
+$35840t/65536$, strictly more than either one-hole ceiling. Sixteen cost at
+least $71680t/65536$. The comparisons persist for superpositions, since
+distinct patterns are orthogonal reducing sectors. Every local removal
+decomposes into finitely many such patterns.
+
+The earlier pair ceiling $71584t/65536$ would require a separate one-hole
+floor of $35792t/65536$ to certify binding by that ceiling alone. The new
+one-hole ceiling excludes that floor. Using the new pair ceiling would
+require $m_1/t\ge70641/131072$. Neither theorem proves that inequality or
+settles whether $m_2<2m_1$.
+
+\clearpage
+\subsection*{A density bound on the full energy domain}
+For a real finitely supported sequence $f$ set
+\[
+ q_j=\widehat N_j-4,\qquad Q_f=\sum_j f_j q_j,\qquad
+ {\cal E}(u)=\|H_*^{1/2}u\|^2 .
+\]
+Here $\widehat N_j$ counts all electrons on ring $j$. We first prove
+\begin{equation}
+ \left|\langle u,Q_f v\rangle\right|
+ \le \frac{2}{\sqrt3}\|f\|_2
+ \left(\sqrt{{\cal E}(u)}\,\|v\|+\|u\|\sqrt{{\cal E}(v)}\right).
+ \label{eq:charge-cross}
+\end{equation}
+The argument uses the static charge estimate associated with
+\href{https://doi.org/10.1103/PhysRevB.41.4866}{Kubo and Kishi}.
+We give the derivation to fix its normalization and domain.
+
+On a finite strip use the staggered down-hole representation. The centered
+interaction is $-U\sum_i A_i\otimes A_i$ up to a constant, with
+$A_i=n_i-1/2$ in one species. Both kinetic matrices coincide. In a fixed
+spin population block write a real normalized coefficient matrix in
+singular form $W=\sum_\ell s_\ell u_\ell v_\ell^{\mathsf T}$. Compare it
+with its two positive polar matrices $\sqrt{WW^{\mathsf T}}$ and
+$\sqrt{W^{\mathsf T}W}$. The mean kinetic energy is unchanged. The source
+energy minus the mean polar energy is
+\begin{equation}
+ \frac U2\sum_{i,\ell,k}s_\ell s_k
+ \left|u_\ell^{\mathsf T} A_i u_k-v_\ell^{\mathsf T} A_i v_k\right|^2 .
+ \label{eq:spin-polar-remainder}
+\end{equation}
+Both polar energies are at least the neutral minimum $k_0(L)$.
+Retaining $\ell=k$ and using Jensen with weights $s_\ell^2$ gives a
+lower bound of $(U/2)\sum_i\langle n_{i\uparrow}+n_{i\downarrow}-1\rangle^2$.
+This remains true in a complex state and across population blocks by
+splitting into real and imaginary parts and using convexity. Summing by
+ring and dividing by $t$ yields
+\[
+ \frac{\langle K\rangle-k_0(L)}t\ \ge\ \frac3{16}\sum_j\langle q_j\rangle^2 .
+\]
+Apply this inequality to normalized local excitations and pass to the
+weak limit, using the local energy commutator. Such vectors span a form
+core. Indeed, a commutator with a finite-range term enlarges the support
+by at most one ring at each end. At iteration $n$ at most $C(r+n)$ terms
+can contribute, with uniformly bounded term norms. The resulting
+$C_r^n n!$ bound gives a dense invariant space of analytic vectors and
+hence an operator core by Nelson's theorem.
+
+Cauchy--Schwarz and the arithmetic--geometric mean inequality now give,
+as forms for every $b>0$,
+\[
+ \pm Q_f\le \frac{2}{\sqrt3}\|f\|_2 (b^{-1}H_*+b I).
+\]
+Conjugate by $(b^{-1}H_*+b I)^{-1/2}$. Bounding the resulting operator
+norm and minimizing the product of the two form norms over $b$ gives
+\eqref{eq:charge-cross}, including zero energies by continuity.
+
+\clearpage
+\subsection*{A charge measurement at many length scales}
+Let $T_{j,j+1}$ be the signed seam hopping, with $\|T_{j,j+1}\|=4t$.
+Only hopping moves charge between rings. The exact double commutator is
+\[
+ [Q_f,[H_*,Q_f]]=-\sum_j (f_{j+1}-f_j)^2 T_{j,j+1}/t .
+\]
+For any unit vector $v\in P_x{\cal H}$ put $D_f=\|Q_fP_x\|$.
+The local operator $Q_f$ has bounded energy commutator and preserves the
+operator domain. Expansion and $\|Q_f H_*v\|\le xD_f$ give
+\begin{equation}
+ {\cal E}(Q_f v)
+ =\tfrac12\langle v,[Q_f,[H_*,Q_f]]v\rangle+
+          \operatorname{Re}\langle Q_fv,Q_f H_*v\rangle
+ \le 2\|\nabla f\|_2^2+xD_f^2 .
+ \label{eq:charge-fsum}
+\end{equation}
+
+For an integer $R\ge 8r$ take $f_R=1$ on $[-r,r]$ and decrease it
+linearly to zero over $R$ bonds on either side, continuing by zero.
+Then $\|\nabla f_R\|_2^2=2/R$ and
+$\|f_R\|_2^2=2r+2R/3+1/(3R)\le R$.
+Write $Q_R=Q_{f_R}$ and $D_R=\|Q_R P_x\|$.
+For $xR\le1/256$, apply \eqref{eq:charge-cross} to $u=Q_R v$
+and $v$, use \eqref{eq:charge-fsum} and take the supremum. Thus
+\[
+ D_R^2\le\frac{2}{\sqrt3}
+ \big(\sqrt{4+xR D_R^2}+\sqrt{xR}\,D_R\big)
+ \le\frac{2}{\sqrt3}(2+D_R/8).
+\]
+This implies $D_R<2$. For $8r\le S\le R$ the same argument with
+$Q_S$ in the matrix element and $u=Q_Rv$ gives
+\[
+ |\langle Q_Rv,Q_Sv\rangle|
+ \le \frac{2}{\sqrt3}\sqrt{\frac SR}
+       \left(\sqrt{4+1/64}+1/8\right)
+ <\frac52\sqrt{\frac SR}.
+\]
+In particular the different scales can be averaged without assuming
+decay of ground-state correlations.
+
+Choose $0<x\le 2^{-210}/r$, $R=\lfloor2^{-206}/x\rfloor$,
+$R_i=4^i R$ for $0\le i\le99$ and $G=100^{-1}\sum_iQ_{R_i}$.
+Then $R\ge 8r$ and $xR_{99}\le1/256$. Summing the geometric series in
+the preceding estimate and using the triangle inequality in the energy
+norm give
+\begin{equation}
+ \|G P_x\|^2\le\frac{5}{200}\left(1+2\sum_{j\ge1}2^{-j}\right)
+ =\frac{3}{40},\qquad
+ \|H_*^{1/2} GP_x\|\le \frac{6}{100\sqrt R}.
+ \label{eq:charge-average}
+\end{equation}
+For the second inequality, each summand before averaging has energy
+norm at most $\sqrt{4+1/64}/\sqrt{R_i}$. The averaged generator still
+obeys $[G,A]=-h A$ exactly, since all profiles are one on the support.
+
+\clearpage
+\subsection*{From a charge measurement to spectral weight}
+\begin{proof}[Completion of the proof of Theorem~\ref{th:low-transition}]
+Set $F(x)=\|P_x A P_x\|$ and $Y=2^{218}x$. In the range of
+\eqref{eq:charge-average}, $YR\ge 2048$.
+Insert the projection $P_Y$ and the projections on
+$(2^jY,2^{j+1}Y]$, $j\ge0$, between the two operators in each term of
+$P_x[G,A]P_x$. A projection on the $j$th interval acting on $G P_x$
+has norm at most $6/(100\sqrt{2^jYR})$ by the spectral theorem.
+Both sides of the corresponding factor involving $A$ are supported
+in $P_{2^{j+1}Y}$. Since $|h|\ge1$, this gives
+\[
+ F(x)\le 2\sqrt{3/40}\,F(Y)
+       +\frac{12}{100\sqrt{YR}}\sum_{j\ge0}2^{-j/2} F(2^{j+1}Y).
+\]
+The series converges in the norm estimate even though $A$ may connect
+arbitrarily high energies.
+
+Take $p=1/300$ and fix $a>0$. The number $B_a=\sup_{z\ge a}z^{-p}F(z)$
+is finite. For $a\le x\le 2^{-210}/r$ the last display implies
+\[
+ x^{-p}F(x)\le
+ 2\,2^{218p}\left(\sqrt{3/40}
+ +\frac{6}{100\sqrt{2048}}\,\frac{2^p}{1-2^{p-1/2}}\right)B_a
+ < \frac{19}{20}B_a .
+\]
+Indeed $2^{218/300}<5/3$, $\sqrt{3/40}<11/40$ and the geometric
+factor is below four. Above this range,
+$z^{-p}F(z)\le(2^{210}r)^p\|A\|$. Taking the supremum over both ranges
+shows $B_a\le(2^{210}r)^p\|A\|$. The bound is independent of $a$.
+This proves \eqref{eq:local-low-weight}. Since $P_x\Omega=\Omega$,
+the projection onto the kernel annihilates $A\Omega$ by taking
+$x\downarrow0$. Density in each charge sector completes the proof.
+\end{proof}
+
+\paragraph{An explicit energy cost for a local trial.}
+For $w=\|A\Omega\|^2/\|A\|^2>0$ the normalized trial has at most
+$(2^{210}rx)^{1/150}/w$ of its spectral weight below $xt$.
+Integrating the complementary tail up to $x=w^{150}/(2^{210}r)$ gives
+\[
+ \frac{\omega(A^\dagger[K,A])}{t\,\omega(A^\dagger A)}
+ \ \ge\ \frac{w^{150}}{151\cdot2^{210}r}.
+\]
+The dependence on $r$ and on the removal weight matters. A sequence
+approaching zero energy could use increasingly large supports or
+decreasing weights. In contrast, any fixed finite-dimensional space of
+local trials has a strictly positive minimum on the quotient by its null
+vectors. This follows by compactness and the exclusion of a zero mode.
+
+\clearpage
+\subsection*{What happens at a quadratic band minimum?}
+The free bright bands touch at momentum $\pi$. We give a consequence
+of \eqref{eq:local-low-weight} for a possible low-lying interacting
+one-hole branch. It requires no assumption about decay of correlations.
+
+Let $A$ remove one net electron and have support in $[-d,d]$. Let $\nu_A$
+be the joint spectral measure of $A\Omega$ for ring momentum $k$
+(modulo $2\pi$) and dimensionless energy $y$. Use the convention that
+translation has multiplier $e^{ik}$. Write
+$C_A=2(4d+1)\|A\|^2$. For any momentum $k_*$ and integer
+$N\ge\max(1,d)$, define the normalized sum of translates
+\[
+ A_N=\frac{1}{\sqrt N}\sum_{j=0}^{N-1}e^{-ijk_*}\tau_j(A).
+\]
+Since $A$ is odd, translates with disjoint supports anticommute with
+each other's adjoints. At most $4d+1$ terms per row of
+$\{A_N^\dagger,A_N\}$ survive, giving $\|A_N\|^2\le C_A$.
+The support is contained in $[-2N,2N]$. On $|k-k_*|\le1/N$,
+using circular distance, the squared multiplier is
+\[
+ \frac1N\left|\frac{\sin(N(k-k_*)/2)}{\sin((k-k_*)/2)}\right|^2
+ \ \ge\ \frac{4N}{\pi^2}.
+\]
+Apply Theorem~\ref{th:low-transition} to $A_N$ and use $P_x\Omega=\Omega$.
+For every $x>0$,
+\begin{equation}
+ \frac{4N}{\pi^2}\,
+ \nu_A\big(\{|k-k_*|\le 1/N,\ 0\le y\le x\}\big)
+ \ \le\ C_A (2^{211}Nx)^{1/150}.
+ \label{eq:momentum-window}
+\end{equation}
+
+\paragraph{A restriction on a gapless branch.}
+For any fixed $\gamma>0$ and $\alpha>0$, setting $x=\gamma N^{-1-\alpha}$
+forces the weight in this rectangle to be $O(N^{-1-\alpha/150})$.
+In particular, a branch reaching zero quadratically with weight at
+least $z\,dk/(2\pi)$ for a fixed $z>0$ on an open neighborhood of
+$k_*$ would contribute at least $z/(\pi N)$ and is impossible.
+The conclusion also holds for a continuum with this much weight in the
+same windows. It permits a linearly dispersing branch or a quadratic
+branch with sufficiently small weight.
+
+\paragraph{A quantitative conditional floor.}
+If the weight below $m_1/t+\gamma/N^2$ in the same momentum window is
+at least $z/(\pi N)$ for all $N\ge N_0\ge\max(1,d)$, then
+\[
+ \frac{m_1}t\ \ge\ \frac{b}{N}-\frac{\gamma}{N^2},\qquad
+ b=2^{-211}\left(\frac{4z}{\pi^3 C_A}\right)^{150}.
+\]
+Taking $N>\gamma/b$ proves strict positivity under this hypothesis.
+A uniform weight hypothesis at the actual lowest branch, and a value
+of the floor sufficient for the pair comparison, remain unproved.
+
+\clearpage
+\subsection*{Reflecting an arbitrary parity pattern}
+We now prove Theorem~\ref{th:reflected-cost}. Write $A,B$ for the two
+sublattices. Each ring has one twin on each sublattice, consisting of two
+sites with identical neighbors. The symmetric orbital $b$ hops and the
+antisymmetric orbital $d$ is dark. Interchanging the two sites gives the
+conserved parity $(-1)^{n_d}$. The half-filled singlet has all these
+parities odd. Let $e(P,Q)$ be the minimum of $K/t$ over \emph{all}
+populations with marked rings $P$ on $A$ and $Q$ on $B$. We claim
+\begin{equation}
+ 2e(P,Q)\ \ge\ e(P,P)+e(Q,Q).
+ \label{eq:mirror-parity}
+\end{equation}
+In particular the comparison does not require fixing the charge of a
+reflected state.
+
+Order $A$ before $B$ in Fock space, change particles on $B$ to holes,
+and conjugate $A$ by $(-1)^{N_A(N_A-1)/2}$. The sign from creating
+on $A$ cancels the parity string from annihilating on $B$. Hence
+$c_{Ai}^\dagger c_{Bj}$ becomes $a_i^\dagger\otimes a_j^\dagger$.
+Both local parities survive since $n_d\mapsto2-n_d$. The centered
+interaction is invariant under particle-hole conjugation. The unsigned
+cross hopping in units of $t$ on the bright orbitals is
+$2I+S+S^\dagger=(I+S)(I+S)^\dagger$, where $S$ is the ring shift.
+This factorization includes the singular case of even $L$.
+
+Identify a vector with its coefficient matrix $W$ between the two
+sublattice spaces. With $V_P$ the interaction on one side in pattern $P$
+and $u$ ranging over $b_{r\sigma}+b_{r+1,\sigma}$ and their adjoints,
+the dimensionless Hamiltonian acts by
+\[
+ W\ \longmapsto\ V_P W+W V_Q-\sum_u u_P W u_Q^\dagger.
+\]
+The subscripts denote restrictions to the indicated dark parities. In
+a singular decomposition $W=\sum_i s_i |v_i\rangle\langle w_i|$ the
+two polar matrices belong to $(P,P)$ and $(Q,Q)$. Their mean on-site
+energy is unchanged. For each jump the source energy minus the mean
+polar energy is
+\[
+ \tfrac12\sum_{i,j}s_i s_j
+ \left|\langle v_i,u_P v_j\rangle-\langle w_i,u_Q w_j\rangle\right|^2 .
+\]
+This comparison gives no charge label for the polar states beyond
+the balance enforced by the sublattice construction. In particular it
+does not construct a two-hole trial from a one-hole minimizer. It proves
+\eqref{eq:mirror-parity} and gives a positive semidefinite
+ground matrix in any symmetric pattern. It also works with identical
+real, particle-hole invariant on-site fields on both sides.
+
+\paragraph{Consequence for a density matrix.}
+In such a ground vector the cross expectation for a real linear
+combination $a$ of the bright annihilators on one side is
+$\operatorname{Tr}(W a^\dagger W a)=\|W^{1/2}aW^{1/2}\|_{\rm HS}^2$.
+After spin averaging and taking the real symmetric part, the cross
+one-body matrix $Z$ therefore obeys $0\le Z\le I/2$. The upper bound
+follows by testing the Pauli bounds on the symmetric and antisymmetric
+combinations of the same unit orbital on the two sides and subtracting.
+
+\clearpage
+\subsection*{Spin reflection and a finite sum of energy differences}
+Put $e_0=k_0(L)/t$. Fix a set $P$ of $p$ rings with marks on
+\emph{both} twins. In the two polar vectors of spin reflection
+\eqref{eq:spin-polar-remainder} every dark occupation is odd. To see
+this, choose the singular decomposition separately in each dark bit
+string. At unmarked twins the up and down-hole bits agree and at
+marked twins they are complementary. Either polar matrix pairs a
+string with itself, so the physical dark occupancy is exactly one.
+
+Define
+\[
+ F_{v\sigma}={\bf1}_{n_{bv\sigma}=n_{dv\sigma}},\qquad
+ F_v=(F_{v\uparrow}+F_{v\downarrow})/2,\qquad
+ B_P=\sum_{r\in P}(F_{Ar}+F_{Br}).
+\]
+At a marked twin write $x_i,y_i$ for the expectations of the one-species
+matching indicator in the two singular vectors with index $i$. The
+difference of their mean total populations on that twin is
+$\pm(x_i+y_i)$, since the two dark bits are complementary. The sum of
+the squares on the two sites is at least half the square of that
+difference. In a polar vector the up and down-hole marginals agree
+on diagonal operators, and complementing both orbital bits preserves
+matching. Thus the mean of the two polar expectations of $F_v$ is
+$f_v=\sum_i s_i^2(x_i+y_i)/2$. The diagonal terms of
+\eqref{eq:spin-polar-remainder} alone give a gain at least
+$(3/2)\sum_{v\ {\rm marked}} f_v^2$ in units of $t$.
+
+Define $E(s)$ as the minimum of $K/t+sB_P$ in the all-odd space, with
+all spin populations and charges allowed. Completing the square gives
+\[
+ e(P,P)-e_0\ge E(s)-E(0)-2p\,s^2/6,\qquad E(0)=e_0.
+\]
+Set $s_j=j/32$. At each $s_j$ take a positive ground matrix as on
+the preceding page. This is possible because $F_v$ is invariant under
+the full particle-hole operation. The certified lower bounds
+$\langle F_{Ar}+F_{Br}\rangle\ge b_j/65536$ apply separately at each
+$r\in P$, with no condition on neighboring fields. Evaluate the
+Hamiltonian at $s_{j-1}$ on this same vector to obtain
+\[
+ E(s_j)-E(s_{j-1})\ge\frac{p\, b_j}{32\cdot65536}.
+\]
+Summation to $j=19$ gives
+\[
+ e(P,P)-e_0\ \ge\
+ p\left(\frac{\sum_{j=1}^{19} b_j}{32\cdot65536}
+          -\frac{1}{3}\left(\frac{19}{32}\right)^2\right)
+ =p\,\frac{6912632}{50331648}.
+\]
+Now apply \eqref{eq:mirror-parity} to both strings, so $n=|P|+|Q|$.
+For a local operator producing a fixed pattern, the finite lower
+bound passes to its limiting energy form by the commutator formula.
+The fixed-pattern projections commute with the dynamics and preserve
+local vectors for finite constraints. Equivalently, convergence of the
+spectral measures on local vectors preserves the uniform lower support
+bound, and the corresponding spectral subspace is closed.
+
+\clearpage
+\subsection*{The exterior orbitals and the numerical certificates}
+Use the four orbitals $(b_A,d_A,b_B,d_B)$ on the central ring and two
+exterior modes $\beta_\alpha=(b_{\alpha,-1}+b_{\alpha,1})/\sqrt2$,
+where the central ring is numbered zero. Denote by $K_c$ its internal
+dimensionless Hamiltonian, including any field on that ring, and by
+$X$ all incident hopping divided by $t$. The rest commutes with every
+central test. In the span of $b_0,\sqrt2\beta$ on one sublattice the
+cross density obeys
+\[
+ 0\le
+ \begin{pmatrix}
+ \langle J\rangle/4 & -\langle X\rangle/8\\
+ -\langle X\rangle/8 & \langle J_\beta\rangle/2
+ \end{pmatrix}
+ \le\begin{pmatrix}1/2&0\\0&1\end{pmatrix}.
+\]
+Here $J=\sum_\sigma(b_{A\sigma}^\dagger b_{B\sigma}+{\rm h.c.})$
+and $J_\beta$ uses the two normalized exterior modes. This compression
+of $Z$ uses no translation assumption. For the neutral reference only,
+put $z_j=\omega(b_{A,j,\uparrow}^\dagger b_{B,0,\uparrow})$.
+Reality and reflection identify $z_{-j}=z_j$. Then
+\[
+ z_0=\omega(J)/4,\quad z_1=-\omega(X)/16,\quad
+ z_0+z_2=\omega(J_\beta)/4,\qquad
+ 0\le z_0\pm z_1\le1/2,\quad 0\le z_0-z_2\le1/2.
+\]
+The last three tests use the normalized sum and difference on adjacent
+rings and the normalized difference on rings $-1,1$. They hold also
+for $L=3$. No integral approximation enters.
+
+\paragraph{Inputs to the energy sum.}
+In the table $-a_j/4096$ is a strict upper bound on the isolated
+ring energy with field $s_j(F_A+F_B)$. The second integer $b_j$
+gives the lower bound used on the preceding page.
+\begin{center}\small
+\begin{tabular}{rrr@{\qquad\qquad}rrr}
+\toprule
+$j$ & $a_j$ & $b_j$ & $j$ & $a_j$ & $b_j$\\\midrule
+1&24714&30690&11&23349&27767\\
+2&24571&30362&12&23220&27515\\
+3&24430&30042&13&23093&27271\\
+4&24290&29730&14&22967&27032\\
+5&24151&29426&15&22843&26800\\
+6&24014&29131&16&22720&26573\\
+7&23878&28843&17&22599&26352\\
+8&23743&28563&18&22479&26135\\
+9&23610&28290&19&22360&25922\\
+10&23479&28025&&&\\\bottomrule
+\end{tabular}
+\end{center}
+The proposed isolated vector is rounded to integers in the ten-state
+$(2,2)$ block. For that vector $q$ the verifier requires $q^T q>0$
+and $16q^T(256K_c)q<-a_j q^Tq$ by integer arithmetic. A fixed-charge
+replacement has zero hopping expectation across each seam.
+
+\clearpage
+\subsection*{Checking the inequalities on a finite matrix}
+For central tests $C_i$ that preserve the constrained dark pattern, use
+the positive matrices of ground expectations
+$\langle C_i^\dagger[K_c+X,C_j]\rangle$. For the unrestricted neutral
+ground, parity-changing tests are allowed too. Stationarity yields
+zero rows $\langle[K_c+X,Y]\rangle=0$. For every central effect $F\ge0$
+within a spin population block include
+\[
+ -\tfrac12\langle\{F,K_c+X+a_j/4096\}\rangle\ge0 .
+\]
+Indeed, for $F=|u\rangle\langle u|$ apply $|\phi\rangle\langle u|$
+with the isolated trial $\phi$. The exterior Hamiltonian cancels by
+the ground equation, and the output seam expectation vanishes.
+Sum over rank-one effects. In the neutral calculation use $24858$
+in place of $a_j$.
+
+The other reflection tests are the bounds on $J$, the sign
+$-\langle(n_{bA}-1)(n_{bB}-1)\rangle\ge0$, the negative cross spin
+matrix for $\mathbf S_b,\mathbf S_d$, and the cross matrix for
+$I,(n_b-1)^2-1/2,\mathbf S_b\cdot\mathbf S_d$. They follow from
+$\operatorname{Tr}(W O W O^\dagger)\ge0$ for the positive matrix
+$W$. Under full particle-hole conjugation spin components go to minus
+their complex conjugates, and the three scalars to their complex
+conjugates. The spin test sums components and needs no spin isotropy.
+
+\paragraph{Upper trials.}
+Take $C=d_{A\sigma}$ or $d_{A\sigma}d_{B\tau}$. Use
+$A=C-(k/64)[K_c,C]+(v/64)JC$ at zero field. Average the norms $D$
+and first moments $M$ over spins and over using removal or creation
+as the seed. Particle-hole invariance gives the same averages for
+removal alone. The density row $G=K_c+X/2+3+\ell/16384$ has nonpositive
+expectation by tiling the isolated ring or open eight-ring trial.
+The open trial is the integer witness of \texttt{bright-orbital-trials.tex}.
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Quantity & $\ell$ & $(k,v)$ & strict upper numerator over $65536$\\\midrule
+$m_1/t$ &51179&$(12,1)$&35521\\
+$m_2/t$ &51179&$(11,3)$&70641\\
+$a_1(L)/t$ &50280&$(12,1)$&35761\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Exact replay.}
+For each desired positive expression $B$ (either
+$F_A+F_B-b_j/65536$ or $\mu D-M$), the stored multipliers verify
+\[
+ B+\lambda G+\sum_i y_i E_i-\sum_c\operatorname{Tr}(P_c T_c)\succ0
+\]
+on all 43 spin blocks of total dimension 1024. Here $E_i$ are zero
+rows, $T_c$ are positive tests, $P_c\succeq0$, and $\lambda\ge0$
+is absent for the lower bounds. Taking expectations proves each claim,
+including positive trial norm. The diagonal congruence multiplying
+odd exterior occupations by $\sqrt2$ removes the seam radicals.
+The native verifier reads the binary64 coefficients as exact dyadics
+and checks the matrices by outward interval arithmetic. Replay
+\texttt{--passivity-bootstrap reflected-floor} and
+\texttt{--passivity-bootstrap momentum} in
+\texttt{calistra-hubbard-flatband-landmark}. The arrays in
+\texttt{ReflectedStripDual.inc} require no optimization.

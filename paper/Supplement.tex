@@ -1,0 +1,134 @@
+% !TeX program = pdflatex
+\ifdefined\FullEdition
+  \pdfbookmark[0]{Supplementary material}{supplement}
+\else
+\input{paper-style.tex}
+\usepackage{pgfplots}\pgfplotsset{compat=1.17}
+\geometry{left=0.84in,right=0.84in,top=0.77in,bottom=0.77in}
+\hypersetup{pdftitle={Supplement to Certified two-hole binding on an infinite repulsive Hubbard strip},
+ pdfauthor={Chance Kremer},bookmarksnumbered=true}
+\begin{document}
+\fi
+\fancyhead[L]{\sffamily\footnotesize\color{muted}Two-hole binding on an infinite Hubbard strip \quad Supplement}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Supplementary material\par}\vspace{3pt}
+{\large Certified two-hole binding on an infinite repulsive Hubbard strip\par}
+\smallskip{\small Chance Kremer (Calistra Labs, \href{mailto:contact@calistra.org}{\texttt{contact@calistra.org}})\qquad 12 December 2026\par}
+\end{center}
+
+For the extension to $|t_d|/t\le73/1000$ and the limitation at $3/32$, see Sec.~\ref{sec:cut-pair}.
+At $t_d/t=1/2$, Sec.~\ref{sec:removal-costs} bounds the cost of specified removal fields.
+Section~\ref{sec:open-strip} reports the separate numerical study with open ends.
+
+\section{Graph conventions and local symmetry}
+The cell Fourier transform in $x$ has transverse momenta $k_x=\pi m/2$. For $L\ge3$ and a longitudinal boundary twist $\phi$, the one-body eigenvalues are
+\[
+ \varepsilon(k_x,k_y)=-2\cos k_x\,[t+2t_d\cos k_y],
+ \qquad k_y=(2\pi j+\phi)/L .
+\]
+At $L=2$ and zero twist the factor multiplying $t_d\cos k_y$ is one because each inter-ring edge is counted once. The two transverse modes $k_x=\pm\pi/2$ span precisely the protected two-dimensional subspace per longitudinal momentum. Its projector has zero longitudinal derivative in the ring basis. At band contact, extra dispersive zero modes may join the full zero-energy eigenspace. For $L\ge3$ and $0\le t_d\le t/2$, filling the negative branch twice and the remaining particles at zero energy gives the noninteracting half-filled ground-state energy $-4Lt$ for all $\phi$. This follows from $\sum_j\cos[(2\pi j+\phi)/L]=0$. The interacting theorems use $U>0$ and real hopping at zero twist.
+
+For a half-filled graph with disjoint twins, the interchange of one twin pair is diagonal in the symmetric/antisymmetric orbital basis. Its second-quantized action is the sign $(-1)^{n_d}$, including both spin components. The trace argument in the main text applies in every dimension. As a direct numerical check, we diagonalized the site Hamiltonian in all 14 half-filled spin sectors of the three-site path, four-site star and four-site cycle at $U/t=1.5$. Acting on each eigenvector with the signed physical permutations gives 24 tests, including a sublattice-exchanging quarter-turn. Their largest residual is $2.7\times10^{-15}$. The path and star have unequal sublattices. At general particle number, pair operators with two distinct protected orbitals carry an exchange sign for each of them. This gives the vanishing off-cell singlet transfer in every simultaneous parity eigenstate or symmetry-invariant mixture. A coherent superposition of degenerate, different parity sectors need not be invariant.
+
+The parity sectors also quantify the size of the 20-site calculation. There are ten protected and ten complementary spatial orbitals. A specified parity pattern with $q$ odd protected orbitals has $(10,9)$ dimension
+\[
+ [x^{10}y^9]\,(1+x)^{10}(1+y)^{10}(x+y)^q(1+xy)^{10-q}.
+\]
+The largest block has 33,680,900 determinants. Multiplying each coefficient by $\binom{10}{q}$ and summing gives 31,031,617,760. Our dual computation uses translation and spin blocks. These combinatorial dimensions describe the physical sector and do not measure the number of amplitudes stored by the solver.
+
+\input{pair-channel-proof.tex}
+
+\section{Small clusters from integer linear algebra}
+Construct the site Hamiltonian independently using bit masks for the two spin populations. A hop between two sites has sign $(-1)^k$ where $k$ is the number of occupied sites between them in that spin string. The diagonal is $U$ times the number of doubly occupied sites. For the four parameter sets of the paper all matrix entries are exactly representable both in units $t/100$ and $t/65536$.
+
+In each even sector a floating-point eigenvector supplies an integer vector $v$ by rounding $2^{20}$ times each component. The verifier computes
+\[
+ u_{\rm even} = \frac{v^\mathsf{T}(4H/t)v}{4 v^\mathsf{T}v}
+\]
+in integer arithmetic, with range checks. For the odd sector choose a floor $f/65536$. Cholesky applied to $H/t-(f/65536+2^{-14})I$ proposes a lower triangular $Q$ on grid $2^{-29}$. In units $2^{-58}$ test the \emph{integer} residual
+\[
+ R=2^{58}(H/t-fI/65536)-QQ^\mathsf{T}.
+\]
+Here $Q$ contains integer numerators. The verifier checks $R_{ii}>\sum_{j\ne i}|R_{ij}|$ for every row, bounding partial dot products by checked row norms. Strict diagonal dominance and positive diagonal entries give $R\succ0$. Rayleigh's principle and the odd floor then give $\dd/t\le u_{nn}+u_{n-1,n-1}-2f/65536$ without estimating an eigenvalue error from a residual.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}\toprule
+Sites & $n$ & $U/t$ & $t_d/t$ & Odd dimension & $f$\\\midrule
+8 & 4 & 1.50 & 0.50 & 3,920 & $-424504$\\
+8 & 4 & 0.75 & 1.00 & 3,920 & $-489736$\\
+8 & 3 & 2.00 & 1.00 & 1,568 & $-474206$\\
+12 & 2 & 1.50 & 1.00 & 792 & $-772134$\\\bottomrule
+\end{tabular}
+\end{center}
+The integer witnesses and inequalities are constructed from the physical graph. A separate numerical diagnostic constructs all 120 pair-removal columns from the half-filled eight-site ground vector in the protected/complementary basis, forms their common Gram matrix in 7,056 output determinants, checks its trace of 28, and diagonalizes both subspaces. There are 92 columns containing a protected orbital and 28 containing only complementary orbitals. These numerical checks provide controls on conventions and signs. At $u=1.5,v=0.5$ the largest numerical eigenvalues in the 92- and 28-column blocks are $0.936750310195$ and $0.974618039549$, and the largest cross-block entry has magnitude $3.56\times10^{-16}$. At the equal-hopping half-filled point they are $0.666237837155$, $0.996140534396$ and $6.14\times10^{-15}$, respectively.
+
+\paragraph{An open binding neighborhood.}
+For eight sites $D$ counts double occupancies, and $\partial(H/t)/\partial u=D$ has spectrum in $[0,\min(N_\uparrow,N_\downarrow)]$. Increasing $u$ by $\delta u>0$ raises the two even energies together by at most $7\delta u$, while the odd energy is nondecreasing. For decreasing $u$ the odd energy decreases by at most $3|\delta u|$ and the even energies do not increase. The inter-ring hopping alone has two disjoint $K_{2,2}$ components. For each spin its one-body spectrum is $-2,-2,0,0,0,0,2,2$. On full spinful Fock space the norm of $\partial(H/t)/\partial v$ is at most eight. Applying this bound to the two even energies and twice the odd energy yields $32|\delta v|$. This proves the open binding inequality in the main text, independently of any derivative of a many-body eigenvalue. At 20 sites the same argument gives $19|\delta u|+32(1+\sqrt5)|\delta v|$ in place of the eight-site correction. Indeed, for either spin the positive one-body inter-ring energies sum to $4\sum_{j=0}^4|\cos(2\pi j/5)|=4(1+\sqrt5)$. Combined with either strict 20-site ceiling this gives an explicit open neighborhood about that point as well.
+
+\input{bound-pair-proof.tex}
+
+\input{four-ring-proof.tex}
+
+\section{Twenty-site variational and dual certificates}
+The two real-space models use exactly $t=U=1$ and $t_d=3/20$ or $1/4$. An NVIDIA B200 GPU DMRG campaign proposes four two-site DMRG states. A charge-resolved rounding step yields spin-interleaved real matrix-product states with integer entries in units $2^{-22}$. The first and last bond charges are $(0,0)$ and $(n,n)$, and every nonzero entry obeys the local particle-number increment. The energy verifier contracts the rational site Hamiltonian, including the Jordan--Wigner parity strings. The norm is enclosed away from zero. An integer midpoint and outward error radii enclose each transfer, using an upper bound on the squared site transfer norm from its integer Gram matrix. The normalized upper endpoint is a variational bound for the exact physical sector. Each saved file defines a new trial state in its own right. DMRG convergence, the target penalty energy and the measured mean number are unnecessary for this inference.
+
+For the odd sector we use positivity of particle, hole, particle--hole and three-index anticommutator moment matrices ($D,Q,G,T_1,T_2'$) and their linear anticommutation and contraction identities. Averaging a ground-state density operator over translations preserves the energy. For real coefficients in the momentum basis, the real part is a feasible moment functional of the same energy. For each block $j$ the dual supplies multipliers $y$ and a shift $s_j\ge0$ such that $C_j-A_j^\ast y+s_j I$ is positive semidefinite. With a trace bound $T_j$ for each physical block, weak duality gives the energy floor
+\[
+ b^\mathsf{T}y-\sum_j s_j T_j .
+\]
+The replay reconstructs the coefficient tables from the model, regenerates the complete certificate and compares its BLAKE3 digest with that of the original file. It then verifies the dual arithmetic with outward rounding. A digest match establishes file identity. The energy inequality additionally requires the moment identities, trace bounds and numerical verifier. The smaller real-space Gram calculation uses a separate implementation without those components.
+
+\paragraph{Real-space to momentum-space error.}
+For $L=5$, $\cos(2\pi j/5)$ is one of $1,(\sqrt5-1)/4,-(\sqrt5+1)/4$. The checker encloses $\sqrt5$ between $629397181890196/2^{48}$ and the next number on that grid by exact integer squaring. For each of the twenty diagonal one-body coefficients it checks an error less than $2^{-40}t$ and verifies all off-diagonal entries vanish. It tests all $20^4$ interaction entries against the momentum selection rule. Each retained coefficient differs from $1/20$ by less than $2^{-56}$. Only $20^3$ opposite-spin monomials contribute for uniform on-site repulsion; each has norm at most one. With 19 electrons the full physical objective error is consequently at most
+\[
+ (19\,2^{-40}+8000\,2^{-56})t <2^{-32}t .
+\]
+We subtract $2^{-32}t$ from the replayed lower endpoint before combining the three energies. The four rank-384 trial states and two compact dual files suffice for the full replay. Each compact dual contains 272,736,784 bytes before compression. A CPU expands each to the original 15,807,965,000 bytes using the published assembler. Solver restarts may produce different feasible duals and different, valid lower bounds.
+
+\section{Finite boundary twists and harmonic ambiguity}\label{sec:twists}
+Historical twisted-boundary runs paired dual lower endpoints with floating-point matrix-product energy estimates. The following intervals describe those recorded endpoints. They have lower verification status than the fixed-spin energy and full-dual replays at zero twist. For $D(\phi)=E(\phi)-E(0)$, subtract the opposite endpoints of the two energy intervals; $D(0)=0$ exactly.
+\begin{figure}[ht]\centering
+\input{Figure-flux-curve.tex}
+\caption{Finite-twist energy differences. Whiskers show the reported endpoint intervals. Symbols mark their midpoints. The two series have different interaction and hopping parameters.}
+\end{figure}
+The midpoint contrast $B=E(\pi/2)-[E(0)+E(\pi)]/2$ lies between $0.02593t$ and $0.04458t$ on the 12-site grid and between $0.02256t$ and $0.05708t$ on the 16-site grid using these energies. A single fundamental cosine gives $B=0$. But $\sin^2(3\phi)$ and $\sin^2\phi$ agree at all five sampled angles. A sixth harmonic can therefore give the same samples as a second harmonic. Also $a(1-\cos 8\phi)$ vanishes at all five points and changes $E''(0)$ by $64a$. Finite differences at $\pi/4$ and $\pi/2$ give secants. Bulk stiffness and a half-flux period require additional evidence.
+
+One matched comparison uses $u=1.25$ and $v=0.45$. On four rings the reported endpoints give $D(\pi)\ge0.0817573t$. On three rings concavity of $E(u)$ in $u$, at fixed twist and particle number, gives
+\begin{align*}
+ E_0(1.25)/t &\ge [-12+5(-9.2975804966)]/6,\\
+ E_\pi(1.25)/t &\le 1.5(-9.4947351817)-0.5(-8.8717720650).
+\end{align*}
+Here $E_0(0)/t=-12$ and $E_0,E_\pi$ denote zero and $\pi$ twist. These endpoints give $D(\pi)<-0.05823t$. The signs compare these two lengths at the same parameters. Other lengths require separate analysis.
+
+\paragraph{Additional controls and scope.}
+The two 20-site doped runs at $t_d/t=(\sqrt5-1)/2$ produced positive ceilings, leaving the binding sign unresolved. The separately tabulated coupled $K_{3,3}$ study concerns another graph; its two-cluster negative estimate and three-cluster positive ceilings do not give size scaling for this strip. The 18-site $\mathbb Z_{18}$ ring is also a different graph. Original data tables, evidence classifications, parameters, full replay logs and checksums accompany the preprint. All extensive-eigenvalue exclusions in this work follow from the symmetry argument, independently of these numerical comparisons.
+
+\section{Replaying the distributed evidence}
+The companion large archive contains the four even-sector states, both compressed odd-sector duals and a native x86-64 Linux checker. Run the supplied executable with \texttt{--verify-20-site-archive witnesses} within that archive. Its CPU replay used 45.7 GiB peak resident memory on the reference machine. The reported ceilings are rounded upward from $-0.0087518424713479686t$ and $-0.0022798098958887176t$. All six distributed witness files have SHA-256 records. Full 256-bit certificate digests are recorded in the manifest. A reviewer can therefore compare model, particle counts, energy intervals and original file identity separately.
+
+The four-ring records contain the physical trial moments, dual bounds and integer spectral panels.
+
+The historical duals used in the first 20-site campaign were stronger numerically at these points, but that campaign recorded approximate even-sector trial energies. The two new rows in the main text use the complete sets of witnesses distributed with this version. Both computations took place within the project. Reproduction in an independent group would additionally test platform and implementation assumptions.
+\clearpage
+\input{thermodynamic-binding.tex}
+\input{low-energy-charge.tex}
+\clearpage
+\input{thermodynamic-limit-theorem.tex}
+\clearpage
+\input{graded-pair.tex}
+\clearpage
+\input{charge-dressings.tex}
+\clearpage
+\input{open-strip-results.tex}
+\ifdefined\FullEdition\else
+\begingroup
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{NSY2018} B. Nachtergaele, R. Sims and A. Young, Lieb--Robinson bounds, the spectral flow, and stability of the spectral gap for lattice fermion systems, in \emph{Mathematical Problems in Quantum Physics}, Contemp.\ Math.\ \textbf{717}, Amer.\ Math.\ Soc., Providence, RI (2018), pp.~93--115, \href{https://arxiv.org/abs/1705.08553}{arXiv:1705.08553}; see also Quasi-locality bounds for quantum lattice systems.\ I.\ Lieb--Robinson bounds, quasi-local maps, and spectral flow automorphisms, J.\ Math.\ Phys.\ \textbf{60}, 061101 (2019).
+\bibitem{RS2} M. Reed and B. Simon, \emph{Methods of Modern Mathematical Physics.\ II:\ Fourier Analysis, Self-Adjointness}, Academic Press (1975), Theorem~X.39.
+\end{thebibliography}
+\endgroup
+\fi
+\ifdefined\FullEdition\expandafter\endinput\fi
+\end{document}

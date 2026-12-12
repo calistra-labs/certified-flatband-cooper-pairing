@@ -1,0 +1,580 @@
+\section{Charge at a cut and a dressed pair}\label{sec:cut-pair}
+
+Moving a hole across a cut changes the charge parity on each side. For a
+neutral fluctuation this forces at least two rings out of the low-energy
+neutral sector. We use the resulting larger energy denominator even
+when a commutator has lost its distinguished end. A second improvement
+comes from allowing the pair to visit either neighbor of its marked ring.
+
+\begin{theorem}[Four inter-ring bonds]\label{th:graded-pair}
+At $U/t=3/2$ and $|t_d|/t\le 73/1000=0.073$, the thresholds in the
+interacting infinite-strip ground state obey
+\begin{equation}\label{eq:graded-masses}
+ m_1/t\ge0.436279296875,\qquad
+ m_2/t\le0.870678470743,\qquad
+ (m_2-2m_1)/t\le-0.001880123007 .
+\end{equation}
+The periodic energies satisfy
+$\limsup_{L\to\infty}\dd(L)/t\le-0.001880123007$.
+\end{theorem}
+
+Thus the cost $m_2-m_1$ of the second removal is strictly below $m_1$.
+The uniform statement for every $L\ge2$ in Theorem~\ref{th:thermo-main}
+retains its original domain. For comparison, the three interval
+calculations at this interaction give the following bounds, in units of $t$.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Replay & Endpoint & $m_1$ floor & $m_2$ ceiling & $m_2-2m_1$ ceiling\\
+\midrule
+\texttt{--end-charge}      & $37/2000$ & $0.439453125$ & $0.877153290831$ & $-0.001752959169$\\
+\texttt{--vacuum-response} & $3/80$    & $0.4375$ & $0.870695998112$ & $-0.004304001888$\\
+\texttt{--graded-pair}     & $73/1000$ & $0.436279296875$ & $0.870678470743$ & $-0.001880123007$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Two local inequalities}
+
+We prove Theorem~\ref{th:graded-pair} using the centered Hamiltonian
+\eqref{eq:thermo-KL-def}, the rotations \eqref{eq:thermo-SI-def} and the
+stopped expansion \eqref{eq:thermo-stopped-duhamel}. Set $t=1$.
+Write $t_d=\lambda u$, $|\lambda|\le1$, with $u$ the upper endpoint.
+An interval of length $j$ contains $j+1$ rings. Write $\phi$ for the
+product of isolated half-filled vacua on the indicated interval,
+$P=\ket{\phi}\bra{\phi}$, $Q=1-P$ and $q_i=1-P_i$.
+A ring is unmarked if its two dark occupations have parity bits $11$.
+Let $p_i$ project onto unmarked rings with odd electron number. On a
+bond put $G_0=\widetilde K_0+\widetilde K_1$, $F=uV$, $F'=QFQ$,
+$v=8u$ and $v_0=u v_0^{(4\mathrm b)}\ge\|F\phi\|$ using the
+isolated-ring column bound.
+The operator norm of $F$ is at most $v$. On a unit product across
+the bond with fixed charge on one side its squared norm is
+\[
+ 4u^2\operatorname{tr}\{\rho(1-\rho')+(1-\rho)\rho'\}\le16u^2 .
+\]
+The two transfer directions are orthogonal. In a basis diagonalizing
+one of the two four-mode density matrices, each diagonal contribution
+to the trace is at most one.
+
+In \eqref{eq:thermo-2r} use allowance $\bar\eta$. Give a neutral ring
+penalty $\gamma(q_i\mathbf 1_{N_i=4}+P_{S=0,\mathrm{ex},i})$, with the
+second projection selecting the excited neutral singlets. Give nonneutral
+rings penalty $\mu$, except on $p_i$. There the penalty is $o$ if the
+neighbor is unmarked and $\mu+\sigma$ otherwise. In addition to the
+ordinary lifted test, check on each unmarked block
+\begin{equation}\label{eq:cut-square}
+ G_0/2-\bar\eta\,1-\sigma_i(p_0+p_1)/2+P-cF^2\succ0 .
+\end{equation}
+Here the subscript in $\sigma_i$ denotes the internal reserve, constant
+over the chain. Restricting to $Q$, using $\|QFQy\|\le\|FQy\|$ and
+then extending by zero on $P$ gives
+\[
+ G_0/2\ \ge\ \bar\eta(q_0+q_1)/2+\sigma_i(p_0+p_1)/2+c(\lambda F')^2 .
+\]
+The ordinary test extends to the full interval by parity reflection
+and convexity. The square test scales quadratically. Averaging the
+two signs and inserting a vacuum neighbor supplies the exposed half
+weights on an open interval.
+
+The replay uses the least binary64 upper enclosure of $73/1000$ and
+outward-rounded 212-bit quad-double interval arithmetic (QDI). It
+checks 1,072 ordinary blocks covering 65,536 states, and 61 additional
+squared-hop blocks, with
+\[
+\begin{aligned}
+  \mu&=0.436279296875,& \gamma&=0.068359375,& o&=1.5234375,\\
+  \bar\eta&=0.009033203125,& \sigma&=0.875,&
+  \sigma_i&=0.1875,\qquad c=5.625 .
+\end{aligned}
+\]
+In particular $o-\sigma\ge\mu>\gamma$.
+
+\subsection{First rotation and the source on three rings}
+
+On the neutral singlet vacuum complement split by the charge parity of
+one ring. With $g_o=2a_{1,\mathrm{sym}}^{\rm lo}$ and
+$g_e=2g_{s1}^{\rm lo}$ from the isolated-ring estimates, define
+\[
+ X=(G_0+P)^{-1}F\phi,\quad Y=(G_0+P)^{-1}QFX,\quad
+ C=\|V_{12}(X_{01}\otimes\phi_2)\| .
+\]
+The first two columns have odd and even ring charges, respectively.
+For componentwise residual bounds $\epsilon_X,\epsilon_Y$ in the
+346-dimensional block the norm errors are at most
+$e_X=16\cdot19\epsilon_X$ and $16(19\epsilon_Y+8u e_X)$.
+Indeed $\sqrt{346}<19$ and the lifted free inverse has norm below 16.
+For $C$, the calculation sums signed amplitudes with identical final
+occupations before squaring, including an error allowance $8e_X$.
+It gives
+\[
+ \|X\|<0.011595434,\quad \|Y\|<0.002858815,\quad C<0.025139375 .
+\]
+These values include the factor $u$ in $X$.
+
+Write the two-ring ground vector as $\phi+w$, with eigenvalue
+$\delta\le0$. The bounds on $G_{0,e}^{-1}F'_{eo}$ and
+$G_{0,o}^{-1}F'_{oe}$ are $f_e=(2cg_e)^{-1/2}$ and $f_o=v/g_o$.
+For the former take the adjoint and use \eqref{eq:cut-square} on
+$G_{0,e}^{-1}y$. They hold also for nonnegative shifts of the free
+inverses. Thus $D_0=1-f_ef_o>0$ excludes a zero eigenvalue of the
+compression throughout continuation from $\lambda=0$. At zero shift
+eliminate the odd component of $-(G_0+\lambda F')^{-1}\lambda F\phi$
+on $Q$. Its even and odd components are bounded by $r_e,r_o$ below.
+Adding the shift $-\delta$ decreases the total norm, whence
+\[
+ r_e=\|Y\|/D_0,\quad r_o=\|X\|+f_or_e,\quad
+ \|w\|\le r=(r_e^2+r_o^2)^{1/2},\qquad |\delta|\le d=v_0r .
+\]
+For the actual shifted vector one obtains
+\[
+ \|w_e\|\le e=r_e+\frac{f_e d\|X\|}{g_o D_0},\quad
+ \|w_o+\lambda X\|\le e_o=(ve+dr)/g_o,\quad
+ \|P_{\rm far}w\|\le s_0=vr/g_{s0}^{\rm lo}.
+\]
+Indeed replacing the inner shifted response by $X$ costs at most
+$d\|X\|/g_o$. The outer shifted inverse adds a contraction and the
+feedback is at most $f_ef_o\|w_e\|$. Projection onto the far vacuum
+leaves one excited neutral singlet, with no contribution from $F\phi$.
+
+For $w\ne0$ set $a=w/\|w\|$, $b=\lambda F\phi$ and
+$\tau=\tan(\tfrac12\arctan\|w\|)$. Multiplication by the rotation
+in the plane of $\phi,a$ changes the lower block by
+\[
+ \Delta_1=-\tau(\ket a\bra b+\ket b\bra a)-\delta\tau^2\ket a\bra a .
+\]
+Here $\langle a,b\rangle=\delta/\|w\|$. Put $R'=(1+r^2/4)d$,
+$R=R'+d$. Before scalar subtraction the error
+$\Delta_1+\delta P$ has norm at most $R'$. After subtraction
+$R_1=\Delta_1-\delta Q$ has norm at most $R$ and is positive
+semidefinite. Indeed the largest eigenvalue of the cross term in
+parentheses is at most $\|b\|+\delta/\|w\|$. Since
+$\tau\le\|w\|/2$ and $\|w\|\le|\lambda|r$, the lower bound on $Q$
+is $(3|\delta|-\lambda^2d)/2$. The trial $\phi-\lambda X$ gives
+$-\delta\ge\lambda^2g_o\|X\|^2/(1+\|X\|^2)$, sufficient by the
+interval check using the lower enclosure in the numerator.
+At zero coupling $R_1=0$.
+
+For the neighboring bond the leading commutator uses
+$F(t')=(1-t'P)F(1-t'P)=(1-t')F+t'F'$ at $0\le t'\le1$.
+It changes the charge on the first bond, so the commutator is
+off-diagonal relative to the rotation plane tensored with the exterior.
+Its norm is determined by the block acting from that plane.
+The two squared column norms before the right projection correction
+are at most $(4ur)^2$. Only the far-vacuum projection can contribute
+to their overlap, bounded by $16u^2rs_0$. The correction on $w$
+costs at most $t'v_0e$ since its odd component has no shared-ring
+vacuum. On the vacuum input the hop must follow the generator.
+The odd contribution then uses $C+4e_o$ per unit $u$ and the
+even contribution is orthogonal to it. Summing both placements
+and integrating gives bounds for the entire source, its odd and
+even parts and its vacuum column, respectively. With
+$x=1025/1024$ and the upward weight factor $x^2$ they are
+\begin{align*}
+ L&=2x^2(4u\sqrt{r^2+rs_0}+v_0 e/2),&
+ L_o&=8x^2ur,\\
+ L_e&=2x^2(4u\sqrt{e^2+es_0}+v_0 e/2),&
+ L_v&=2x^2u\sqrt{(C+4e_o)^2+16e^2}.
+\end{align*}
+For the interpolation error use
+$X_d=(1+r^2)(v_0+r(v+d))+2rv$ and $H=2x^2(R'+rX_d/3)$.
+Twice differentiating the plane conjugation bounds the error from
+the chord by $t'(1-t')rX_d$. The endpoint error adds $t'R'$.
+The integral of the resulting commutator bound for both placements
+therefore costs $Hr$ for the odd part and $He$ for the even part.
+The error vanishes on marked bonds, where the rotation acts trivially.
+
+\subsection{Which charge information survives an overlap?}
+
+Call a term of type A if it reverses the charge parity at a specified
+end and vanishes whenever any other ring of its interval is marked.
+Type B has no such restriction. If a generator touches only the
+specified end, its commutator can lose that designation. However,
+the product of the charge parities on all the other rings
+anticommutes with the original term by total charge conservation.
+The generator commutes with that product. Acting on the vacuum,
+the commutator therefore gives odd charge on each side of the cut.
+Its operator norm counts in B but its vacuum column has zero
+diagonal and a better inverse bound.
+
+Let $G$ be the previously processed Hamiltonian on the neutral
+unmarked singlet complement. Compress it according to the parity
+of the charge to the left of a cut. The local tests, after the form
+costs justified below, give $G_e\ge g=2\gamma$ by the singlet count
+of Sec.~\ref{sec:thermo-proof}. For odd parity there is an odd
+ring on each side, giving $G_o\ge h_c=2(o-\sigma_i)$. At an end
+the crossing hop and all A terms designated there vanish in this
+compression. Retaining the entire isolated end energy and the
+exposed half weight on the remaining interval improves this to
+\[
+ h_a=a_{1,\mathrm{sym}}^{\rm lo}-\bar\eta+o-\sigma_i .
+\]
+In the even compression the crossing hop has zero diagonal. Apply
+\eqref{eq:cut-square} there instead of the ordinary bond estimate
+to obtain $G_e\ge c(\lambda F')^2$ in this block. If the remaining
+crossing terms cost $d_*$, then
+\[
+ \|G_e^{-1/2}G_{eo}\|\le z=c^{-1/2}+d_*/\sqrt g,\qquad
+ \|G^{-1}P_o\|\le\alpha(h,d_*)=\frac{\sqrt{1+z^2/g}}{h-z^2},
+\]
+where $P_o$ selects the odd block. The second inequality follows by
+eliminating the even component. All denominators are checked positive.
+
+\subsection{Finite sums up to 64 bonds}
+
+At length $k$ write $a_k,b_k$ for the sums of operator norm bounds
+per translate in A and B, already summed over orientations.
+Use $u_k,w_k,y_k$ for the A, unrestricted B and odd-cut B vacuum
+column bounds, respectively, and $d_k$ for the absolute diagonal.
+With $W_j=(j+1)x^j$ the two inverse bounds at step $k$ are
+\[
+ \alpha_a=\alpha\Bigl(h_a,R+\sum_{j=2}^{k-1}(a_j+\ell_j)\Bigr),\qquad
+ \alpha_c=\alpha\Bigl(h_c,R+\sum_{j=2}^{k-1}W_j(a_j+\ell_j)\Bigr).
+\]
+There is one position at the end and at most $j$ at a general cut.
+For $k\ge2$, including the leading source from the preceding step, put
+\begin{equation}\label{eq:cut-angle}
+ v_k=a_k+b_k,\qquad
+ s_k=\frac{\alpha_a u_k+w_k/g+\alpha_c y_k}
+ {1-(d_k+65v_k/64)/g},\qquad
+ \ell_k=b_k+d_k+3s_kv_k .
+\end{equation}
+Require $2v_k<g$ and $s_k<0.01$. Turn on the new interaction
+continuously. While the correction to the vacuum has norm at most
+$1/64$, the vacuum equation bounds the absolute eigenvalue by
+$d_k+v_k/64$. In the complementary equation the new perturbation
+also costs $v_k$. Applying the inverse to the three columns gives
+\eqref{eq:cut-angle}, strictly improving the assumed bound.
+The simple eigenvector therefore continues with nonzero vacuum
+overlap, and $s_k$ bounds both its correction and the generator.
+The rotation formula, with the vacuum diagonal first subtracted,
+bounds the error from the compressed A terms by $\ell_k$, also
+during interpolation with their compressions. At the end the full
+processed interaction and each compressed A term annihilate the
+vacuum, hence so does their difference.
+
+Here are the sums defining the finite calculation. Each entry
+contributes its norm to the corresponding column unless discounted
+below. Only unrestricted B entries pay a diagonal, equal to their
+norm unless specified. A leading source held aside at one step
+enters at the next step without the further propagation at the
+step of its creation.
+\begin{enumerate}
+\item At scale one hold aside the A term $L$ with column $L_v$
+at length two. Add $Hr,He$ to A and B there. At lengths two and
+three add $r(L+L_o)$ to A and $rL_e$ to B, giving the last entry
+at length three an odd cut. A generator avoiding the designated end
+preserves it. A generator hitting it kills any mark there and the
+odd piece flips the opposite end. Only the even piece may lose
+the designation. For the first insertion the commutator factor two
+is offset by a mean remaining time at most $1/2$ for the
+nondecreasing affine source bound.
+\item At scale $k\ge2$ hold aside at length $k+1$ the A term
+\[
+ p=2s_k f,\qquad f=\sqrt{(4u)^2+(4u+v_0)^2},\qquad
+ \text{column}\ \le 8us_k+s_kp .
+\]
+The two plane inputs cost $4u$ and $4u+v_0$ by the product bound
+and projection correction. With exterior vacuum each costs $4u$.
+Summing the interior conjugation avoiding the end moves the input
+by at most $s_k$. The other interior contributes $s_kp$ to B at
+$k+1$. For each $1\le i\le k$ add $s_kp$ to each class at
+$k+1+i$, giving B an odd cut if $i=k$.
+\item At $k+1$ add $4s_kR'$ to B with zero diagonal and column
+$2s_kR_v$, where $R_v=R'+v_0s_0/2$. The scalar commutes, and
+$R_1$ kills the vacuum in one order. In the other, the exterior
+vacuum is orthogonal to the exterior charge of $b$ in $\Delta_1$.
+The surviving cross term is bounded by $v_0s_0/2$.
+\item For $2\le j\le k$ and $1\le i\le j$ add $2s_kU_j$ to A
+and $2s_kV_j+4s_k\ell_j$ to B at $k+i$. Take $U_j=V_j=a_j$
+for $j>2$. Write $a_2^{\rm rest}$ for the A mass at length two
+excluding $L$. Then
+$U_2=a_2+L_o$ and $V_2=a_2^{\rm rest}+L_e$, by the same recovery
+of the opposite end as in the first step. The $V_j$ term has an
+odd cut at $i=j$. For $j<k$ halve the column bounds and set the
+diagonal to zero since one commutator order kills the vacuum.
+At $j=k$ keep the full interpolation bounds.
+\item Propagate pending entries in increasing order of length $m>k$,
+writing $a_m,b_m$ here for their current totals and $s=s_k$
+($s=r$ at scale one). Sum contained generators as unitary
+conjugations except for the one interior touching the A designation.
+Transfer its bound $2s a_m$ to B at the same length and use the
+updated $b_m$ below. Add $(m-k)s a_m$ to the A column and
+$2(m-k+1)s b_m$ to the unrestricted B column and diagonal for
+the interior motion. For each $1\le i\le k$ add $2s a_m$ to A
+and $2s a_m+4s b_m$ to B at $m+i$. The first B summand has an
+odd cut at $i=k$.
+\end{enumerate}
+The transfer at fixed length is one way. Every other unsummed
+insertion increases length, so this forward substitution bounds
+the ordered integrals with no truncation of their order.
+
+\subsection{Closing the infinite tail}
+
+Put $K=64$. Above $K$ keep the two weighted norm sums and discard
+column discounts on entry. For $m\ge k$,
+\[
+ 4\sum_{i=1}^k W_{m+i}/W_m
+ \le4x^k\left(k+\frac{k(k+1)}{2(m+1)}\right)\le6W_k .
+\]
+Extensions preserving A cost at most $3W_k$ per unit angle.
+The transfer to B, including the one interior, costs at most
+$2(1+\sum_{i=1}^k W_{m+i}/W_m)\le3W_k$.
+At each prefix step, including the step of entry, apply
+$(A_0,B_0)\mapsto e^{6W_k s}(A_0,B_0+3W_k s A_0)$
+to the accumulated tail. Include the last held source at $K+1$
+after that step. Denote the resulting bounds by $A_0,B_0$.
+
+Let $a,b,s$ now denote proposed upper bounds on the weighted A, B
+and angle sums for $k>K$. For $n=K+2$ use
+\[
+ \ell=2b+3s(a+b)/n,\quad E=e^{6s},\quad J=3s,\quad
+ H_j=\sum_{i=1}^j x^i(1+i/n).
+\]
+The $H_j$ bound the sums of placement ratios $W_{k+i}/W_k$.
+Define
+\begin{align*}
+ U_*&=2\sum_{j=2}^K H_j U_j,& V_*&=2\sum_{j=2}^K H_j(V_j+2\ell_j),\\
+ P_*&=2H_1 f s,& P_v&=8H_1us,\qquad Z=4H_1R',\qquad Z_v=2H_1R_v .
+\end{align*}
+Drop cut discounts for interactions generated wholly in the tail.
+The operator and column bounds are
+\begin{align*}
+ A_s&=A_0+s(U_*+3a),& B_s&=B_0+s(Z+V_*+3a+6\ell),\\
+ a'&=E(A_s+P_*),& b'&=E[B_s+J(A_s+P_*)],\\
+ M_*&=JE(A_s+P_*),\\
+ A_v&=P_v+A_0+s[(1/2+s)U_*+3a]+M_*+sP_*,\\
+ B_v&=B_0+s[Z_v+sZ+(1/2+s)V_*+3a+6\ell]+M_*+2JE B_s .
+\end{align*}
+Indeed the previously processed terms cost half on the vacuum.
+A discounted column born at $k+i$ with $i\le K$ sees at most
+$K+1$ interiors at each remaining step before it is processed.
+Their total drift costs at most $s$ since $W_k\ge n$.
+The first A extension and the transfer from A to B are each
+bounded by $M_*$. The B extensions use $E-1\le 2JE$.
+
+In $\alpha_a$ use the entire prefix and add $(a+\ell)/n$ to
+the crossing cost. The final tests are $s<0.1$, $2(a+b)<ng$ and
+\[
+ a'<a,\qquad b'<b,\qquad
+ s'=\frac{\alpha_a A_v+B_v/g}{1-2(a+b)/(ng)}<s .
+\]
+At each successive length count processed terms together with
+pending sources, stopping their propagation when processed.
+The first two estimates use only preceding rotations. The last
+then includes the new one, whose individual bound is at most
+$s/n<0.01$. The form costs below bound every partial sum as well.
+This inductive use of the strict tests needs no assumption of
+convergence. Here are values of the witness and its image rounded
+for display in units of $10^{-6}$. The interval comparisons precede
+the rounding.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & A mass & B mass & Angles\\
+\midrule
+Proposed & 39.887767 & 4.741439 & 35.367753\\
+Image    & 39.887327 & 4.741231 & 35.365995\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The one-hole lower bound}
+
+Separate absolute errors from those reducing the energy. With sums
+over $2\le j\le K$ put
+\[
+\begin{aligned}
+ A&=\sum_j W_j a_j+a,& B&=\sum_j W_j b_j+b,&
+ D&=\sum_j\sqrt{j+1}\,a_j+a/\sqrt n,\\
+ O&=\sum_j W_j\ell_j+\ell,&
+ O^-&=\sum_j W_j(b_j+d_j+s_jv_j/2)+\ell .
+\end{aligned}
+\]
+For the latter bound first subtract the actual vacuum diagonal
+at each step. The shifted ground eigenvalue is nonpositive. The
+rank-one term in the rotation formula is then nonnegative and
+the negative part of the cross term costs at most $s_jv_j/2$.
+The subtracted diagonal costs at most $d_j$. We retain $O$ for
+absolute bounds, including the crossing estimates. The first
+remainder $R_1$ can be dropped on the lower side.
+
+For each compressed A term $T$ on $I$, let $P_{\rm odd}$ select odd
+charge at its designated end if unmarked, and odd total charge on
+the remaining rings if that end is marked. There can be no other
+mark on an active term. Charge conservation makes $T$ off-diagonal
+for this split. Hence
+\[
+ \pm T\le\|T\|(\epsilon Q_I+\epsilon^{-1}P_{\rm odd}),\qquad
+ P_{\rm odd}\le\sum_{i\in I}p_i .
+\]
+On the full chain take $\epsilon=A/\sigma$. On an unmarked interval
+only a term designated at a site can use the odd reserve there.
+Its weight at that site at length $j$ is at most $a_j$, with both
+orientations already included. Take
+$\epsilon_j=(D/\sigma_i)/\sqrt{j+1}$. Using
+$Q_I\le\sum_{i\in I}q_i$, the two choices spend at most $\sigma$
+and $\sigma_i$ per site respectively. With upward rounding of the
+split factors the ordinary cost satisfies
+\begin{equation}\label{eq:graded-budget}
+ O^-+\max\{A^2/\sigma,D^2/\sigma_i\}
+ \ \le\ 0.008998186\ <\ \bar\eta .
+\end{equation}
+The replay gives $A<0.067203077$, $B<0.002947023$,
+$O<0.004087428$ and $O^-<0.003836753$. The former split would
+require $4A\le1/16$, whereas $4A>0.2688$ here.
+
+After these costs the rotated one-hole sector has energy at least
+$\mu$ and the neutral complement has gap at least $\gamma$.
+In a cycle, stop each wrapping term at first wrap, charging it to
+the unused formal placements of Sec.~\ref{sec:thermo-proof}.
+No charge designation after wrapping is required. The norm left
+over is bounded by $(A+B)x^{1-L}$, which tends to zero.
+The exponential weights also give summable generators in both
+directions. Thus the stabilization and graph-norm argument of
+Lemmas~\ref{lem:thermo-aut}, \ref{lem:thermo-dyn-gs} and
+\ref{lem:thermo-thresholds} applies to the new bounds. In particular
+the lower form estimate passes to the physical one-hole sector
+after undoing the rotations.
+
+\subsection{The two arms of the pair trial}\label{sec:pair-arms}
+
+Let $p$ be the isolated normalized two-hole trial in sector $00$ at
+the center, with all other rings in their vacuum. Write $a_2^{\rm hi}$
+for its isolated energy ceiling. In the $00|11$ block with
+$N_\uparrow=N_\downarrow=3$, use the odd-odd part of
+$(G_0-a_2^{\rm hi})z=Vp$ to propose a real vector. What is certified
+is the Rayleigh comparison
+\[
+ \|z\|^2\le N,\qquad
+ 2\langle z,Vp\rangle-\langle z,(G_0-a_2^{\rm hi})z\rangle\ge C_2 .
+\]
+One can take $N<0.019647695$ and $C_2>0.092255180$.
+Reversing $z$ gives an upper bound below $-0.27676554$.
+Reflect the vector on the fermionic space to obtain the other
+arm. Use the normalized version of
+$p-\lambda u(z_L+z_R)$ in the rotated representation.
+The three components have distinct ring parities and one hop
+cannot change both outer parities. The free energy and incident
+hops therefore give at most
+\[
+ a_2^{\rm hi}-\lambda^2\frac{2u^2 C_2}{1+2u^2N}.
+\]
+On the two marked bonds the first rotation acts trivially, leaving
+scalar costs at most $2d$. Each next bond costs at most $R$ on
+its own arm and annihilates the other inputs.
+
+A center-to-arm A matrix element requires the mark at the
+designated end, with at most one placement of a given length
+on the relevant side. The odd part of the three-ring source
+flips the far ring, a vacuum on both inputs, so the cost is at most
+\[
+ M=a_2^{\rm rest}+L_e+\sum_{j=3}^K a_j+a/n .
+\]
+For B use the full placement sum $B$. To bound the diagonal observe
+that every incoming term touching the unique mark flips its charge
+parity there. The incident hops do so, a generator meeting the mark
+vanishes, and a term missing the mark cannot acquire it through any
+other generator. Processing subtracts only a scalar in this sector,
+which commutes with subsequent generators. This proves the assertion
+by induction. Terms touching the mark thus cost on the diagonal at most
+\[
+ C_\delta=\sum_{j=2}^K W_j(d_j+s_jv_j)+b+s(a+b)/n .
+\]
+Their nonscalar parts cannot connect the two arms, which have the
+same center parity. A term missing the mark cannot connect the arms
+on the line or change the center parity. Its diagonal on an arm
+costs at most $O$ after summing over the excited outer site, since
+A terms have zero diagonal.
+
+The resulting bound for the whole closed interval is
+\begin{align*}
+ m_2&\le a_2^{\rm hi}+\max\{0,\mathcal E\},\\
+ \mathcal E&=2d+2u^2N(R+O)+4u\sqrt N(M+B)+C_\delta
+             -\frac{2u^2 C_2}{1+2u^2N}.
+\end{align*}
+Indeed $r$ scales at least linearly in $|\lambda|$, and the even
+response, $d,R$ and every source at length two or more carry at
+least two powers. This follows by induction using the endpoint
+denominators. The tail witness multiplied by $\lambda^2$ still
+bounds the three sums. Each positive error is thus bounded by
+$\lambda^2$ times its endpoint bound, while the gain is at least
+$\lambda^2$ times the displayed gain. The maximum includes zero
+hopping.
+
+The gain exceeds $0.00098304985$ and the net excess is below
+$0.001944896902$. The outward comparison gives
+$m_2\le0.870678470743$. The inverse rotation of the local trial
+gives the same bound in the physical representation by
+Lemma~\ref{lem:thermo-thresholds}. The periodic trial has the
+same limiting estimate since the wrap error vanishes.
+Subtracting $2\mu$ proves both claims of
+Theorem~\ref{th:graded-pair} by \eqref{eq:thermo-dd-cancel}.
+\hfill$\square$
+
+\subsection{A limitation of the positive norm estimates}
+\label{sec:cut-limit}
+
+\begin{theorem}[Obstruction for the specified norm bounds]
+With the isolated-ring inputs fixed, no nonnegative choices of the
+reserves and no Cauchy--Schwarz split make the preceding positive
+recurrence, local tests and uniform trial comparison succeed at
+$u\ge3/32$.
+\end{theorem}
+\begin{proof}
+Tensor a one-ring trial with a vacuum neighbor. The mean hop
+vanishes and the allowance is charged only once. The following
+outward upper bounds on shifted Rayleigh quotients are negative.
+\begin{center}
+\small
+\begin{tabular}{@{}ccrr@{}}
+\toprule
+$(N_\uparrow,N_\downarrow)$ & Bits & Subtracted energy & Quotient ceiling\\
+\midrule
+$(1,3)$ & 11 & $0.09375$   & $-0.00045980$\\
+$(1,2)$ & 11 & $1.8203125$ & $-0.00124719$\\
+$(1,2)$ & 01 & $0.44921875$ & $-0.00008086$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $\gamma<0.09375$, $o<1.8203125$ and
+$\mu+\bar\eta<0.44921875$. The uniform trial ceiling is always at
+least $a_2^{\rm hi}>0.8671875$, requiring $\mu>0.43359375$ and
+hence $\bar\eta<1/64$. Independently, drop both nonnegative
+penalties in \eqref{eq:cut-square}. In the unmarked $(3,5)$
+block there is no vacuum lift. At $u_0=0.0999755859375$,
+$G_0/2-4u_0^2V^2$ has a Rayleigh quotient below $-0.01070357$.
+It follows that $cu^2<4u_0^2$, so $c<4.625$ at $u\ge3/32$.
+
+For a lower bound on the compulsory cost, set $u_*=3/32$,
+$\bar\eta=\sigma_i=0$, and increase $\gamma,o,c$ to the three
+caps just derived. Use lower enclosures of $\|X\|,\|Y\|,C$ at
+$u_0$ scaled respectively by $u_*/u_0,(u_*/u_0)^2,u_*/u_0$.
+All masses through a fixed length are monotone on the admissible
+domain. Lowering these inputs and the crossing costs, or raising
+the gaps and square coefficient, only decreases the positive sums
+and improves the inverse denominators. The tail never feeds back
+into the prefix. Even dropping the entire A form cost, the
+lower interval endpoint at length eight gives
+\[
+ O^-\ \ge\ \sum_{j=2}^{8}W_j(b_j+d_j+s_jv_j/2)
+ \ >\ 0.0163235376\ >\ 1/64 .
+\]
+This contradicts \eqref{eq:graded-budget}.
+\end{proof}
+
+The \texttt{--reserve-audit} replay distinguishes this obstruction
+from a failure of individual bond tests. At $\gamma=0.046875$,
+$\mu=0.4345703125$, $\bar\eta=0.00390625$ and $o=1.25$, both
+$\sigma=1/2$ and $\sigma=1$ pass all ordinary blocks at the
+upper binary64 enclosure of $0.10$. At $u_0$ with $o=1.46875$
+and $\sigma=1$, twelve blocks have certified negative directions.
+The obstruction uses explicit Rayleigh witnesses and the lower
+sum above. It gives no upper bound on the physical binding range
+and leaves the interval between $0.073$ and $3/32$ undecided by
+these two tests.
+
+Run the four modes with \texttt{calistra-hubbard-thermo-binding}.
+For the exact inputs and full-precision diagnostics see
+\path{verification/GRADED_PAIR.md}.

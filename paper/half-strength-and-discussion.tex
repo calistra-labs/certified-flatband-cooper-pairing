@@ -1,0 +1,201 @@
+\section{What can be proved at half-strength hopping?}\label{sec:half-strength}
+
+At $U/t=3/2$ and $t_d/t=1/2$ the two bright bands meet the dark
+orbitals at $k=\pi$. The parity of a dark orbital is still conserved.
+The inverse estimates used in Theorem~\ref{th:main-binding} do not
+extend to these parameters. We can nevertheless constrain the form
+of a possible sequence of one-hole states whose energies approach zero.
+
+\subsection{A low-energy hole would require more than a linear removal}
+
+In any periodic weak limit zero is excluded as an eigenvalue of
+nonzero charge. A sector with $n$ marked dark orbitals has excitation
+energy at least $(35/512)nt$. The one-hole ceiling
+$m_1/t<35521/65536$ therefore excludes eight or more marks
+(\suppsec{sec:lowcharge}{10}). In particular, a sequence with energy
+tending to zero would have vanishing weight in the marked sectors.
+
+Write $H_*=K_\omega/t$. For an arbitrary physical orbital $v$,
+including both spins and independent amplitudes on both sublattices,
+the linear annihilator $c(v)$ obeys
+\begin{equation}\label{eq:linear-main}
+ \langle c(v)\Omega,H_*c(v)\Omega\rangle\ge
+ 2^{-56}\|v\|_2^2\ge 2^{-56}\|c(v)\Omega\|^2 .
+\end{equation}
+The proof works also for periodic $L\ge12$. A second bound holds for
+an unmarked many-body operator $X$ of charge $-1$ on sublattice $A$.
+It can be a sum of arbitrarily many terms, each on at most $R$
+consecutive twins. Let $\theta$ reverse the order of products for
+the reflected action on $B$. For $F=X_A$, $\theta(X)_B$ or
+$X_A+\theta(X)_B$ one has
+\begin{equation}\label{eq:dressed-main}
+ \langle F\Omega,H_* F\Omega\rangle\ge c_R\|F\Omega\|^2,
+ \qquad c_R\ge e^{-C_0 R}
+\end{equation}
+with $C_0$ independent of the packet length, also for periodic
+$L\ge4R+8$. The three choices of $F$ are important. General differences
+of reflected many-body fields have a different interference sign.
+
+\paragraph{Why the two sublattices matter.}
+In the reflected representation the ground vector is a positive
+matrix $S$ of Hilbert--Schmidt norm one. On one copy let
+$\|Y\|_S^2=\operatorname{tr}(S Y^\dagger S Y)$ and
+$P=(-1)^{\widehat N}$. The bright hopping at half strength factors
+through the jumps $b_{i\sigma}+b_{i+1,\sigma}$ and their adjoints,
+denoted collectively by $\mathcal U$. For an odd matrix $X$ the cross
+energy satisfies
+\[
+ 2\operatorname{Re}\langle PXS,H_*(PSX)\rangle
+     =\sum_{u\in\mathcal U}\|\{u,X\}\|_S^2 .
+\]
+Expanding the imaginary-time evolution of $S$ on each side of this
+weighted norm gives an isometry into two independent histories of
+hops. On a finite interval, weighted histories select matrix elements
+of the local field. Their cost depends on the interval size and is
+independent of the total volume. This supplies the lower estimate for
+the part of $X$ orthogonal to the single bright annihilators.
+
+For a linear orbital the alternating mode can escape a bound based
+solely on $b_i+b_{i+1}$. The interaction commutator reverses sign under
+reflection. Let $B_-$ be the difference of the two bright removal
+vectors for a normalized momentum and spin orbital, divided by
+$\sqrt2$, and $D_-$ the corresponding combination of normalized
+interaction commutators. With $s=3/4$ one has
+\[
+ sD_-=(H_*+2+2\cos k)B_- .
+\]
+Two local jumps give $\langle D_-,H_*D_-\rangle\ge3\cdot2^{-21}$.
+The moment bound in \suppsec{sec:removal-costs}{13} consequently gives
+$288\|H_*^{1/2}B_-\|\ge s(3\cdot2^{-21})$ even at $k=\pi$.
+Squaring recovers the small constant in \eqref{eq:linear-main}.
+This explains why an interference zero in the hopping does not
+produce a zero-cost linear removal.
+
+The estimates concern Rayleigh quotients. A vector with a positive
+mean energy can still have weight arbitrarily close to zero.
+Moreover, the constant in \eqref{eq:dressed-main} depends on the
+support of each dressing. Neither estimate supplies a lower bound
+on the unrestricted $m_1$ at these parameters.
+
+\subsection{Open ends and the dependence on the initial state}
+
+For a numerical comparison we used open ends, all dark parities odd,
+no edge potential and one continuous DMRG stage at bond dimension
+$\chi=1024$ with native FP64 for the packed final contraction. The
+states at zero and one hole are shared between the two starts for
+the two-hole sector. We compare physical energies after removing
+the number penalty. The charge moment uses
+$q_i=4-N_i$ and $D_h=\sum_{i<j}(j-i)\langle q_iq_j\rangle_h$.
+
+\begin{table}[ht]
+\centering\small
+\caption{Open strips at $U/t=3/2$ and $t_d/t=1/2$. The signed moment
+is $D_2-2D_1+D_0$, measured in rings. The final stage used
+12 sweeps at 32 rings and 10 at each larger size.}\label{tab:open-main}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Physical $\Delta/t$} &
+ \multicolumn{2}{c}{Signed moment} & One-hole\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ $L$ & Centered & Split & Centered & Split & width\\
+\midrule
+32 & $-0.01071658$ & $-0.01069191$ & 4.7611 & 4.7650 & 20.79\\
+48 & $-0.01010032$ & $+0.00033375$ & 4.7890 & 19.3515 & 21.37\\
+64 & $-0.00959217$ & $+0.00059807$ & 4.7790 & 31.3766 & 21.89\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The centered start gives the lowest measured energy at each length.
+At 64 rings the split start gives a difference of opposite sign and
+a signed moment more than six times as large. The subtracted charge
+correlation matrix has negative entries for both starts. Its first
+moment therefore cannot be interpreted as a probabilistic mean
+separation. Even the one-hole reference remains concentrated, with
+participation width $1/\sum_i\langle q_i\rangle_1^2$ near 21 rings.
+
+No sector met the $3\times10^{-10}t$ sweep stopping test. For the
+centered data a fit in $1/L^2$ gives an intercept of $-0.00933819t$.
+A free exponential through the same three values gives $-0.00720402t$
+with decay length $82.94$ rings. The latter uses all three degrees of
+freedom and extends beyond the sampled lengths. The difference of
+three variational energies has no fixed error sign. These data support
+a compact variational solution and leave the bulk margin undecided.
+The individual energies, negative weights and numerical controls
+appear in \suppsec{sec:open-strip}{14}.
+
+\section{Relation to earlier work and physical scope}\label{sec:context}
+
+\paragraph{Pairing on coupled plaquettes.}
+Yao, Tsai and Kivelson~\cite{checker} used the isolated square
+comparison $E(0)+E(2)-2E(1)$, with the argument here counting holes,
+to organize effective Hamiltonians for weakly coupled plaquettes
+on a checkerboard lattice. Karakonstantakis, Berg, White and
+Kivelson~\cite{checkerladder} used DMRG to extrapolate pairing
+and spin gaps on a two-leg checkerboard ladder. Their positive
+pair-binding convention corresponds to $-\dd$ for the same triple
+of particle numbers. The present strip has a different seam,
+given in \eqref{eq:main-seam}. Its two independent exchanges on each
+ring permit an explicit comparison between the unrestricted one-hole
+floor and a marked two-hole trial in the original interacting model.
+
+General results for weak perturbations of gapped product systems
+explain how isolated excitations can persist under coupling
+\cite{yarotsky}. The quantitative issue here is to keep the
+two-hole ceiling below twice the one-hole floor on a specified
+interval. In particular a positive gap above the neutral vacuum
+by itself would not determine this ordering.
+
+\paragraph{Local parity and transport.}
+Local exchange parities identify localized degrees of freedom in
+the $AB_2$ chain~\cite{ab2} and the triangular necklace~\cite{janani}.
+In flat-band lattices studied by Tovmasyan \emph{et al.}~\cite{tov},
+conserved parities permit pairs to carry charge while individual
+quasiparticles remain localized. Here the singlet $\Delta_y$ changes
+two distinct parities. Even a pair can consequently mark a specific
+ring. Related orbital constraints occur on complete bipartite
+graphs~\cite{cini}, and orbital transformations can reveal localized
+Hubbard spins~\cite{werner}. Theorem~\ref{th:rdm} bounds the entire
+two-particle space containing a protected leg without assuming an
+isolated flat band.
+
+\section{Conclusions}
+At weak inter-ring hopping the infinite strip admits a two-hole
+state below the energy of separated holes. The proof also locates
+spectral weight in a sector with a specified marked ring. At half
+strength the three certified finite sizes show why an orbital probe
+alone is insufficient. The sixteen-site system gains more energy
+by pairing than either shorter system, yet its ground manifold is
+invisible to that probe.
+
+The questions of pair motion and condensation require additional
+information. In particular the finite twist samples on the twelve-
+and sixteen-site strips do not determine the zero-twist curvature
+or a Fourier harmonic (\suppsec{sec:twists}{7}). A two-hole
+inequality at fixed circumference establishes no superconducting
+transition at finite hole density. At $t_d/t=1/2$ the unrestricted
+one-hole gap and strict infinite-strip binding both remain open.
+
+\paragraph{Data, verification and scope of the certificates.}
+The supplement contains the analytical estimates and the domain
+tables. The native verifier \texttt{calistra-hubbard-thermo-binding}
+checks the local matrices and scalar inequalities with outward-rounded
+212-bit quad-double intervals. Its \texttt{--binding-regression}
+mode includes the bounds in Table~\ref{tab:main-radii}, the
+obstruction and negative controls. The standalone C11 checker covers
+the five matrix archives specified in \suppsec{sec:thermo-proof}{11}.
+The wider interval also uses the new column and recurrence checks
+in the native verifier. The exact table checker independently
+compares the printed domains and bounds with the recorded output.
+These computations verify finite inequalities. The arguments relating
+them to infinite-volume spectra are mathematical steps of the proof.
+
+The accompanying public verification repository
+(\url{https://github.com/calistra-labs/certified-flatband-cooper-pairing})
+contains the standalone ISO~C11 checker (\path{csdp1_c11_verifier.c}),
+the companion note \path{Reflected-removal.tex}, exact replay scripts
+and verification transcripts, and the procedures in
+\path{GRADED_PAIR.md}, \path{CHARGE_DRESSINGS.md} and
+\path{OPEN_STRIP_RESULTS.md}. The large finite-sector witnesses
+and raw numerical records are archived separately from the
+typesetting sources.

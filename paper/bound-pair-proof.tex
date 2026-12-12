@@ -1,0 +1,40 @@
+\section{Certifying the localized two-hole manifold}
+Use symmetric orbitals $s_i$ and antisymmetric orbitals $d_i$, where $i$ ranges over the $2L$ twin pairs. The kinetic energy has matrix elements $-2t$ and $-2t_d$ only between symmetric orbitals. The on-site interaction of the two physical sites in one twin is
+\[
+ \frac U2\big[(n_{s\uparrow}+n_{d\uparrow})(n_{s\downarrow}+n_{d\downarrow})
+ +(s_\uparrow^\dagger d_\uparrow+d_\uparrow^\dagger s_\uparrow)
+  (s_\downarrow^\dagger d_\downarrow+d_\downarrow^\dagger s_\downarrow)\big].
+\]
+At the reported couplings $4H/t$ has integer entries. An independent site-to-orbital transformation tests every one-body entry and every opposite-spin two-body matrix element at both sizes, in units of $t/8$. All 25,040 comparisons agree exactly.
+
+The parity mask has bit $2y+a$ for cell $y$ and sublattice $a=0,1$, set when the protected orbital is singly occupied. Masks $15$ and $63$ are the half-filled ground sectors on the two strips. Clearing one bit labels the one-hole ground sectors. Clearing bits $2y,2y+1$ on a single ring labels the two-hole ground sectors. We verify every mask in each minimum-$|S_z|$ sector. The dimensions before the parity split for $N=M,M-1,M-2$ are $4900,3920,3136$ at $M=8$, and $853776,731808,627264$ at $M=12$. For three rings, all ring permutations and a common sublattice interchange preserve $H$. Thirteen inequivalent masks cover all 64 masks in each spin sector. The checker reconstructs each orbit and its dimension independently using the occupation polynomial.
+
+\paragraph{Excluding competitors.}
+In units $t=1$ we certify that every competing block $B$ satisfies $B-\ell I\succ0$. For a candidate we check $B+aa^{\mathsf T}-\ell I\succ0$ for a dyadic anchor $a$ and a trial quotient $\mu<\ell$ on $B$. Rank-one interlacing puts the second eigenvalue of $B$ above $\ell$. Hence the candidate has exactly one state below the threshold in its parity and spin sector. Translations give its equal-energy copies. The thresholds are
+\[
+\begin{array}{c|rrr}
+ M & N=M & N=M-1 & N=M-2\\\hline
+ 8 &-49/8&-103/16&-6945/1024\\
+ 12&-593/64&-611/64&-5077/512
+\end{array}
+\]
+For the winning 12-site two-hole block the stronger within-block cutoff is $-631/64$. Projection onto a singlet (doublet) from the spin-zero half-filled state then fixes the spins of the even (odd) winning multiplets.
+
+Eight-site parity blocks use the integer Gram test above. The native verifier splits the $2^{-29}$ factor numerators as $Q=512A+B$. It assembles $QQ^{\mathsf T}$ exactly from the three Gram products of $A$, $B$ and $A+B$, checking the row norms of each factor and combining the results in signed 128-bit arithmetic. For twelve sites a Cholesky factor of a slightly lower-shifted matrix proposes an integer lower triangular $Q$ on grid $2^{-24}$. Let $A=B$ or $B+aa^{\mathsf T}$. We check all rows of
+\[
+ R=2^{48}(A-\ell I)-QQ^{\mathsf T},\qquad R_{ii}>\sum_{j\ne i}|R_{ij}|.
+\]
+Before the native binary64 symmetric rank-update kernel computes the Gram product, independent integer sums verify $\sum_k Q_{ik}^2<2^{53}$ for every row. By Cauchy--Schwarz every sum of absolute products for any two rows is also below $2^{53}$. Thus each integer product and each partial dot product is exactly representable in binary64, in any summation order. The checker compares each Gram diagonal with the independent row norm and bounds the integer residual accumulators before testing strict dominance. The certificate uses only the resulting strict inequalities. The largest block has dimension 15,184.
+
+\paragraph{Energies, overlaps and charge.}
+For each winning block an integer trial $v$ supplies $Q_0=v^{\mathsf T}v$, $K=v^{\mathsf T}(4H)v$ and $T=\|(4H)v\|^2$ with checked integer accumulations. The exact integer moments give the rational bounds
+\[
+ \mu=\frac K{4Q_0},\qquad \sigma^2=\frac{TQ_0-K^2}{16Q_0^2},\qquad
+ \mu-\frac{\sigma^2}{\ell-\mu}\le E_0\le\mu .
+\]
+The lower endpoint follows by taking the expectation of $(H-E_0)(H-\ell)\succeq0$ in the block. The component of the normalized trial orthogonal to the true ground vector has norm at most $\sigma/(\ell-\mu)$. After a phase choice the vector distance is at most $\delta=\sqrt2\,\sigma/(\ell-\mu)$. The native verifier forms the variance numerator as an exact integer difference, then encloses each division, square root and arithmetic operation with outward binary64 rounding.
+
+For a pair transition the integer contraction uses $\sqrt2\,\Delta_y$. Its normalized amplitude differs from the exact amplitude by at most $\delta_M+\delta_{M-2}$ because $\|\Delta_y\|=1$. The total removal amplitude has error at most $\delta_M$. Bounding numerator and denominator separately gives $Z/W$. In the $N$-particle sector the spectrum of $N_y$ lies in $[0,\min(8,N)]$. Subtracting the midpoint bounds the error in its expectation by $\min(8,N)\delta_N$. In the independent eight-site site basis we project onto both lowest six-particle eigenvectors before evaluating local observables. The pole projector has off-diagonal entry below $10^{-14}$ and gives $Z/W=0.9793656291$ on either ring.
+
+\paragraph{An open neighborhood of the bound pole.}
+Keep $t$ fixed. Put $\epsilon_2=4|\delta u|+8|\delta v|$ and $\epsilon_3=6|\delta u|+16|\delta v|$. In each of the three sectors considered these bound $\|\delta H/t\|$. At three rings the positive one-body inter-ring hopping eigenvalues sum to eight per spin. Weyl's inequality changes the binding difference by at most $4\epsilon_L$ and a separating gap by at most $2\epsilon_L$. At $\epsilon_L\le10^{-3}$ the same ground sectors therefore persist, and translation still makes them degenerate. Within a winning block of unperturbed gap $g$, projecting the perturbed eigenvalue equation onto the excited subspace gives vector change at most $\sqrt2\,\epsilon_L/(g-\epsilon_L)$. Applying this to both ends of the transition and the lower bounds in Table~2 of the main text gives $Z>0.70$ on each strip throughout this region.

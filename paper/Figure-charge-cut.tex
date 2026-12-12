@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  site/.style={draw=muted,fill=white,circle,minimum size=5.3mm,inner sep=0pt},
+  pair/.style={draw=orange,very thick,fill=orange!9,circle,minimum size=6.1mm,inner sep=0pt}]
+\node[anchor=west,font=\small\bfseries,text=ink] at (-.5,1.65) {(a) Charge across an overlap};
+\draw[muted,thick] (-.32,0)--(5.32,0);
+\fill[link!10,rounded corners=2pt] (-.4,-.4) rectangle (2.48,.4);
+\fill[orange!10,rounded corners=2pt] (2.52,-.4) rectangle (5.4,.4);
+\draw[link,thick] (-.15,.57)--(-.15,.79)--(3.15,.79)--(3.15,.57);
+\node[text=link] at (1.50,1.09) {Interaction};
+\draw[orange,thick] (2.85,-.57)--(2.85,-.79)--(5.15,-.79)--(5.15,-.57);
+\node[text=orange] at (4.0,-1.10) {Generator};
+\draw[ink,densely dashed] (2.5,-.6)--(2.5,.6);
+\foreach \i in {0,1,2,3,4,5}{\node[site] at (\i,0) {};}
+\fill[orange] (3,0) circle (.123);
+\node[text=ink] at (1.0,-.78) {Odd on the left};
+\draw[muted!30] (6.25,-1.34)--(6.25,1.84);
+\begin{scope}[shift={(7,0)}]
+\node[anchor=west,font=\small\bfseries,text=ink] at (-.4,1.65) {(b) A pair and its two responses};
+\foreach \yy/\componentname/\lpar/\cpar/\rpar in {.86/p/+/+/+,0/z_L/-/-/+,-.86/z_R/+/-/-}{
+ \node[anchor=east] at (.35,\yy) {$\componentname$};
+ \draw[muted] (1.1,\yy)--(4.9,\yy);
+ \node[site] at (1.1,\yy) {$\lpar$};
+ \node[pair] at (3,\yy) {$\cpar$};
+ \node[site] at (4.9,\yy) {$\rpar$};
+}
+\node[font=\footnotesize,text=muted] at (3,-1.53) {Ring parity $(-1)^{N_y}$, center marked};
+\end{scope}
+\end{tikzpicture}

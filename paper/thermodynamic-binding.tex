@@ -1,0 +1,95 @@
+\section{Charge thresholds at finite and infinite length}\label{sec:thermothreshold}
+We keep $U/t=3/2$, $t_d/t=1/2$, zero twist, periodic length $L$ and four sites per ring. Write $M=4L$, let $E_j$ be the absolute ground energy with $j$ electrons, and center the Hamiltonian at particle--hole symmetry, $K=H-(U/2)\widehat N$. The centered cost of removing $h$ electrons is
+\[
+ a_h(L)=E_{M-h}-E_M+hU/2 .
+\]
+Two holes bind uniformly on long periodic strips if some $\delta>0$ and $L_0$ satisfy $\dd(L)=a_2(L)-2a_1(L)\le-\delta$ for every $L\ge L_0$. This formulation allows for even and odd lengths and does not assume convergence.
+
+\paragraph{An exact neutral-sector test.}
+Let $\epsilon_x$ be the sublattice sign. The charge-rotation generators are
+$\eta^+=\sum_x\epsilon_x c^\dagger_{x\uparrow}c^\dagger_{x\downarrow}$,
+$\eta^-=(\eta^+)^\dagger$ and $\eta^z=(\widehat N-M)/2$.
+The hopping commutator cancels across each bipartite bond and the on-site commutator with $\eta^+$ is $U\eta^+$. Thus $K$ commutes with all three generators, as in \href{https://doi.org/10.1103/PhysRevLett.63.2144}{Yang's charge SU(2) symmetry}. Each multiplet at $\eta^z=-1$ has a partner at zero, and every multiplet at zero with $\eta\ge1$ has a partner at $-1$. The levels of $K$ agree within a multiplet. Define $c_L$ as the lowest half-filled energy with $\eta\ge1$, measured from $E_M$, with no spin or optical selection rule. A $\pi$ rotation of charge takes $M-1$ to $M+1$. Consequently
+\begin{equation}
+ c_L=a_2(L),\qquad
+ g_L=E_{M+1}+E_{M-1}-2E_M=2a_1(L),\qquad
+ \dd(L)=c_L-g_L .
+ \label{eq:neutral-binding}
+\end{equation}
+In particular $c_L\ge0$. A uniform binding margin $\delta$ would imply a uniform particle--hole energy $g_L\ge\delta$.
+
+\begin{center}\small
+\begin{tabular}{rrr}\toprule
+Sites & Neutral threshold $c_L/t$ & Particle--hole threshold $g_L/t$\\\midrule
+8  & $[0.88385,0.88386]$ & $[0.90966,0.90967]$\\
+12 & $[0.89241,0.89242]$ & $[0.91507,0.91509]$\\
+16 & $[0.82318,0.85164]$ & $[0.88439,0.92386]$\\\bottomrule
+\end{tabular}
+\end{center}
+The intervals use the ground-energy enclosures of the matched certificates and are rounded outwards. At each size $c_L<g_L$. These enclosures do not certify a single number separating the columns at all three sizes. A common separator at the small sizes is unnecessary for an eventual large-$L$ bound. Directly bounding $\dd$ as in the main text retains the shared $E_M$ and is tighter.
+
+\paragraph{The half-filled reference is a ground state of $K$.}
+For clarity, the spin-reflection argument works on this graph with its actual bond weights. Transform down spins into holes on the bipartite lattice. Up to a common constant the interaction is now $-U\sum_x A_x\otimes A_x$, with real $A_x=n_x-1/2$ in each species. For a real normalized state with coefficient matrix $W$ in the $(p,q)$ sector, use $(WW^{\mathsf T})^{1/2}$ and $(W^{\mathsf T}W)^{1/2}$ as trial matrices in the two balanced sectors. Their mean kinetic expectation equals the original one. In the left and right singular-vector bases of $W$, the inequality $2xy\le x^2+y^2$ for the corresponding matrix elements of $A_x$, weighted by products of nonnegative singular values, bounds their mean attractive interaction from above by the original one. Thus $2E_-(p,q)\ge E_-(p,p)+E_-(q,q)$. Both balanced sectors map back to half filling. The half-filled ground state therefore minimizes $K$ over all charges. This is the comparison used for spin and charge gaps in \href{https://doi.org/10.1103/PhysRevB.58.7612}{Tian, Phys.\ Rev.\ B \textbf{58}, 7612}. No equality between $c_L$ and $g_L$ is assumed.
+
+\clearpage
+\subsection*{Two separated holes in the infinite-strip spectrum}
+Take any local weak limit $\omega$ of the translation- and charge-invariant periodic half-filled ground states. Such subsequences exist by compactness. The finite-range dynamics converge on local operators and the preceding ground-state inequality passes to the limit. In the ground-state representation write $\Omega$ for the reference vector, $K_\omega\Omega=0$ and $K_\omega\ge0$. Let $\mathcal H_h$ be the closure of vectors $A\Omega$ with $A$ a finite-support operator that removes $h$ net electrons. Time evolution and its inverse preserve this subspace by quasi-locality and charge conservation. Write $\Sigma_h$ for the closed spectrum of $K_\omega$ on $\mathcal H_h$, and $m_h=\inf\Sigma_h$ when the space is nonzero. These are thresholds for changes made by operators on the infinite strip.
+
+\begin{theorem}[Separated one-hole excitations]\label{th:double-spectrum}
+For every $e\in\Sigma_1$, $2e\in\Sigma_2$. In particular $0\le m_2\le 2m_1$. Translation invariance suffices, including for a mixed ground state. No decay of correlations or isolated one-hole eigenvalue is required.
+\end{theorem}
+\begin{proof}
+Fix $\varepsilon>0$. By density some local charge-$-1$ operator has nonzero ground-state spectral weight in $(e-\varepsilon,e+\varepsilon)$. Time-average it against a Schwartz function with smooth Fourier transform supported in that interval, chosen so the resulting $A\Omega$ is nonzero. The average is quasi-local and still has charge $-1$. Its energy transfer is in $I=[e-\varepsilon,e+\varepsilon]$. More explicitly, it maps vectors with energies in a compact window $J$ to energies in $J+I$. This follows by Fourier filtering the time evolution between the two spectral projections, as in \href{https://arxiv.org/abs/1412.2970}{Bachmann, Dybalski and Naaijkens, Prop.\ 3.6 and App.\ B}. This step only uses the spectral theorem for the implementing group. Every spatial translate $\tau_y(A)$ has the same transfer. Hence $A\tau_y(A)\Omega$ lies in the two-hole spectral subspace with energy in $I+I$.
+
+It remains to exclude the possibility that all such vectors vanish at large separation. Put $B=A^\dagger A$. It is even, so $[B,\tau_y(A)]\to0$ in norm as $y\to\infty$ by approximation with disjoint local operators. It follows that
+\[
+ \|A\tau_y(A)\Omega\|^2=\omega(B\,\tau_y(B))+o(1).
+\]
+Let $P_{\rm inv}$ project onto the vectors invariant under ring translation. The mean ergodic theorem applied to $B\Omega$ gives
+\[
+ \lim_{R\to\infty}\frac1R\sum_{y=1}^{R}\omega(B\,\tau_y(B))
+ =\|P_{\rm inv}B\Omega\|^2\ge|\omega(B)|^2>0 .
+\]
+There are nonzero two-hole vectors at arbitrarily large separation. Their energy windows shrink to $2e$ as $\varepsilon\downarrow0$, so closedness gives $2e\in\Sigma_2$.
+\end{proof}
+
+\paragraph{Relation to the periodic energies.}
+Along the subsequence defining $\omega$, $\limsup a_h(L)\le m_h$ for $h=1,2$. Indeed the spectral measure of any fixed local charge-$-h$ operator converges weakly, since its time autocorrelation converges at each time by finite-range dynamics and local convergence of the states. Every open neighborhood of $m_h$ has positive weight for some such operator, and therefore eventually has positive finite-volume weight. This supplies upper bounds on both periodic removal energies. Subtracting two upper bounds cannot bound their difference. A converse estimate on the one-hole threshold and a two-hole level strictly below the separated-hole energy are both absent from the present local argument. The inequality also allows $m_2=2m_1$, even when each finite cluster tested binds.
+
+\paragraph{Joining finite strips.}
+For $L\ge3$, cutting one seam between adjacent rings deletes two independent hopping bonds between symmetric twin orbitals. Each has amplitude $2t_d$ and two spin components. Its one-particle eigenvalues per spin are $\pm2|t_d|$. Summing all positive levels of the two bonds over both spins gives the full Fock-space norm $\|V_{\rm seam}\|=8|t_d|=4t$. The variational principle applied independently to the three ground energies allows a change of $4\|V_{\rm seam}\|=16t$ in $\dd$ at one seam. This estimate already exceeds the finite binding margin by more than two orders of magnitude. Extending the proof by joining strips would require cancellation in the defect energies that this norm estimate does not capture.
+
+\clearpage
+\subsection*{What the protected orbitals control}
+For a normalized real protected orbital $d_\sigma=\sum_x f_xc_{x\sigma}$ supported on one sublattice, set $P_x=2n_{x\bar\sigma}-1$ and $b_\sigma=\sum_x f_x P_x c_{x\sigma}$. The orbital is a zero mode of the hopping, giving $[K,d_\sigma]=-(U/2)b_\sigma$. The $P_x$ commute with fixed-spin fermions and $P_x^2=1$, so $\{b_\sigma,b_\sigma^\dagger\}=1$. Full particle--hole symmetry sends $d_\sigma$ to $\epsilon d_\sigma^\dagger$ and $b_\sigma$ to $-\epsilon b_\sigma^\dagger$, with one sublattice sign $\epsilon$. The unique half-filled singlet is invariant as a state. Hence both removal norms squared equal $1/2$. If $k_0$ denotes the centered ground energy, then
+\begin{equation}
+ \frac{\|(K-k_0)d_\sigma\Omega_L\|^2}{\|d_\sigma\Omega_L\|^2}
+  =\frac{U^2}{4}=\frac{9t^2}{16}.
+ \label{eq:hole-second}
+\end{equation}
+The commutator and both equal-time expectations are local and pass to every above limit. Thus $m_1\le U/2=0.75t$ and $m_2\le1.5t$. Equation~\eqref{eq:hole-second} fixes a second moment, leaving the lower edge of the one-hole spectrum undetermined. An independent eight-site check applies each spin and twin removal directly in the physical-site Hamiltonian.
+
+The periodic canonical energies obey a useful uniform bound as well. For two disjoint protected twins $i,j$, define $F_i=\sum_\sigma\langle d_{i\sigma}^\dagger[K,d_{i\sigma}]\rangle$. The spin-summed weight is one and Eq.~\eqref{eq:hole-second} gives $0\le F_i\le U/2$. For $D_{\sigma\tau}=d_{i\sigma}d_{j\tau}$ one has
+\[
+ \sum_{\sigma,\tau}\|D_{\sigma\tau}\Omega_L\|^2=1,\qquad
+ \sum_{\sigma,\tau}\langle D_{\sigma\tau}^\dagger[K,D_{\sigma\tau}]\rangle=F_i+F_j .
+\]
+Indeed $n_i\Omega_L=n_j\Omega_L=\Omega_L$. In the two terms of the product commutator, the unchanged twin contributes its number operator. It commutes with the other twin and its local commutator. Rayleigh's principle now gives $0\le c_L,g_L\le U$ and $|\dd(L)|\le U$ on every periodic strip. The additive first moment holds at every separation, even on lengths with certified binding. Direct site-basis contractions on eight sites check all six distinct twin pairs and all four spin combinations.
+
+\paragraph{Testing the spin-gap route.}
+Set $s_L=E_M(S_z=1)-E_M$. With $n=M/2$, the spin-reflection comparison above at $(p,q)=(n,n+1)$ gives $g_L\ge s_L$. To see how much this can establish here, let $b,d$ now denote the symmetric and antisymmetric orbitals of one twin and $\mathbf S_b,\mathbf S_d$ their spins. In its conserved $n_d=1$ sector the twin interaction is
+\[
+ \tfrac U2 n_{b\uparrow}n_{b\downarrow}+\tfrac U4 n_b-U\mathbf S_b\cdot\mathbf S_d .
+\]
+This follows by inserting the two orbital combinations in the on-site interaction. Every other Hamiltonian term commutes with $S_d^+$. In the half-filled singlet $\|S_d^+\Omega_L\|^2=1/2$. Spin rotation equates the energy numerators for $S_d^\pm\Omega_L$ and yields
+\[
+ s_L\le
+ \frac{\langle S_d^-(H-E_M)S_d^+\rangle}{\langle S_d^-S_d^+\rangle}
+ =\langle[S_d^-,[H,S_d^+]]\rangle
+ =\tfrac{4U}{3}\langle\mathbf S_b\cdot\mathbf S_d\rangle
+ \le U/3=0.5t .
+\]
+The last inequality uses the maximum triplet eigenvalue $1/4$. Already on sixteen sites $c_4>0.82318t$, although the holes bind there. A lower bound on $g_4$ obtained solely from $s_4$ cannot certify that example.
+
+\paragraph{An equality control.}
+At $U=0$ and the same hopping ratio one can remove two occupied zero modes from a half-filled ground state while keeping every negative mode filled. This gives $a_1(L)=a_2(L)=\dd(L)=0$ at every length. For $L\ge3$ the dispersive bands have absolute energies $2t(1+\cos k)$ with $k=2\pi j/L$. They meet zero for even $L$, and the closest level for odd $L$ has energy $2t[1-\cos(\pi/L)]\to0$. Projecting onto an isolated zero band therefore offers no length-independent kinetic separation at the stipulated hopping. This control is at a different interaction. The strict sign at $U/t=3/2$ and infinite length remains open.

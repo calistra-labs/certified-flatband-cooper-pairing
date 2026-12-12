@@ -1,0 +1,29 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=0.93in,top=0.83in,bottom=0.88in,headheight=14pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,fancyhdr,caption,tikz}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=link]{hyperref}
+\definecolor{ink}{HTML}{17343E}
+\definecolor{link}{HTML}{1A5670}
+\definecolor{orange}{HTML}{AD542E}
+\definecolor{muted}{HTML}{53656A}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ex}[1]{\langle #1\rangle}
+\newcommand{\dd}{\Delta_{\mathrm h}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\setlength{\parindent}{1.0em}
+\setlength{\parskip}{1.5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\captionsetup{font=small,labelfont=bf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}Pair binding and local exchange symmetry}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}Chance Kremer (Calistra Labs)}
+\fancyfoot[C]{\sffamily\footnotesize\thepage}\renewcommand{\headrulewidth}{0.25pt}
+\raggedbottom

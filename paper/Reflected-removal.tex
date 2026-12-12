@@ -1,0 +1,1216 @@
+% !TeX program = pdflatex
+\input{paper-style.tex}
+\hypersetup{pdftitle={Uniform one- and two-hole response on a Hubbard strip}}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}The interacting Hubbard strip}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Om}{\Omega}
+\newcommand{\K}{\mathcal K}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\normS}[1]{\|#1\|_S}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Uniform one- and two-hole response on a Hubbard strip}\\[4pt]
+{\large Extracting orbital amplitudes from imaginary-time evolution}
+\end{center}
+\noindent
+At the momentum where the bright hopping vanishes, a direct
+reflection estimate on the one-hole energy gives zero. We use the
+interaction to reconstruct an individual orbital from three hopping
+events. When two centers are disjoint, changing the placement of the events
+in the squared norm reverses an exchange sign. This permits a sum of
+squared amplitudes over the whole chain, with no loss in length.
+
+\paragraph{Model.}
+Use four-site rings with physical site $j$ joined to $j\pm1$
+on its ring and on the two adjacent rings. Take zero flux, hopping
+$-t,-t/2$ respectively, and repulsion $U=3t/2$.
+Write $s=U/(2t)=3/4$, and let $H$ be the excitation generator
+of $K=H_{\rm Hub}/t-s\widehat N$, with ground energy subtracted.
+Use the periodic half-filled ground vector $\Om$ on $L\ge3$ rings
+or any local weak limit of those states.
+On each ring the even sites form twin $A$ and the odd sites twin $B$.
+Each twin has a symmetric bright orbital $b$ and an antisymmetric
+dark orbital. Every dark orbital is singly occupied in $\Om$.
+This follows from the exchange theorem of the accompanying paper.
+The bright fields preserve these occupations.
+
+\begin{theorem}[Two holes on one sublattice]\label{th:pair}
+For arbitrary finitely supported complex amplitudes $F_{ij}$ define
+\[
+ X_a(F)=\sum_{i,j}F_{ij}\,b_{a,i,\uparrow}b_{a,j,\downarrow},
+ \qquad a=A,B .
+\]
+Then
+\[
+ \|X_A(F)\Om\|^2 \ \ge\
+ \langle X_A(F)\Om,X_B(F)\Om\rangle
+ \ \ge\ 2^{-97}\sum_{i,j}|F_{ij}|^2 .
+\]
+The result includes coincident orbitals and arbitrary relative
+separations. The constant is independent of the size of the support.
+\end{theorem}
+
+\noindent
+This is total spectral weight. Locating that weight in energy remains
+essential. We also prove a positive energy bound on a restricted space
+of dressed single removals, a strict bound for a nodal trial and
+uniform occupation bounds. Pages 14--15 give an explicit second removal with
+a length-independent gain for a specified class of first holes.
+That class stays above the true threshold. Pages 16--20 bound the
+response of separated pairs below twice that threshold. Pages 21--23
+exclude entire families of exact threshold fields, including norm limits
+of arbitrary many-body fields on one sublattice in the unmarked sector.
+Strict binding at the unrestricted minima remains open.
+
+\clearpage
+\subsection*{Single removals and the reflected representation}
+For a fixed spin write $b_a(f)=\sum_j f_j b_{a,j}$ and
+$d_a(f)=[V_{\rm phys}/s,b_a(f)]$, where $V_{\rm phys}$ is the
+interaction of $K$, including centering. Use the same letter for a
+field and its vector on $\Om$ when the argument is a vector.
+
+\begin{theorem}[Uniform estimates]\label{th:single}
+For either spin and every unit vector $f$,
+\begin{align*}
+ \langle b_A(f)\Om,b_B(f)\Om\rangle&\ge2^{-42},\\
+ -\langle d_A(f)\Om,d_B(f)\Om\rangle&\ge2^{-52}.
+\end{align*}
+For a unit orbital $c$ in the full physical one-particle space,
+including arbitrary spin combinations,
+\[
+  9/17956\le\langle c^\dagger c\rangle\le 1-9/17956 .
+\]
+For $X=b_A(f)+d_A(g)$ with arbitrary $f,g$ of a common spin,
+\[
+  \langle X\Om,H X\Om\rangle\ge 2^{-70}\|X\Om\|^2 .
+\]
+The same energy bound holds with $B$ in place of $A$.
+\end{theorem}
+
+\paragraph{Reflection.}
+First work at finite length. Order all $A$ modes before all $B$
+modes, change $B$ particles to holes and conjugate on $A$ by
+$(-1)^{N_A(N_A-1)/2}$. Identify vectors with matrices between the
+two copies in real occupation bases. Write $P=(-1)^N$ on one copy.
+Physical annihilators on $A,B$ act respectively by $P b W$ and
+$P W b$ on the matrix $W$. The transpose on right actions comes
+from the matrix identification. In particular a cross hop becomes
+a simultaneous creation or annihilation on the two copies.
+In the singly occupied dark sector the matrix Hamiltonian is
+\[
+ \K W=V W+W V-\sum_{u\in\cU}u W u^\dagger,\qquad
+ \cU=\{a_{i\sigma},a_{i\sigma}^\dagger\}_{i,\sigma},\quad
+ a_{i\sigma}=b_{i\sigma}+b_{i+1,\sigma}.
+\]
+Here $V=\sum_i V_i$ and with $n$ the bright occupation on a twin,
+\[
+ V_i/s=n_\uparrow n_\downarrow-n/2-1
+                    -2\mathbf S_b\cdot\mathbf S_{\rm dark}.
+\]
+Indeed the bright hopping kernel $2I+\tau+\tau^\dagger$ factors
+as $(I+\tau)(I+\tau^\dagger)$ for the cyclic shift $\tau$.
+The on-site formula follows by expanding the centered interaction
+on the two physical sites in bright and dark modes.
+
+The ground matrix $S$ can be chosen positive semidefinite, with
+$\tr S^2=1$. The real Hamiltonian preserves adjoints. In the balanced
+sector take a Hermitian ground matrix. Its absolute value preserves
+the number blocks and the on-site energy, and only decreases the
+energy of each hopping term by the eigenvalue expansion.
+Half-filled uniqueness then gives the assertion.
+
+\clearpage
+\subsection*{An isometry into two copies of the hopping histories}
+On the one-copy algebra put
+\[
+ (X,Y)_S=\tr(S X^\dagger S Y),\qquad
+ \normS X^2=\|S^{1/2}X S^{1/2}\|_{\hs}^2 .
+\]
+A quotient by the null space is understood. The reflected cross
+correlation of the bright fields is $\normS{b(f)}^2$.
+For $d=[V/s,b]$, the action on the right has an extra minus sign
+because right multiplication reverses order. The dressed correlation
+is therefore $-\normS{d(f)}^2$. For $X=\sum F_{ij} b_{i\uparrow}
+b_{j\downarrow}$, the physical pair actions on $S$ are $-X S$ and
+$-S X$, so the pair correlation is $\normS X^2$.
+Interchange of the two sublattices gives equal physical norms.
+
+Write $\K S=k_0 S$. Fix $T>0$. A history $\alpha$ lists jumps
+$u_1,\ldots,u_m$ with ordered times $0<r_1<\cdots<r_m<T$
+measured backwards from the output. Define
+\[
+ K_\alpha=
+ \left(\prod_{j=1}^m e^{-r_j V}u_j e^{r_j V}\right)e^{-TV}.
+\]
+Integrals include the sum over all words and ordinary Lebesgue measure
+on each simplex. The empty history has mass one.
+The Duhamel expansion of $e^{-T\K}$ gives
+\[
+ S=e^{Tk_0}\int K_\alpha S K_\alpha^\dagger\,d\alpha .
+\]
+Every series converges absolutely at fixed length by the simplex
+volume bound. Inserting this twice in the weighted norm gives
+\[
+ {\cal F}_X(\alpha,\beta)=e^{Tk_0}K_\alpha^\dagger X K_\beta,
+ \qquad \iint\normS{{\cal F}_X(\alpha,\beta)}^2=\normS X^2 .
+\]
+
+\paragraph{Separating a set of twins.}
+Choose a box $I$ or a union of boxes on one copy. Restrict local
+jumps to the prescribed internal bonds. Allow all jumps with both ends
+outside $I$, and no other jumps. Configurations factor into local
+and exterior records since sorting their union uniquely recovers
+the two chronological histories up to a null set.
+Every jump stays odd on its original two twins under the on-site
+evolution. Moving the internal jumps to the front of a history
+therefore gives
+\[
+ K_\alpha=\epsilon_\alpha K_{\alpha,I} K_{\alpha,o},
+\]
+where $\epsilon_\alpha$ is the permutation sign of the moves.
+The empty local record gives $E_I=e^{-T V_I}$. On multiple disjoint
+boxes we may also prescribe their ordering, with the corresponding
+permutation sign included.
+
+\clearpage
+\subsection*{The cost of extracting a coefficient}
+For a fixed set $I$, suppose a real weight $g$ on pairs of local
+records, including their chosen ordering, satisfies
+\[
+ \iint g(\alpha_I,\beta_I)\,
+ K_{\alpha,I}^\dagger X K_{\beta,I}\,d\alpha_I d\beta_I
+       = c_I(X)\, E_I^2 .
+\]
+We only ask for this on the family currently under test. Define
+a vector on the full history space by
+\[
+ G_I(\alpha,\beta)=
+  g(\alpha_I,\beta_I)\,\epsilon_\alpha\epsilon_\beta\,
+  e^{Tk_0}K_{\alpha,o}^\dagger E_I^2 K_{\beta,o}
+\]
+on the allowed histories and zero elsewhere. Then
+\[
+ (G_I,{\cal F}_X)=c_I(X)\,q_I,\qquad
+ \|G_I\|^2=\|g\|_2^2 q_I,\qquad
+ q_I=\|e^{-T(\K_{\rm cut}-k_0)}S\|_{\hs}^2.
+\]
+Indeed after local integration the exterior expression is the
+weighted squared norm of $K_{\alpha,o}^\dagger E_I^2 K_{\beta,o}$
+times $e^{2Tk_0}$. This is the expansion on page 3 with identity
+insertion and all jumps meeting $I$ deleted. The on-site terms
+are retained in $\K_{\rm cut}$.
+
+If $m$ bonds meet $I$, then
+\[
+ q_I\ \ge\ e^{-2T\langle S,(\K_{\rm cut}-k_0)S\rangle_{\hs}}
+       \ \ge\ e^{-8mT}.
+\]
+The first estimate is Jensen's inequality. For one spin write a
+bond jump as $\sqrt2$ times a normalized fermion. The map
+$W\mapsto a W a^\dagger+a^\dagger W a$ has Hilbert--Schmidt
+operator norm at most two. In the normalized mode's empty and
+occupied blocks it exchanges the diagonal blocks with factor two,
+annihilating the other blocks. Sum over the two spins.
+This argument compares to the true ground energy without any
+estimate proportional to the total length.
+
+Whenever the vectors $G_I$ are pairwise orthogonal, Bessel's
+inequality now yields
+\begin{equation}
+ \normS X^2\ \ge\ \sum_I \frac{q_I}{\|g_I\|_2^2}\,|c_I(X)|^2.
+ \label{eq:bessel}
+\end{equation}
+The orthogonality must be proved even for disjoint boxes since
+the allowed pairs of histories can overlap. We check it below.
+
+\clearpage
+\subsection*{How three jumps generate one orbital}
+Take the box $i-1,i,i+1$. Each jump $u$ has only frequencies
+$\pm1$ under $L_V=\ad_{V/s}$. Indeed on a twin the bright empty
+and double states have energy $-1$ in these units. At single
+occupation the spin triplet and singlet have energies $-2,0$.
+Thus $L_V^2 u=u$. For a spin $\sigma$ write
+\[
+ R=a_{i,\sigma}^\dagger,\quad L=a_{i-1,\sigma},\quad
+ W=a_{i,\bar\sigma},\qquad
+ Z=\{L_V R,L\}
+ =n_{i,\bar\sigma}-\tfrac12-\epsilon_\sigma S^z_{{\rm dark},i},
+\]
+where $\epsilon_\uparrow=1,\epsilon_\downarrow=-1$.
+The fermion relations give
+\[
+ b_{i,\bar\sigma}=-[Z,W]
+ =-(L_V R)LW-L(L_V R)W+W(L_V R)L+WL(L_V R).
+\]
+For its dressed version apply $L_V$ by the product rule.
+The identity and its adjoint require four distinct words. Their
+differentiated slots occur with multiplicities $1,2,1$.
+Also $d_i=L_V b_i$ is a normalized fermion. In fact conjugation
+by $\exp(i\pi V/(2s))$ takes $b_i$ to $i d_i$ simultaneously for
+all $i$.
+
+\paragraph{Time weights.}
+Write $h=5/32$ and take ordered times in $[0,h]$ in three
+distinct bins of the 64 equal bins. For each sign word
+$\lambda\in\{-1,1\}^3$ put
+\[
+ v_\lambda(r)=e^{-s\lambda\cdot r},\qquad
+ G_{\lambda\mu}=\int v_\lambda v_\mu\,dr .
+\]
+On expanding each jump in its two frequencies, a time weight $g$
+synthesizes the word with $L_V$ in slot $j$ if
+$\int g v_\lambda=\lambda_j$ for every $\lambda$.
+For the dressed version the targets are
+$\lambda_j\sum_l\lambda_l$. For adjoint words use the reversed
+order and the corresponding overall sign. A target column $c$ is
+realized by $g=\sum_\lambda(G^{-1}c)_\lambda v_\lambda$.
+Its squared cost is $c^{\mathsf T}G^{-1}c<M$ whenever
+$MG-cc^{\mathsf T}\succ0$.
+
+Consequently a local record can synthesize $b_i E_I$ or
+$b_i^\dagger E_I$, and likewise $d_i E_I$ or $d_i^\dagger E_I$.
+The factor $E_I$ is always on the right. The four word costs add
+because the records have different ordered labels.
+
+\clearpage
+\subsection*{Time integration and one-hole amplitudes}
+The native certificate gives the following exponents $k_j$ for
+$M=2^{k_j}$, with times still measured from the output.
+\begin{center}
+\begin{tabular}{llllr}
+\toprule
+Window & Target & $k_1$ & $k_2$ & $k_3$\\
+\midrule
+$[0,h]$ & bright  & 30 & 28 & 25\\
+$[0,h]$ & dressed & 39 & 39 & 37\\
+$[h,2h]$ & bright & 35 & 35 & 34\\
+\bottomrule
+\end{tabular}
+\end{center}
+Denote the three bounds $2^{k_1}+2\cdot2^{k_2}+2^{k_3}$ by
+$C_0,C_d,C_1$ respectively. For reproducibility, each Gram
+entry depends on three exponents in $\{-2s,0,2s\}$.
+Initialize partial integrals of depths one through three at zero,
+with depth zero equal to one. On each bin $[l,r]$, add to a depth
+$j$ the previous depth for the first $j-1$ exponents times
+$\int_l^r e^{a_j x}\,dx$. Update in descending depth.
+Translation of the window by $h$ multiplies row and column
+$\lambda$ by $e^{-sh\sum\lambda_l}$. The verifier uses outward
+quad-double intervals and tests the Gram and each slack by strict
+Cholesky. The exponentials have a Taylor remainder enclosure.
+
+\paragraph{One center.}
+Take $T=h$ and $X=\sum f_i b_i$. In the first history synthesize
+$b_i E_I$ with the second empty, and add the record with the first
+empty and $b_i^\dagger E_I$ in the second. The result of local
+integration is $E_I\{b_i^\dagger,X\}E_I=f_i E_I^2$.
+The squared cost is at most $2C_0$. The same argument applies
+to $X=\sum f_i d_i$ with cost $2C_d$.
+
+\paragraph{Why different centers are orthogonal.}
+For disjoint boxes $i,j$, in the inner product of $G_i,G_j$,
+keep all exterior records fixed. Both boxes must be active.
+Factor them in order $i,j$ for the first vector and $j,i$ for
+the second. The relative sign is minus if both odd triples were
+on the same history, plus otherwise. All crossings with the common
+exterior cancel. Contracting either triple against its weight in
+the other vector gives the same insertion $E b^\dagger E$
+on either history, or $E d^\dagger E$ in the dressed case.
+The four placement signs sum to zero.
+
+The centers can be colored with five colors so that the three-site
+boxes within one color are disjoint. Each center conflicts with
+at most four others. Apply \eqref{eq:bessel} to the color of largest
+squared coefficient sum, with at most four incident bonds. The
+bounds $e^{-32h}/(10 C_0)>2^{-42}$ and
+$e^{-32h}/(10 C_d)>2^{-52}$ give the two one-hole correlations.
+
+\clearpage
+\subsection*{Pair extraction and shared centers}
+For $X=\sum F_{ij}b_{i\uparrow}b_{j\downarrow}$ let
+$u=b_{i\uparrow}^\dagger$, $v=b_{j\downarrow}^\dagger$.
+The identity is
+\[
+ \{v,[u,X]\}= vu X-v X u+u X v-X u v=F_{ij} I .
+\]
+Use the two triples from page 5 to implement this identity.
+The placement of $u$ on the right has coefficient minus and on
+the left plus. The placement of $v$ does not change the coefficient.
+When both are on the same history, order the jumps for $u$ before
+those for $v$, so taking an adjoint on the first history reverses
+the order. This implements exactly the four displayed terms with
+$E_I$ on each side.
+
+\paragraph{Separated sites.}
+Fix a set of centers of pairwise cyclic distance at least three,
+assign each center one spin, and include all ordered up-down pairs
+from this set. Take $T=h$. The two boxes of a pair are disjoint,
+so sorting their histories into the prescribed order permits both
+triples to use the first window. The four placements are disjoint
+events on the two boxes. The cost is at most $4 C_0^2$.
+
+We give the orthogonality argument for all pair labels.
+On common support, order the boxes of the first label before those
+of the second, and conversely for the other vector. If no center
+is shared, writing $a,b$ for the two counts of active triples on
+the first history, the relative sign is
+$(-1)^{ab+(2-a)(2-b)}=1$. The contraction of each label against
+the other vector replaces $X$ in the four terms by the identity
+between the two insertions. It gives $vu-vu+uv-uv=0$, with the
+same surrounding exponentials.
+
+If one center is shared, sort it first in both labels. Reversing
+the order of a label only changes the overall sign when the
+placement rule is changed to use the new first center. Indeed a
+swap crosses two odd triples precisely when they are on the same
+history. Fix the shared record, which must have the same placement
+in both vectors. The two remaining triples contribute the same
+matrix for either placement of each, since $K^\dagger E$ and
+$E K$ after contraction are both $E b^\dagger E$ for the respective
+records. Their relative signs sum to $-1+1+1-1=0$.
+The shared weight contributes its squared modulus, so the cancellation
+holds for each shared record.
+
+Select each center independently with probability $1/5$ and keep
+it only if no other selected center is within distance two.
+Assign independent fair spins. Each prescribed up-down pair at
+distance at least three occurs with probability at least
+$(4/5)^8/100>1/600$. Taking the mean of \eqref{eq:bessel} and
+using at most eight incident bonds gives
+\[
+ \normS X^2\ge c_f\sum_{\mathrm{dist}(i,j)\ge3}|F_{ij}|^2,
+ \qquad c_f=\frac{e^{-64h}}{2400 C_0^2}.
+\]
+
+\clearpage
+\subsection*{Overlapping boxes and the energy of a dressed field}
+For distance at most two use one combined box of at most five
+sites. Take $T=2h$. Assign the first triple to $[0,h]$, the second
+to $[h,2h]$. The time supports give the required order even when
+$i=j$. The four placements are disjoint by the jump counts on each
+window and each history. The cost is at most $4C_0 C_1$.
+For disjoint combined boxes the no-shared-center proof on page 7
+still applies. Indeed each combined record has even total parity
+and its four integrated terms vanish on the identity.
+
+Group the pairs by one of five displacements, making a single
+choice when two congruent displacements are available. For each
+displacement, group the starting sites by at most nine colors so
+combined boxes of the same color are disjoint. A fixed box can
+intersect at most eight other translates of that shape.
+At most six bonds meet a box. Equation~\eqref{eq:bessel} for a
+largest group gives
+\[
+ \normS X^2\ge c_n\sum_{\mathrm{dist}(i,j)\le2}|F_{ij}|^2,
+ \qquad c_n=\frac{e^{-96h}}{180 C_0 C_1}.
+\]
+Adding the bounds on the two coefficient sums gives
+$\normS X^2\ge(c_f^{-1}+c_n^{-1})^{-1}\sum|F_{ij}|^2$.
+The native interval evaluation proves that the prefactor exceeds
+$2^{-97}$. This proves Theorem~\ref{th:pair} at finite length.
+
+\paragraph{The energy identity.}
+For a one-copy operator $Y$, stationarity of $S$ gives
+\begin{equation}
+ 2\operatorname{Re}\langle Y S,(\K-k_0)(S Y)\rangle_{\hs}
+       =\sum_{u\in\cU}\normS{[u,Y]}^2 .
+ \label{eq:energy}
+\end{equation}
+Expand the squares, use closure of $\cU$ under adjoints, and
+substitute $\sum u^\dagger S u=VS+SV-k_0 S$ in the two pure
+terms. The mixed terms give the hopping. For $Y=P(b(f)+d(g))$ the
+ordinary commutators on the right become anticommutators with
+$b(f)+d(g)$ up to a common parity factor. The left side is
+\[
+ 2\operatorname{Re}
+ \langle (b_A(f)+d_A(g))\Om,\ H(b_B(f)-d_B(g))\Om\rangle .
+\]
+In particular the right side for $Y=P b(f)$ is $\langle f,Jf\rangle$
+with $J=2I+\tau+\tau^\dagger$. For the alternating mode it vanishes.
+The next step gives a positive bound for the dressed contribution.
+
+\clearpage
+\subsection*{Reading one endpoint with two jumps}
+We prove the following bound for arbitrary $g$ and either spin,
+with $\gamma=3\cdot2^{-21}$,
+\begin{equation}
+ {\cal I}(g)=\sum_{u\in\cU}\normS{\{u,d(g)\}}^2
+       \ \ge\ \gamma\|g\|_2^2 .
+ \label{eq:gradient}
+\end{equation}
+On bond $i,i+1$ each gradient is of the form $g_i O_i+g_{i+1}O_{i+1}$
+with $O$ even. For three of the four labels choose two jumps
+$u_1,u_2$ on the preceding bond $i-1,i$ so that
+$\{u_2,[u_1,O_i]\}=\pm I$. The other endpoint commutes with $u_1$.
+The exact identities are given below. Number the jumps on each bond
+$0,1,2,3$ in the order up annihilation, up creation, down
+annihilation, down creation.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Spin of $d$ & Gradient label & $u_1$ & $u_2$ & Sign\\
+\midrule
+Up   & 1 & 2 & 3 & $-$\\
+Up   & 2 & 1 & 3 & $+$\\
+Up   & 3 & 1 & 2 & $-$\\
+Down & 0 & 1 & 3 & $-$\\
+Down & 1 & 0 & 3 & $+$\\
+Down & 3 & 0 & 1 & $-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These follow by the same on-site algebra as on page 5. The verifier
+tests all 512 columns for each row. For example the number gradient
+in the first row is $-(n_{i\downarrow}-1/2-S^z_{{\rm dark},i})$.
+Its commutator with down annihilation in the stated order is
+$-b_{i\downarrow}$.
+
+Take $I=\{i-1,i\}$, $T=2w$, $w=3/64$. On $[0,w]$ and $[w,2w]$
+synthesize one undifferentiated jump each. The two Gram matrices
+of $e^{\pm sr}$ obey $M G-{\bf1}{\bf1}^{\mathsf T}\succ0$
+with $M=86,600$ respectively, by the interval calculation.
+As on page 7 the four placements implement the graded brackets.
+The cost is at most $4\cdot86\cdot600$. With three incident bonds
+the squared norm of each of these gradients is at least
+\[
+ \frac{e^{-48w}}{4\cdot86\cdot600}|g_i|^2
+        >2^{-21}|g_i|^2\quad\text{if }g_i\ne0 .
+\]
+Summing gives \eqref{eq:gradient}. The same estimate applies after
+adding any scalar multiple of the identity to each gradient because
+the first bracket removes that scalar. Thus the right side of
+\eqref{eq:energy} for $Y=P(b(f)+d(g))$ is at least
+$\gamma\|g\|_2^2$ as well.
+
+\clearpage
+\subsection*{A positive one-hole cost on a restricted space}
+We use dimensionless energies. Put $B=b_A(f)\Om$, $D=d_A(f)\Om$.
+The canonical relations and particle-hole symmetry give
+$\|B\|^2=\|D\|^2=\|f\|_2^2/2$.
+Contractions between $b_B$ and $d_A$ vanish. Indeed the full
+particle-hole transformation sends the two annihilators to their
+adjoints with the same sign. They anticommute across sublattices.
+Reality gives zero for each real basis coefficient.
+Writing $T_{\rm hop}$ for the kinetic term, we get
+\begin{align*}
+ H B &= b_B(J f)\Om+sD,\\
+ H D &= sB+[T_{\rm hop},d_A(f)]\Om,\\
+ \|H B\|^2&=(\|J f\|_2^2+s^2\|f\|_2^2)/2 .
+\end{align*}
+
+For completeness $\|[T_{\rm hop},d_a(f)]\|\le12\|f\|_2$ also
+for general linear combinations on both legs. In physical sites
+the dressed field has coefficients $f_i(1-2n_{i,\bar\sigma})$
+on the annihilators. Hopping of the removed spin costs at most
+$4\|f\|_2$ for each fixed opposite-spin configuration. On a
+matching of edge strength $j$, the other spin contributes currents
+$c_i^\dagger c_l-c_l^\dagger c_i$ multiplying
+$2j(f_i c_{i,\sigma}-f_l c_{l,\sigma})$ up to signs.
+The currents are commuting normal contractions, so simultaneous
+diagonalization gives at most $2j\|f\|_2$. There are two matchings
+of strength one and four of strength $1/2$.
+
+For $\|f\|_2=1$ we have $\|HB\|\le 4+s$ and
+$\|H^2B\|\le4(4+s)+s(12+s)$. Cauchy--Schwarz in the positive
+energy form gives
+\[
+ \langle B,HB\rangle
+ \ge\frac{(s^2/2)^2}{(4+s)[4(4+s)+s(12+s)]}>2^{-11}.
+\]
+For $X=b_A(f)+d_A(g)$ write $x=\|H^{1/2}X\Om\|$,
+$F=\|f\|_2$, $G=\|g\|_2$. The triangle inequality gives
+$x\ge 2^{-11/2}F-4G$, since $\|H^{1/2}d_A(g)\Om\|\le4G$.
+The reflected field $b_B(f)-d_B(g)$ has energy seminorm at
+most $x+8G$ by sublattice symmetry. Pages 8 and 9 give
+\[
+ \gamma G^2\le 2x(x+8G),\qquad \|X\Om\|\le F+G.
+\]
+If $G\le F/512$, then $x\ge F/128$. Otherwise
+$\|X\Om\|\le513G$ and $x\ge\gamma G/18$, considering separately
+$x\ge G$ and $x<G$. Both cases give the claimed $2^{-70}$ bound.
+
+\clearpage
+\subsection*{Uniform occupation and the alternating orbital}
+At each momentum let $b_\pm=(b_A\pm b_B)/\sqrt2$ and use the
+same convention for $d$. Put $z=\normS b^2$, $z_d=\normS d^2$
+for the corresponding normalized one-copy mode. The occupied
+weights are
+\[
+ n_\pm=\tfrac12\pm z,\qquad w_\pm=\|d_\pm\Om\|^2
+                 =\tfrac12\mp z_d .
+\]
+For hopping eigenvalue magnitude $j=2+2\cos k$, the opposite-leg
+combination satisfies $(H+j)b_-\Om=s\,d_-\Om$.
+Taking the inner product with $d_-\Om$ gives
+\[
+ s/2\le s w_-\le (12+s+4)\sqrt{n_-},
+ \qquad n_-\ge 9/17956 .
+\]
+Since $n_++n_-=1$ and $z\ge0$, both modes have the asserted
+occupied and empty bounds. The two legs diagonalize by exchange
+symmetry. Spin symmetry, translation and independent dark parities
+remove the remaining cross terms, and dark occupations per spin
+are exactly $1/2$. This proves the full orbital assertion, with
+no dependence on the inverse participation ratio.
+
+\paragraph{An energy spread forced by the interaction.}
+On an even strip set $f_i=(-1)^i/\sqrt L$. Then $J f=0$.
+Let $B=b_A(f)\Om$ and $D'=d_B(f)\Om$. From \eqref{eq:energy}
+and \eqref{eq:gradient},
+\[
+ \operatorname{Re}\langle D',(H^2-s^2)B\rangle
+      =-s{\cal I}(f)/2\le-s\gamma/2 .
+\]
+Here $\langle D',B\rangle=0$ and $HB=s\,d_A(f)\Om$.
+The spectral measure of the normalized $B$ therefore has
+$\mathbb E(H^2)=s^2$ and
+$\operatorname{Var}(H^2)\ge s^2\gamma^2$, by Cauchy--Schwarz
+and $\|B\|=\|D'\|=1/\sqrt2$. A single excitation energy is excluded
+uniformly at the hopping zero.
+
+\paragraph{An upper bound in the unmarked sector.}
+For the normalized equal-leg removal at this momentum the second
+moment is $s^2(1/2-z_d)/(1/2+z)$. In the infinite chain this gives
+\[
+ \frac{m_1^{\rm unmarked}}{t}\ \le\
+ \frac34\sqrt{\frac{1/2-2^{-52}}{1/2+2^{-42}}}<\frac34 .
+\]
+The nearly alternating finite-support argument for the infinite
+chain is given on the next page. The earlier global upper bound is
+smaller and used a different dark parity sector.
+
+\clearpage
+\subsection*{Infinite volumes and what the bounds decide}
+For every fixed finitely supported field all norms squared and
+moments of fixed order used in the physical conclusions are
+expectations of local operators. Replace $H^k X\Om$ with
+$\ad_K^k(X)\Om$. At sufficiently large length there is no winding
+of the resulting support. Local weak convergence therefore passes
+the bounds to each limiting state. No infinite matrix $S$ or
+inverse reduced density matrix is needed.
+
+Take unit vectors $f^{(n)}$ equal to $(-1)^i/\sqrt n$ on $n$
+consecutive rings, zero elsewhere. Then $\|J f^{(n)}\|_2\to0$.
+For the equal-leg removal, $H b_+(f^{(n)})\Om$ differs from
+$s\,d_+(f^{(n)})\Om$ by a vector tending to zero. Its squared
+norm divided by the removal weight has limsup bounded by the
+ratio on page 11. All vectors have no marks. The energy quotient
+is at most the square root of the normalized second moment.
+For the spread assertion the discarded term in the inner product
+with $H D'$ is bounded by $(12+s)\|Jf^{(n)}\|_2$.
+Thus the same variance lower bound holds as a liminf for these
+packets, since their normalized second moments tend to $s^2$.
+General one-particle coefficients in $\ell^2$ follow by the
+canonical norm bounds and the corresponding commutator estimates.
+
+\paragraph{Where the strict binding problem stands.}
+The energy estimate on page 10 is for all spatial ranges but
+only two operator types on a single sublattice. It does not give
+a lower bound on the infimum over the full one-hole space.
+In particular the latter permits many-body operators on both legs.
+Likewise Theorem~\ref{th:pair} bounds the integral of a positive
+spectral measure over the whole energy axis. The same estimate
+restricted to energies strictly below $2m_1$ has not been proved.
+There is no verified positive lower bound here on $2m_1-m_2$.
+
+\paragraph{Reproduction.}
+In the Calistra source tree, build
+\texttt{calistra-hubbard-flatband-landmark}. The argument
+\texttt{--passivity-bootstrap reflected-charge} checks the local
+identities, the time integrals, the small positive matrices and
+the exchange signs. It rejects a deliberately changed word sign
+and an indefinite Gram slack. The reported dyadic lower bounds
+use outward interval endpoints. The history expansion, the
+orthogonality proof and the infinite-volume passage are analytic
+arguments. The accompanying record is
+\texttt{verification/results/reflected-removal.txt}.
+
+\paragraph{Background.}
+The half-filled sector and exchange assertions use the accompanying
+paper \emph{Pair binding survives a change of orbital sector in a
+repulsive Hubbard strip} and the half-filled uniqueness theorem
+of \href{https://doi.org/10.1103/PhysRevLett.62.1201}{E.~H.~Lieb}.
+For the earlier single-copy energy identity see
+\texttt{reflected-charge-energy.md}.
+
+\paragraph{Independent numerical check.}
+At the alternating mode on four rings we obtain
+\[ \langle b_A(f)\Om,H^3b_B(f)\Om\rangle=-0.31317285028 .\]
+The prediction $-s^2{\cal I}(f)/2$ agrees
+to the displayed precision. For the difference of the on-twin
+pairs on two consecutive rings the reflected and physical
+cross correlations both give $0.227672667493$. These finite
+diagnostics are separate from the interval certificates.
+\clearpage
+\subsection*{A bound that retains energy dependence}
+The same reflection supplies a lower bound on a two-hole resolvent.
+For $f=f^{(n)}$ on page 12 set $F=f\otimes f$ and write
+$\psi_a=X_a(F)\Om$. For every complex $z$ with $\operatorname{Re}z>0$,
+\begin{equation}
+ \liminf_{n\to\infty}
+ \operatorname{Re}\langle\psi_A,(H+z)^{-1}\psi_B\rangle
+ \ \ge\ \frac{(\operatorname{Re}z)\,2^{-194}}{4s^2+|z|^2}.
+ \label{eq:resolvent}
+\end{equation}
+This controls an integral over the spectrum rather than a projection
+onto a subthreshold interval.
+
+\begin{proof}
+In finite volume $S$ is invertible. A vector in its kernel is
+carried into the kernel by all jumps and their adjoints by testing
+the ground equation on that vector. Then the kernel is invariant
+under $V$. Page 5 recovers every bright field in this algebra.
+A projection commuting with all bright fields acts only on the
+dark spins. Commutation with the on-site interaction forces it
+to commute with all their spin components, by linear independence
+of the individual bright spin matrices. Thus it is scalar.
+
+Let $\mathcal L Y=S^{-1}(\K-k_0)(S Y)$. Equation~\eqref{eq:energy}
+says $\mathcal L$ is accretive for $(\cdot,\cdot)_S$.
+For a fixed packet $f$ of the stated form put
+$R=(\mathcal L+z)^{-1}X$. Then $S R=(\K-k_0+z)^{-1}(S X)$.
+The cross resolvent equals $(X,R)_S$ by the two physical signs on
+page 3, so
+\[
+ \operatorname{Re}(X,R)_S\ge(\operatorname{Re}z)\normS R^2.
+\]
+The product rule in physical coordinates gives, with $D=[V,X]$,
+\[
+ (\K-k_0)(X S)=D S+E_L,\qquad
+ (\K-k_0)(S X)=-S D+E_R .
+\]
+Each error has Hilbert--Schmidt norm at most $2\|J f\|_2$, since
+hopping replaces one of the two bright fields by an opposite-leg
+field of coefficient $J f$. The opposite signs of $D$ follow from
+left and right multiplication. By self-adjointness the real number
+$(D,X)_S$ is bounded in absolute value by $2\|J f\|_2$, comparing
+these formulas against $S X$ and $X S$ respectively.
+
+Now test $(\K-k_0+z)S R=S X$ against $X S$. Move the Hamiltonian
+onto that test vector. Cauchy--Schwarz gives
+\[
+ \normS X^2\le \normS{D+\bar z X}\,\normS R+
+                       2\|J f\|_2/\operatorname{Re}z .
+\]
+Here $\normS X\le1$ and $\normS D\le 2s$ by the product rule and
+ordinary operator norms. Thus the squared coefficient of $\normS R$
+is at most $4s^2+|z|^2+4|z|\|J f\|_2$.
+Use Theorem~\ref{th:pair} for the left side. At fixed $n$ the
+physical cross resolvent passes to any weak limit since finite-range
+dynamics converge on local observables. The physical spectral measures converge
+weakly by convergence of their characteristic functions, with
+polarization for cross terms. The resolvent is bounded and continuous
+on the nonnegative real axis. Finally $\|J f^{(n)}\|_2\to0$, proving
+\eqref{eq:resolvent}.
+\end{proof}
+
+\clearpage
+\subsection*{A second removal from an actual bare one-hole source}
+Fix any one bright sublattice, one spin and a unit, finitely
+supported orbital $f$, with unrestricted spatial extent. Let
+$\xi=X\Om$, $X=\sqrt2\,b_A(f)$, $e=\langle\xi,H\xi\rangle$.
+The initial state has norm one. The recovered energy is $e$ since
+$X^\dagger\xi$ has overlap one with $\Om$ and projection to zero
+energy recovers the full cost. In a finite variational interval
+containing the field, the corresponding zero projection of the
+compression gives the same conclusion.
+
+\begin{theorem}[Fixed margin with a specified first hole]
+For each such $\xi$ in the infinite chain, there are local
+one-electron removals $Y$ at arbitrarily large separation from $X$
+such that $Y\xi\ne0$ and
+\[
+ \frac{\langle Y\xi,H Y\xi\rangle}{\|Y\xi\|^2}-e
+                      < e-1/4096 .
+\]
+The constant works for all these sources. The first source itself
+satisfies $e-m_1/t>3/500$.
+\end{theorem}
+
+\begin{proof}
+Write $M_j=\langle\xi,H^j\xi\rangle$. Page 10 gives
+$M_2=s^2+\|J f\|_2^2$ and
+\[
+ M_3\le\sqrt{2M_2}\big[(4+s)\|J f\|_2+s(12+s)\big]
+ \le \sqrt{2[(4+s)^2+(12+s)^2]}\,M_2<20M_2 .
+\]
+Let $a=m_1/t$. If $e\ge11/20$ use $a<35521/65536$ from
+the Supplement. Otherwise Cauchy--Schwarz in the measure
+$(E-a)\,d\mu_\xi$ gives
+\[
+ e-a\ \ge\ \frac{(M_2-ae)^2}{M_3-aM_2}
+     >\frac{(M_2-e^2)^2}{20M_2}
+     \ge\frac{(9/16-121/400)^2}{20(9/16)}>3/500.
+\]
+The denominator is positive since $M_2>e^2$. This proves the
+separation of the source from the unrestricted threshold.
+
+\paragraph{The invariant part of a local measurement.}
+Use $P$ for projection onto translation-invariant vectors in the
+infinite representation. For any even local observable $C$,
+$PC\Om$ has zero energy. Indeed the norm limit of the spatial
+averages $C_N\Om$ is $PC\Om$ by the mean ergodic theorem. Their
+energy is bounded by $\omega([C_N^\dagger,[K,C_N]])=O(1/N)$
+since disjoint terms commute. Use closedness of the energy form.
+
+Every zero-energy vector is invariant under charge $SU(2)$.
+The low-energy charge theorem in the Supplement excludes all
+nonzero charge weights there. The rotations are implemented
+because the neutral states are charge singlets, and the only
+representation with just weight zero is trivial.
+
+\clearpage
+Average the first field over both spins and $f,\bar f$, denoting
+such averages by a bar. Put $\delta C=[K,C]$, and define
+\[
+ N=\overline{X^\dagger X},\qquad
+ M=\overline{X^\dagger\delta X},\qquad
+ Q=\overline{(\delta X)^\dagger\delta X}.
+\]
+Then $P N\Om=\Om$ and $P Q\Om=M_2\Om$.
+Indeed the charge half-turn sends each $X$ to a phase times the
+adjoint of another member of the family and sends $\delta X$ to
+the negative adjoint up to phase. The anticommutators of $X$ and
+$\delta X$ with their own adjoints are $2I$ and $2M_2 I$ respectively.
+For the latter use the disjoint legs and the canonical dressed
+field on page 10. Averaging with the charge half-turn and projecting
+proves the identities. Also $P M^\dagger\Om=P M\Om$ by stationarity
+on zero-energy vectors, since $M-M^\dagger=\delta N$.
+
+For a local second field $Y$ take the mean over translates
+$\tau_jY$ as $j\to+\infty$, and over first-field choices.
+The limiting squared product norm is
+$\langle P N\Om,P Y^\dagger Y\Om\rangle=\|Y\Om\|^2$.
+The limiting energy numerator is
+\[
+ \langle Y\Om,H Y\Om\rangle+
+ \langle P M\Om,P Y^\dagger Y\Om\rangle .
+\]
+These follow by the product rule and by commuting disjoint even
+factors before taking the Ces\`aro mean. Real parts are understood.
+
+If $e\ge71/100$, average $Y$ over the two spin removals in one
+dark orbital, each scaled by $\sqrt2$. Their mean squared field
+on the reference is the dark occupation, exactly one. Their mean
+energy is below $0.708$ by the local dark-removal estimate in
+\texttt{strong-hopping-response.tex}. Hence the limiting ratio
+is below $2e-1/4096$.
+
+Otherwise take independent choices $X'$ from the same bright
+family and $Y=X'-\lambda\delta X'$ with $\lambda=1/200$.
+The averaged second norm vector after projection is
+$(1+\lambda^2 M_2)\Om-2\lambda P M\Om$.
+Since $\|P M\Om\|^2\ge e^2$, the ratio of the limiting mean
+numerator to the limiting mean norm squared is at most
+\[
+ 2e-\frac{2\lambda(M_2-e^2)-\lambda^2(M_3-eM_2)}
+                {1-2\lambda e+\lambda^2 M_2}
+ < 2e-1/4096 .
+\]
+Use $9/16\le M_2\le265/16$ and $M_3<20M_2$.
+The numerator of the fraction exceeds $1211/4000000$ and
+the positive denominator is at most $640265/640000$. In either case a strict comparison
+of the means gives witnesses at unbounded distances. Spin reversal
+and complex conjugation carry the selected first field back to the
+prescribed one, preserving the comparison.
+\end{proof}
+For each fixed source one witness fits every sufficiently large
+interval. The uniform excess $e-a>3/500$ prevents this construction
+from proving an improvement at the true threshold.
+
+\clearpage
+\subsection*{The true threshold constrains separated removals}
+The gain on page 15 cannot by itself turn into a fixed advantage
+over two optimized holes. We prove this directly without assuming
+a spectral gap, an elementary one-hole excitation or clustering.
+
+\begin{theorem}[Below-threshold weight]\label{th:distance}
+In any of the specified weak limits let $X,Y$ be one-electron
+removals supported in two finite intervals at ring distance
+$D\ge1$, the minimum distance between their sites along the chain.
+Put $a=m_1/t$ and $P_E=\mathbf1_{[0,E]}(H)$. For $0<\eta\le 2a$,
+\[
+ \|P_{2a-\eta} Y X\Om\|
+ \le 4\|X\|\|Y\|\,\exp\!\left(-\frac{\eta D}{128\,\mathrm e}\right).
+\]
+Here $\mathrm e$ is the base of the natural logarithm. If $X,Y$
+are normalized bright orbital removals of opposite spins on the
+same sublattice, the product energy quotient obeys
+\[
+ \frac{\langle YX\Om,H YX\Om\rangle}{\|Y X\Om\|^2}
+ \ \ge\ 2a-\frac{64\,\mathrm e(101\log 2+1)}{D}.
+\]
+\end{theorem}
+
+\begin{proof}
+Assume unit operator norms. Let $\alpha_t$ be the real-time dynamics.
+Set $\tau=D/(32\,\mathrm e)$ and $h=\eta/2$. When $h\tau<1$ the
+norm bound is trivial. For $|t|\le\tau$ we have
+\[
+ \|\{\alpha_t Y,X\}\|
+ \le 2\sum_{m\ge D}\frac{(16|t|)^m}{m!}
+ \le 4\left(\frac{|t|}{2\tau}\right)^D .
+\]
+Indeed approximate the dynamics of $Y$ by its evolution with
+$D-1$ extra rings on each side. This operator still anticommutes
+with $X$. The first enlargement costs at most $16|t|$ by
+Duhamel's formula since the two boundary seams each have norm four.
+At each next enlargement the new seam commutes with the evolution
+two sizes smaller, so the new difference is bounded by integrating
+sixteen times the previous one. Sum the differences and use
+$m!\ge(m/\mathrm e)^m$.
+
+Let $\Phi$ be the standard normal distribution function, $c=a-h$,
+$\sigma^2=h/\tau$ and $\varphi(x)=\Phi((c-x)/\sigma)$.
+Define $Y_< = \varphi(\delta)Y$ by
+\[
+ Y_< =\tfrac12 Y-\frac1\pi\int_0^\infty
+  e^{-\sigma^2t^2/2}
+  \frac{e^{-ict}\alpha_t Y-e^{ict}\alpha_{-t}Y}{2i t}\,dt.
+\]
+This is norm convergent at zero by local differentiability.
+The scalar formula follows by differentiating in the transfer
+energy and using the Gaussian transform.
+
+\clearpage
+The part $Y_<$ has $\|Y_<\Om\|\le e^{-h\tau/2}$ by the
+one-hole spectral support. The time estimate, followed by the
+trivial bound two for the anticommutator beyond $\tau$, gives
+\[
+ \|\{Y_<,X\}\|
+ \le \frac{4}{\pi D}\,2^{-D}
+       +\frac{2}{\pi h\tau}e^{-h\tau/2}.
+\]
+This bounds $\|Y_< X\Om\|$ after adding the bound on
+$\|Y_<\Om\|$.
+
+\paragraph{The remaining energy transfer.}
+Write $P=P_{2a-\eta}$ and $Q=\mathbf1_{[a,\infty)}(H)$.
+A bound on the scalar filter alone would not suffice for its
+operator norm between these two spectral subspaces. For $q>0$ use
+\[
+ \Phi(x/\sigma)=\frac1{2\pi}\int_{\mathbb R}
+    \frac{\exp((q+it)x+\sigma^2(q+it)^2/2)}{q+it}\,dt .
+\]
+Differentiating gives the normal density of variance $\sigma^2$
+and the integral tends to zero as $x\to-\infty$. With output
+energy $E$ and input $E'$, substitute $x=E-E'-c$.
+In the operator integral the first exponential separates into
+$P e^{(q+it)H}$ on the left, $e^{-(q+it)H}Q$ on the right
+and the scalar $e^{-(q+it)c}$. The product of the three norm
+bounds is $e^{-qh}$.
+This representation of $P(Y-Y_<)Q$ follows first with bounded
+energy cutoffs by spectral partitions and the two scalar formulas.
+The difference quotient in the first integral is uniformly
+bounded near zero on bounded energy windows. Removing the upper
+input cutoff is valid by strong convergence and the common
+Gaussian majorant in the second formula.
+
+Consequently at $q=h/\sigma^2$,
+\[
+ \|P(Y-Y_<)Q\|
+ \le \frac{e^{-qh+\sigma^2 q^2/2}}{\sqrt{2\pi}\,\sigma q}
+ \le \frac{e^{-h\tau/2}}{\sqrt{2\pi}} .
+\]
+Since $QX\Om=X\Om$, addition gives the first claim.
+Here $2^{-D}\le e^{-h\tau/2}$ since $h\le a<1$.
+
+For the specified bright pair Theorem~\ref{th:pair} bounds the
+squared norm from below by $2^{-97}$. Under its normalized spectral
+measure the probability of $E\le 2a-\eta$ is at most
+$\min\{1,2^{101}e^{-\eta D/(64\,\mathrm e)}\}$.
+Integrating this majorant over $\eta>0$ bounds the mean of
+$(2a-E)_+$ and proves the quotient estimate.
+\end{proof}
+
+\clearpage
+\subsection*{A bound for arbitrary coherent sums of separated holes}
+The previous estimate for a single product can lose a factor
+proportional to the number of terms in a sum. This would allow
+coherence across an arbitrarily long chain to defeat the estimate.
+We now control all these amplitudes together. The proof works for
+arbitrary choices of unit one-ring orbitals $x_i,y_j$ at rings
+$i,j$, each an electron annihilator, including dark orbitals.
+
+\begin{theorem}[Relative separation in a positive energy window]
+Put $B(F)=\sum_{ij} F_{ij}\,y_j x_i$ for a finite matrix $F$
+with $F_{ij}=0$ if $|i-j|<D$. Let $0<\eta\le2a$ and set
+\[
+ n=\lfloor \eta D/(256\,\mathrm e)\rfloor .
+\]
+If $n\ge8$, then
+\[
+ \|H^{1/2}P_{2a-\eta}B(F)\Om\|
+     \le 64D^2 2^{-n}\left(\sum_{ij}|F_{ij}|^2\right)^{1/2}.
+\]
+Consequently for every unit vector $\psi$ supported spectrally in
+$[\rho,2a-\eta]$ with $\rho>0$,
+\[
+ \sum_{|i-j|\ge D}|\langle\psi,y_j x_i\Om\rangle|^2
+       \le \frac{4096 D^4}{\rho}\,4^{-n}.
+\]
+There is no dependence on the extent of the center coordinate.
+\end{theorem}
+
+\begin{proof}
+We use a filter which cuts energy transfer exactly and whose spatial
+tail can be chosen for the distance $D$. Set $c=a-\eta/2$.
+Let $p$ be the convolution of a smooth even probability density
+supported on $[-\eta/4,\eta/4]$ with $n$ uniform probabilities
+on $[-\eta/(4n),\eta/(4n)]$. Set
+\[
+ \phi(x)=\int_{x-c}^\infty p(u)\,du,\qquad
+ |\widehat p(t)|\le \min\{1,4n/(\eta|t|)\}^{n}.
+\]
+The bound follows by multiplying the characteristic functions.
+In the formula for $Y_<$ on page 16 replace the Gaussian factor by
+$\widehat p(t)$. This realizes $\phi(\delta)Y$, as can be checked
+by differentiation and the value $1/2$ at $x=c$.
+It has the same charge as $Y$. The filter is one for transfer
+at most $a-\eta$ and zero for transfer at least $a$.
+
+\clearpage
+Write $R_j=\phi(\delta)y_j$ and $P=P_{2a-\eta}$. We have the
+exact identity
+\begin{equation}
+ P y_j x_i\Om=P R_j x_i\Om=P\{R_j,x_i\}\Om .
+ \label{eq:compact-transfer}
+\end{equation}
+Indeed $R_j\Om=0$ and all transfers from the spectral support of
+$x_i\Om$ into $P$ are at most $a-\eta$. As on page 17 first
+restrict the input to bounded energy and use spectral partitions.
+Then pass to the limit in the resulting operator equality on the
+cutoff vectors.
+
+\paragraph{Expansion by radius.}
+Replace the time evolution in $R_j$ by the one on $[j-r,j+r]$.
+Call the result $R_j^{(r)}$. These local fields converge in norm
+since the integrand near zero is bounded independently of $r$ by
+the local commutator bound, and at large times $\widehat p$ decays
+rapidly. Write $R_{r,j}=R_j^{(r)}-R_j^{(r-1)}$ for $r\ge1$ and
+$R_{0,j}=R_j^{(0)}$. In fact all $R_j$ are rapidly localized.
+For $r\ge D$ we have
+\[
+ \|R_{r,j}\|\le L_r
+    :=\frac{2^{-r}}{\pi r}
+                +\frac{2}{\pi n}\left(\frac{D}{2r}\right)^n .
+\]
+To see this, split at $u=r/(32\,\mathrm e)$. Below $u$ the
+difference of successive time evolutions is bounded by
+$(16t)^r/r!\le(t/(2u))^r$ by the enlargement argument on page 16.
+Above $u$ use two for that difference and integrate
+$(4n/(\eta t))^n/t$. Here $4n/(\eta u)\le D/(2r)$.
+Using the smooth factor in $\widehat p$ gives decay to all orders
+for each fixed filter.
+
+Terms with $r<D$ drop out of \eqref{eq:compact-transfer} by
+anticommutation. For the others put
+\[
+ C_{r,j}=\left\{R_{r,j},\sum_{|i-j|\le r} F_{ij}x_i\right\},
+ \qquad C_r=\sum_j C_{r,j},\qquad
+ f_j^2=\sum_i|F_{ij}|^2 .
+\]
+Then $P B(F)\Om=P\sum_{r\ge D} C_r\Om$.
+Each $C_{r,j}$ is even and supported in $[j-r,j+r]$.
+The canonical relations give $\|C_{r,j}\|\le2 L_r f_j$
+for $f_j\ge0$, without a loss in the size of the interval.
+
+\clearpage
+\paragraph{Summing the energy, with no assumption on correlations.}
+For an operator $C$ of even parity on $m$ consecutive rings,
+\[
+ \|[K,C]\|\le 2\big(7m+4(m+1)\big)\|C\|\le30m\|C\| .
+\]
+The internal hopping has norm four per ring, the centered
+interaction at most three, and each seam has norm four.
+With $m=2r+1$, positivity of $H$ gives
+\begin{align*}
+ \|H^{1/2}C_r\Om\|^2
+ &\le\omega([C_r^\dagger,[K,C_r]])\\
+ &\le 240m L_r^2\sum_{|j-k|\le m} f_j f_k\\
+ &\le 240m(2m+1)L_r^2\sum_j f_j^2 .
+\end{align*}
+The first line simply adds the nonnegative energy of
+$C_r^\dagger\Om$. Only the indicated terms survive in the second
+line by disjoint commutation. The third uses Cauchy--Schwarz for
+each displacement separately. For $r\ge 1$ the square root of
+$240m(2m+1)$ is at most $72r$.
+
+Since $H^{1/2}P$ is bounded, it now suffices to sum the bounds
+over $r\ge D$. We have
+\[
+ \sum_{r\ge D}72r L_r
+ \le \frac{72}{\pi}\left[2^{1-D}
+ +\frac{2^{1-n}}n\left(D+\frac{D^2}{n-2}\right)\right]
+ \le 64D^2 2^{-n}.
+\]
+Here $D\ge n\ge8$, and the decreasing power $r^{1-n}$ was
+summed using its first term and an integral. This proves the
+first estimate. On $[\rho,2a-\eta]$ the inverse square root of
+$H$ has norm at most $\rho^{-1/2}$. Use duality against arbitrary
+finite coefficient matrices and then increase their supports.
+\end{proof}
+
+\paragraph{Implications for the binding question.}
+If positive energy lies strictly below $2a$, its two-electron
+removal amplitudes have exponentially small squared tails in
+relative separation. This holds for a spectral interval even
+when there is no isolated eigenvalue. At zero energy the first
+estimate retains its energy weight. The theorem does not imply
+a gap at zero.
+
+Neither the positive lower bound on total response nor the upper
+bound on its separated part forces any response below $2a$.
+To prove strict binding one still needs a nonzero subthreshold
+component. To use the exact threshold-field method one also needs
+a one-hole spectral atom with sufficient localization.
+
+\clearpage
+\subsection*{Faithfulness for an entire sublattice}
+Work in the unmarked sector, with a spin in each dark orbital.
+On sublattice $A$ let $\mathfrak A_A$ be the operator norm closure
+of all finite matrices on the bright orbitals and those dark spins.
+The local matrix dimension is $8$ per twin. Fields that vanish
+after restriction to this sector represent the zero element.
+
+\begin{theorem}[No annihilator on one sublattice]\label{th:faith}
+In every specified weak limit, for $0\ne X\in\mathfrak A_A$,
+\[
+ \|X\Om\|\,\|X^\dagger\Om\|>0 .
+\]
+The same holds on $B$. For every fixed finite interval $I$ there
+is a constant $c_I>0$ such that the product is at least $c_I$
+for all norm-one $X$ within distance $1/4$ of the algebra on $I$.
+\end{theorem}
+
+\begin{proof}
+A finite-volume kernel argument by itself would give no uniform
+lower bound. We instead use two histories to take a matrix element
+on $I$ while retaining an arbitrarily large exterior. Enlarge $I$
+by one twin on either side to $J$ and take the periodic length
+large enough to avoid winding of $J$. Use $T=1$ and allow all
+internal jumps of $J$.
+
+\paragraph{The local matrices generated by histories.}
+The algebra generated by $u,L_V u$ on internal bonds of $J$ is
+closed under adjoints and $L_V$, since $L_V^2u=u$.
+It contains all bright fields in $I$ by page 5. It also contains
+both dark spin ladders there. Indeed at each interior twin,
+suppressing its index,
+\[
+ \{L_V b_\uparrow^\dagger,b_\downarrow\}
+      =-b_\uparrow^\dagger b_\downarrow-S^+_{\rm dark}.
+\]
+This follows from the displayed $V_i$ on page 2 and is checked
+together with its opposite-spin version by the native test.
+Thus the algebra contains the whole matrix algebra on $I$.
+
+Every such interior matrix $D$ gives a local synthesis of
+$D E_J$ by a square-integrable weight on histories. To see this
+for a word of length $k$, choose $k$ disjoint ordered open time
+intervals in $(0,1)$. In each interval the two functions $e^{sr}$
+and $e^{-sr}$ are linearly independent. A linear combination can
+therefore prescribe both frequency integrals, producing $u$ or
+$L_V u$. Multiply the weights for consecutive slots, then add
+the finitely many words. Use the empty record for the identity.
+
+\clearpage
+\paragraph{Taking a matrix element without magnifying the error.}
+Order the modes in $I$ first, so its matrix algebra acts on the
+first tensor factor. For unit vectors $v,w$ in that factor and an
+orthonormal basis $(e_l)$ set
+\[
+ \Lambda(Y)=\sum_l |e_l\rangle\langle v|\,Y\,|w\rangle\langle e_l|
+     =1_I\otimes\big((\langle v|\otimes1)Y(|w\rangle\otimes1)\big).
+\]
+This map has operator norm one even with the exterior present.
+By page 21 there is a complex weight $g$ on pairs of internal
+records with
+\[
+ \iint g\, K_{\alpha,J}^\dagger Y K_{\beta,J}
+                  = E_J\Lambda(Y)E_J
+\]
+for every $Y$. The norm $\|g\|_2$ is bounded by some finite
+$C_I$ independent of the volume and of $v,w$. Indeed fix the
+weights for a basis of matrix units and use their finite linear
+combinations. The exterior signs are exactly the permutation signs
+of page 3.
+
+Set $S_c=e^{-(\K_{\rm cut}-k_0)}S$ deleting all jumps meeting
+$J$. This matrix is positive by its history expansion. Cauchy--Schwarz
+in the local record variables, followed by integration in the two
+exterior records, gives
+\[
+ C_I^2\normS Y^2 \ \ge\
+ \tr\big(S_c\Lambda(Y)^\dagger S_c\Lambda(Y)\big).
+\]
+Indeed the local factors on both sides of $\Lambda(Y)$ are $E_J$,
+so the two exterior integrals insert one copy each of $S_c$.
+This is the same contraction as on page 4 with a matrix in place
+of the scalar. For any $Z$,
+$\|S_c^{1/2} Z S_c^{1/2}\|_{\hs}\le\|Z\|\,\|S_c\|_{\hs}$
+by the Schatten norm inequality.
+
+Choose $D$ on $I$ and $v,w$ so that $\langle v,Dw\rangle=\|D\|$.
+Then $\|\Lambda(Y)-\|D\|1\|\le\|Y-D\|$. With $m$ bonds
+meeting $J$, Jensen's estimate on page 4 yields
+\[
+ \normS Y^2 \ \ge\
+ C_I^{-2}e^{-8m}\big(\|D\|-\|Y-D\|\big)_+^2 .
+\]
+The accuracy required of the local approximation does not depend
+on the cost $C_I$. This is what allows even slowly converging
+operator norm tails.
+
+\clearpage
+The physical reduced density on $A$ is $S^2$. The reordering
+phase on page 2 is a function of number and commutes with $S^2$.
+Thus for a finite-support field $Y$ on $A$,
+\[
+ \|Y\Om\|\,\|Y^\dagger\Om\|
+   =\|Y S\|_{\hs}\|S Y\|_{\hs}\ge\normS Y^2 .
+\]
+The left side passes to the weak limit at fixed $Y$. The bound
+on page 22 then passes to every $X$ by taking $Y\to X$ in norm
+while keeping $I,D$ fixed. If $\|X\|=1$ and $\|X-D\|\le1/4$,
+we can take $c_I=e^{-8m}/(4C_I^2)$. Every normalized element
+admits such an approximation on some finite interval.
+Sublattice symmetry gives the other assertion.
+\end{proof}
+
+\paragraph{A class involving both sublattices.}
+There is also a two-sublattice exclusion. On one copy let
+$\theta$ be linear order reversal fixing the bright annihilators
+and creators and sending each dark spin component to its negative.
+This is a norm-preserving $*$-anti-automorphism. The defining
+relations are preserved with reversed order, and the map squares
+to the identity. For a charge-minus-one $X$ consider
+\[
+ F=X_A-\theta(X)_B.
+\]
+In the matrix convention of page 2 its actions are
+\[
+ F\Om\ \longleftrightarrow\ P(X S-S X),\qquad
+ F^\dagger\Om\ \longleftrightarrow\ -P(X^\dagger S+S X^\dagger).
+\]
+Indeed right multiplication reverses order. On the left a monomial
+with $p$ creations and $p+1$ annihilations has $p$ signs from
+adjoints and $p(2p+1)$ from moving parities to the front.
+The adjoint monomial has one more sign. Consequently
+$\|F^\dagger\Om\|^2\ge2\normS X^2$ at finite length. The same
+approximation argument proves $\|F^\dagger\Om\|>0$ for nonzero
+$X$ in the infinite algebra.
+
+\paragraph{What an exact threshold field must do.}
+The construction in \texttt{Threshold-fields.tex} requires a
+rapidly localized field $F$ with $F^\dagger\Om=0$ and nonzero
+response at the threshold momentum. In the unmarked sector
+neither one sublattice alone nor the displayed difference can
+satisfy this, even with arbitrary many-body dressing in $X$.
+The sum has the opposite interference sign. General fields
+involving both sublattices and fields changing dark parity remain
+possible. Their threshold response and the strict infinite-chain
+inequality have not been established here.
+\end{document}

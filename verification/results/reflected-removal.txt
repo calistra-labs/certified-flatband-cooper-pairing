@@ -1,0 +1,53 @@
+Uniform one- and two-hole response on a Hubbard strip
+U/t = 3/2, t_d/t = 1/2, zero twist
+Source of the analytic argument    Reflected-removal.tex
+Native target                    calistra-hubbard-flatband-landmark
+Compiler and linker               Calistra::Build on Chronicle, no errors or warnings
+
+Replay on an available Zen 5 worker after building the target. Both
+commands below were run on zen5-1. Only the program results and the
+execution status are reproduced. The timing report is omitted.
+
+1. Local algebra and outward interval certificates
+
+calistra-ship run --on zen5-1 --seconds 180 --env CNC_TIMING=1 calistra-hubbard-flatband-landmark -- --passivity-bootstrap reflected-charge
+Exit 0
+REFLECTED_CHARGE local_states_per_spin=512 spin_choices=2 verified_columns=1024 static_nodal_rate=0 nodal_drift_tracial_ratio=6 two_level_tracial_floor=1/82 physical_mass_certified=0
+REFLECTED_INTERIOR dark_spin_ladders=2 local_dimension=8 verified_columns=1024 wrong_dark_sign_rejected=1
+REFLECTED_HISTORY field=bright time=5/32 bins=64 gram=8 slots=30,28,25 lower=4.09809119791733e-13 strict_floor=2^-42 colors=5 charged_gap_certified=0
+REFLECTED_HISTORY field=dressed time=5/32 bins=64 gram=8 slots=39,39,37 lower=3.77115513630463e-16 strict_floor=2^-52 colors=5 charged_gap_certified=0
+REFLECTED_PAIR_HISTORY second_slots=35,35,34 far=6.99764644435312e-27 near=8.59501031309197e-30 combined=8.58446625708703e-30 strict_floor=2^-97 energy_sign_certified=0
+REFLECTED_PAIR_SIGNS one=0 disjoint=0 shared_up=0 shared_down=0 car_products=54 fock_columns=4096
+REFLECTED_ENDPOINT spin=0 gradient=1 first=2 second=3 sign=-1
+REFLECTED_ENDPOINT spin=0 gradient=2 first=1 second=3 sign=1
+REFLECTED_ENDPOINT spin=0 gradient=3 first=1 second=2 sign=-1
+REFLECTED_ENDPOINT spin=1 gradient=0 first=1 second=3 sign=-1
+REFLECTED_ENDPOINT spin=1 gradient=1 first=0 second=3 sign=1
+REFLECTED_ENDPOINT spin=1 gradient=3 first=0 second=1 sign=-1
+REFLECTED_DRIFT windows=3/64 costs=86,600 endpoint=5.1065515776097e-07 endpoint_floor=2^-21 bond_channels=3 dressed_rate_floor=3*2^-21 corrupted_gram_rejected=1
+calistra-ship run: native PQ-QUIC zen5-1 exit 0 in 921.20 ms (probe=3.85 ms, staged=1/1 files, zero Python, zero SSH, zero Podman)
+
+The dark spin ladders, word reconstruction, signs, frequencies, Gram slacks,
+cut factors and endpoint extractions are checked in PassivityBootstrap.cpp.
+The lower bounds are dyadic. The printed decimals are diagnostic. The
+tracial floor in the first line is for a different norm and must not be
+used as a ground-state gap. The two history floors bound cross correlations
+and the pair history floor bounds integrated response.
+
+2. Independent four-ring check in the physical ground vector
+
+calistra-ship run --on zen5-1 --seconds 180 --env CNC_TIMING=1 calistra-hubbard-flatband-landmark -- --parity-reflected-nodal-four
+Exit 0
+REFLECTED_PHYSICAL L=4 dressed=0.0925220576568 cross_third=-0.31317285028 predicted=-0.31317285028 variance_H2=8.09258877448 variance_floor=0.697438109529 pair_cross=0.227672667493 pair_reflected=0.227672667493
+REFLECTED_NODAL L=4 neutral_residual=1.5575e-12 symmetry_error=2.4871e-12 source_norm2=0.5 physical_cost_t=0.541242549996 raw_second_t2=0.5625 reflected_weight=0.0276067423923 cross_check=0.0276067423923 density=0.371167822554 spin=0.514662977615 pair=0.227672667493 drift_ratio_in_units_s2=40.3344752467
+calistra-ship run: native PQ-QUIC zen5-1 exit 0 in 5337.69 ms (probe=3.54 ms, staged=0/1 files, zero Python, zero SSH, zero Podman)
+
+ParityEd.cpp uses QManyBody to compare physical and reflected expressions.
+This part is a floating-point diagnostic. It does not certify a length
+limit. The infinite-volume inequalities, the restricted margin and the
+energy-transfer estimates are analytic arguments, not finite-size fits.
+
+The restricted second-removal margin applies to a bare bright first
+removal on just one sublattice. Every such first cost exceeds m_1/t by
+more than 3/500 in units of t. No full one-hole floor, spectral atom,
+or strict infinite-chain binding sign is certified by these commands.

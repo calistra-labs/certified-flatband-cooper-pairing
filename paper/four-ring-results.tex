@@ -1,0 +1,23 @@
+\section{Four rings change the orbital sector of the bound state}\label{sec:four}
+At the same $u=3/2$ and $v=1/2$, the 16-site periodic strip still binds two holes. Write $E_N$ for the absolute ground energy at particle number $N$ and let $q$ count protected orbitals with odd occupation. A local orbital with odd occupation has exactly one electron. At half filling the exchange theorem gives $q=8$. We find that \emph{every} one- and two-hole ground state also has $q=8$. The eight protected occupations therefore stay fixed while the complementary orbitals lose one and then two electrons.
+
+Integer Rayleigh quotients give $E_{16}/t<-12.81189925$ and $E_{14}/t<-13.47272652$. A lower bound across all 256 exchange patterns gives $E_{15}/t>-13.1197$. Together these imply
+\begin{equation}
+ \dd/t=(E_{16}+E_{14}-2E_{15})/t<-0.0452257 .
+ \label{eq:fourbind}
+\end{equation}
+Replaying zero-field lower bounds in the two even sectors and a trial upper bound at $N=15$ also gives $\dd/t>-0.0882060$. Numerical diagonalization gives $\dd/t\simeq-0.05976142$. The strict inequality suffices to order all three finite sizes. Binding weakens from eight to twelve sites and strengthens from twelve to sixteen, exceeding its eight-site magnitude. Thus extrapolating the first two values would even miss the direction of the next change.
+
+The ring-singlet operator $\Delta_y$ applied at half filling changes the two protected parities on its ring. On sixteen sites every state it reaches lies more than $0.09272t$ above the two-hole ground energy. Its ground-state removal weight falls from more than 97\% of the total at eight and twelve sites to \emph{exactly zero} at sixteen, although binding strengthens. More generally, any ground-to-ground two-electron removal amplitude has both orbital legs in the complementary space. Removing one protected electron flips a parity, removing electrons from distinct protected orbitals flips two, and a doubly occupied protected orbital has zero amplitude at half filling. A single protected-electron removal also misses the one-hole ground state by more than $0.01243t$. Determining the dispersion and spatial extent of the sixteen-site bound state requires additional observables.
+
+\begin{table}[htb]\centering\small
+\begin{tabular}{rccc}\toprule
+Sites & Certified $\dd/t$ & Ground fraction $Z/W$ & Odd protected orbitals at two holes\\\midrule
+8  & $[-0.02580970,-0.02580969]$ & $>0.97919$ & 2 of 4\\
+12 & $[-0.02266548,-0.02266546]$ & $>0.97126$ & 4 of 6\\
+16 & $(-0.0882060,-0.0452257)$ & exactly $0$ & 8 of 8\\\bottomrule
+\end{tabular}
+\caption{Matched-coupling length series. $Z/W$ is the fraction of the local protected-ring singlet spectrum reaching the absolute two-hole ground manifold. Its total weight $W$ exceeds $1/4$ at every finite length.}
+\end{table}
+
+A one-particle distinction accompanies the change. For $L\ge3$ at $v=1/2$ the complementary bands have energies $\pm 2t(1+\cos k_y)$. The four-ring momentum grid contains $k_y=\pi$, where two additional orbitals per spin have zero energy. The three-ring grid misses that point. For odd $L\ge3$ the closest complementary levels have magnitude $4t\sin^2(\pi/2L)$. These size effects enter even before interactions. Whether $\limsup_{L\to\infty}\dd(L)/t<0$ at fixed circumference and coupling remains open.

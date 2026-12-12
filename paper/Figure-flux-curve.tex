@@ -1,0 +1,20 @@
+\begin{tikzpicture}
+\begin{axis}[width=.83\linewidth,height=5.25cm,xmin=-.035,xmax=1.065,ymin=-.30,ymax=.35,
+ xlabel={Boundary twist $\phi/\pi$},ylabel={$\left[E(\phi)-E(0)\right]/t$},
+ xtick={0,.25,.5,.75,1},xticklabels={$0$,$1/4$,$1/2$,$3/4$,$1$},
+ ymajorgrids=true,grid style={gray!20},axis lines=left,tick align=outside,
+ legend style={at={(.025,.98)},anchor=north west,draw=none,fill=white,font=\footnotesize},
+ unbounded coords=discard,filter discard warning=false]
+\addplot[black!40,domain=0:1,samples=2,forget plot]{0};
+\addplot+[only marks,mark=square*,color=orange,mark options={solid,fill=orange,draw=orange},error bars/.cd,y dir=both,y explicit]
+ table[x=phi_pi,y expr={\thisrow{L}==3 ? (\thisrow{phi_pi}==0 ? 0 : \thisrow{de_mid}) : nan},
+ y error plus expr={\thisrow{phi_pi}==0 ? 0 : \thisrow{de_hi}-\thisrow{de_mid}},
+ y error minus expr={\thisrow{phi_pi}==0 ? 0 : \thisrow{de_mid}-\thisrow{de_lo}}]{table_flux_curve.dat};
+\addlegendentry{$L=3$, $U/t=2$, $t_d/t=0.45$}
+\addplot+[only marks,mark=*,color=link,mark options={solid,fill=link,draw=link},error bars/.cd,y dir=both,y explicit]
+ table[x=phi_pi,y expr={\thisrow{L}==4 ? (\thisrow{phi_pi}==0 ? 0 : \thisrow{de_mid}) : nan},
+ y error plus expr={\thisrow{phi_pi}==0 ? 0 : \thisrow{de_hi}-\thisrow{de_mid}},
+ y error minus expr={\thisrow{phi_pi}==0 ? 0 : \thisrow{de_mid}-\thisrow{de_lo}}]{table_flux_curve.dat};
+\addlegendentry{$L=4$, $U/t=1.25$, $t_d/t=0.50$}
+\end{axis}
+\end{tikzpicture}

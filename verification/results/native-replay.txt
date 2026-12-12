@@ -1,0 +1,76 @@
+Native finite-strip checks
+==========================
+
+Calistra R48 C++20, built by cnc-build and invoked as the named calistra-ship target calistra-hubbard-flatband-landmark.
+Matched strip model: four-site circumference, periodic length, zero twist, U/t = 3/2, t_d/t = 1/2.
+Binding convention: Delta_h = E(N-2) + E(N) - 2 E(N-1), with N equal to the number of sites.
+
+Small-strip certificates
+sites=8 certified_binding/t=[-0.02580969674890277,-0.025809696707757009] isolation_lower=0.0160121227247
+sites=12 certified_binding/t=[-0.022665477933781378,-0.022665467773673949] isolation_lower=0.0120525135522
+
+Independent site-basis controls (U4 = 4 U/t and td4 = 4 t_d/t)
+signed_permutations graph=path3 max_residual=2.36e-16
+signed_permutations graph=star4 max_residual=2.51e-15
+signed_permutations graph=cycle4 max_residual=1.3e-15
+physical_sites=8 up=3 U4=8 td4=4 binding_upper=-0.0229746173944214
+pair_density block=protected columns=92 largest_eigenvalue=0.666237837155 trace=28 cross_max=2.16e-15
+pair_density block=bright columns=28 largest_eigenvalue=0.996140534396 trace=28 cross_max=2.16e-15
+physical_sites=8 up=4 U4=3 td4=4 binding_upper=-0.0128586028337381
+physical_sites=12 up=2 U4=6 td4=4 binding_upper=-0.00463051830058347
+pair_density block=protected columns=92 largest_eigenvalue=0.936750310195 trace=28 cross_max=5.68e-16
+pair_density block=bright columns=28 largest_eigenvalue=0.974618039549 trace=28 cross_max=5.68e-16
+physical_projector ring=0 residue=0.917421056879 fraction=0.979365629127 holes=1.99654330595
+physical_projector ring=1 residue=0.917421056879 fraction=0.979365629127 holes=1.99654330595
+physical_sites=8 up=4 U4=6 td4=2 binding_upper=-0.0254996930734563
+
+Numerical symmetry-block eigensolver (diagnostic)
+sweep N=14 covered_masks=256 covered_dimension=130873600 numerical_minimum=-13.4727265253465
+sweep N=15 covered_masks=256 covered_dimension=147232800 numerical_minimum=-13.1124321794832
+Ritz N=16 mask=255 E=-12.81189925661852 residual=1.553e-12
+FB4INT1 N=16 mask=255 dimension=739162 norm=1125900146230238 first=-57699676981871104 second=2956969794631386368
+
+Saved-panel diagnostics
+filter N=15 mask=255 dimension=633768 rank=1932 degree=160 cut=-328/25 exact_exclusion=1
+filter N=15 mask=127 dimension=601869 rank=1743 degree=160 cut=-131/10 exact_exclusion=1
+filter N=14 mask=127 dimension=477472 rank=1204 degree=112 cut=-1341/100 exact_exclusion=1
+filter N=14 mask=63 dimension=485480 rank=1270 degree=112 cut=-669/50 exact_exclusion=1
+missing    verifier exit 1
+too high    verifier exit 1
+wrong trial sector    verifier exit 1
+
+20-site regression at U/t = 1, t_d/t = 0.15 and 0.25 respectively
+full_blake3=025ed71574d74ed32d6da42ce0631d679f9c97e7eebbce043e07cbda37c84011 full_bytes=15807965000 model=4x5 n=(10,9) td=15/100 replayed=-16.929553126245999 physical_lower=-16.929553126478833
+pair_binding_upper=-0.0087518424713479686 t
+full_blake3=e79d1358ac35973f7b035959a293ed6c4e06cbb827c46aeefb81025d1ede13e8 full_bytes=15807965000 model=4x5 n=(10,9) td=25/100 replayed=-16.948232445083697 physical_lower=-16.948232445316531
+pair_binding_upper=-0.0022798098958887176 t
+
+16-site Hamiltonian, archived trial energies, filter dimensions and regenerated duals
+site_transform sites=16 spins=(1,0) entries=256 exact_mismatches=0
+site_transform sites=16 spins=(1,1) entries=65536 exact_mismatches=0
+physical_fourier sites=16 one_body=256 two_body=65536 exact_mismatches=0
+trial N=14 norm=1125899927478280 first=-60675767268707568 energy_upper=-13.472726524773231
+site_trial N=14 kinetic8=-139951731145972224 pair_removals=6200065536185696 energy8=-121351534537415136
+trial N=15 norm=1125899950904680 first=-59053146984931000 energy_upper=-13.112432178694194
+site_trial N=15 kinetic8=-140089435937395328 pair_removals=7327713989177776 energy8=-118106293969862000
+trial N=16 norm=1125900146230238 first=-57699676981871104 energy_upper=-12.811899255689392
+site_trial N=16 kinetic8=-140167830291892736 pair_removals=8256158776050176 energy8=-115399353963742208
+kinetic_frame N=15 mask=255 dimension=633768 entries=10197136 rank=1932
+kinetic_frame N=15 mask=127 dimension=601869 entries=9633769 rank=1743
+kinetic_frame N=14 mask=127 dimension=477472 entries=7450584 rank=1204
+kinetic_frame N=14 mask=63 dimension=485480 entries=7616184 rank=1270
+dual N=15 field64=4 full_blake3=ec85172dd4476bd5eab4acb225090d8d058ef695bb996e7d7a2ea515c70e6e18 lower=-12.722165076473654
+dual N=14 field64=3 full_blake3=7ef6bb0dc3dc6681b784cc7f86416a8b5d8f6eaef019c733b227c859b45d6c40 lower=-13.183895748090237
+dual N=14 field64=0 full_blake3=57e904e5a7bfcbcf00ca2b205878b89dbc3a728139e38388869ca5315e9c10ee lower=-13.488712358391803
+dual N=16 field64=0 full_blake3=9f5aa272098de1cdedc7db82a44abf49e1c9cb827e43c096bc9545c3114409d3 lower=-12.824357939885211
+
+Regenerated integer filter panels and combined binding certificates
+filter N=15 mask=255 dimension=633768 rank=1932 degree=160 cut=-328/25 exact_exclusion=1
+filter N=15 mask=127 dimension=601869 rank=1743 degree=160 cut=-131/10 exact_exclusion=1
+filter N=14 mask=127 dimension=477472 rank=1204 degree=112 cut=-1341/100 exact_exclusion=1
+filter N=14 mask=63 dimension=485480 rank=1270 degree=112 cut=-669/50 exact_exclusion=1
+sites=16 certified_binding/t=[-0.088205940888631332,-0.044625780462613555] marked_gap_lower/t=0.092726524773228278 protected_ground_residue=0
+certified matched ordering: Delta(16) < Delta(8) < Delta(12) < 0
+Both combined fleet replays reproduced these endpoints. The runs used 4 workers on b200-8x-1 and 16 workers on h100-2x-2. All four-ring arithmetic ran on the host CPUs.
+Reviewer executable SHA-256: 7a7c795e94f15730e6ccc97d421a0f055d03b97aedb0c43c7dd48ebfc5217784
+ELF DT_NEEDED: libc.so.6, libstdc++.so.6, libgcc_s.so.1, libm.so.6

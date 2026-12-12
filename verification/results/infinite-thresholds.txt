@@ -1,0 +1,43 @@
+Charge thresholds and the periodic-strip binding bound
+11 December 2026
+
+Four-site circumference, periodic length, no twist, U/t = 3/2 and td/t = 1/2.
+The centered h-hole cost is a_h = E(M-h)-E(M)+hU/2. The neutral eta threshold is c = a_2 and the particle-hole cost is g = 2a_1. Negative Delta = c-g certifies finite binding.
+
+Full new native replay
+The named calistra-hubbard-flatband-landmark target rechecked the archived integer trial moments, regenerated the dual coefficients and integer filter panels, and recomputed all three matched binding intervals from the original seven witness files. Arithmetic ran on host CPUs. The separate local-observable diagnostic was extended afterwards without changing the matched solver or certificate paths.
+
+sites=8 eta_neutral/t=[0.88385631040288692,0.88385631042867119] particle_hole/t=[0.90966600712748724,0.90966600716073065]
+sites=8 certified_binding/t=[-0.02580969674890277,-0.025809696707757009] isolation_lower=0.0160121227247
+sites=12 eta_neutral/t=[0.89241442207431709,0.89241442768425494] particle_hole/t=[0.91507989164605485,0.91507990381997251]
+sites=12 certified_binding/t=[-0.022665477933781378,-0.022665467773673949] isolation_lower=0.0120525135522
+filter N=15 mask=255 dimension=633768 rank=1932 degree=160 cut=-131197/10000 exact_exclusion=1
+filter N=15 mask=127 dimension=601869 rank=1743 degree=160 cut=-131/10 exact_exclusion=1
+filter N=14 mask=127 dimension=477472 rank=1204 degree=112 cut=-1341/100 exact_exclusion=1
+filter N=14 mask=63 dimension=485480 rank=1270 degree=112 cut=-669/50 exact_exclusion=1
+sites=16 eta_neutral/t=[0.82318689729758865,0.85163141511197993] particle_hole/t=[0.88439851137877989,0.92385152238203394]
+sites=16 certified_binding/t=[-0.088205940888631332,-0.045225780462612157] marked_gap_lower/t=0.092726524773228278 protected_ground_residue=0
+certified matched ordering: Delta(16) < Delta(8) < Delta(12) < 0
+calistra-ship run: native PQ-QUIC b200-8x-1 exit 0 in 369508.04 ms (probe=254.73 ms, staged=8/8 files, zero Python, zero SSH, zero Podman)
+
+Independent contractions in the eight-site physical basis
+These floating-point residuals check the operator formulas. The length-independent claims are proved analytically in thermodynamic-binding.tex.
+
+physical_threshold_controls sites=8 eta_raised_norm2=2 eta_residual/t=1.111e-14 twin_spin_channels=8 weight_error=2.609e-14 second_moment_error/t^2=1.321e-14
+physical_pair_moments sites=8 distinct_twin_pairs=6 spin_combinations=4 weight_error=1.243e-14 centroid_additivity_error/t=7.994e-15
+calistra-ship run: native PQ-QUIC b200-8x-2 exit 0 in 2629.12 ms (probe=249.65 ms, staged=1/1 files, zero Python, zero SSH, zero Podman)
+
+Adjacent rational cutoffs with the identical archived degree-160 panels
+--check-strip-panels 15 255 -131197 10000 panels-15-255.txt   native exit 0
+--check-strip-panels 15 255 -131196 10000 panels-15-255.txt   native exit 1
+The second result means the exclusion inequality did not pass. It does not place an eigenvalue below that energy. The previously tested larger cutoff -2623/200 also did not pass.
+
+SHA-256 of raw receipts and the existing archived panels
+3c487cde30e45e23f1ebc0bb2024f829612e6485f8f61586990bda1c64f782d0  tight-strip-farm-1.log
+26a1194d200b480e8815847fda957bfb478591d62f50041199861db1a2163fed  control-final.log
+0474e3915bb2766fc2604eaca109f1c8cb61483d17773e8785d71eabbd1ef906  cut-accepted.log
+0eb2bbae080762a898638087b2655d6dc021ca1b94c6d388d510e8b66e884e9a  cut-rejected.log
+c59717ea156961139b502375bbc7bc257bf843a43418f1af050f79968dbe88cf  panels-15-255.txt
+
+Scope
+Twice a one-hole spectral threshold is present in the locally accessible two-hole spectrum of any infinite-strip limit described in the supplement. Zero binding is allowed. No infinite-length positive binding margin is certified by these finite energy intervals.

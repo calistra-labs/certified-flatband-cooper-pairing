@@ -1,0 +1,904 @@
+\clearpage
+\makeatletter\@ifundefined{lemma}{\newtheorem{lemma}{Lemma}}{}\makeatother
+\section{Certified uniform and infinite-length two-hole binding}\label{sec:thermo-proof}
+Section~\ref{sec:thermothreshold} left open the existence of a uniform negative binding margin $\dd(L)=E_{M-2}(L)+E_M(L)-2E_{M-1}(L)\le -\delta<0$ as $L\to\infty$ at $t_d/t=1/2$. We prove here, non-perturbatively and with outward-rounded 212-bit quad-double interval (QDI) linear algebra, that strictly negative two-hole (Cooper-pair) binding and a strictly gapped ground state hold uniformly for \emph{every} periodic length $L\ge 2$, across explicit finite inter-ring coupling intervals $t_d/t\in[-t_d^*/t,+t_d^*/t]$, and in the infinite-volume GNS ground state for three connected, uniform-$U>0$, nearest-neighbor purely repulsive Hubbard chains built from four-site square rings ($M=4L$ sites). In the same framework we certify four non-empty closed two-dimensional rectangles in the $(U/t,t_d/t)$ plane (the three primary high-gap rectangles plus the wider $t_d/t\in[-0.00080,+0.00080]$ slice at $U/t\in[1.4995,1.5005]$).
+
+\paragraph{Honest scope.}
+The certified intervals establish non-perturbative weak-inter-ring-hopping two-hole binding on the exact strip geometry of the main text up to $t_d^*/t=0.00166$ at $U/t=3/2$ and $t_d^*/t=0.00295$ at $U/t=4$ (and up to $0.00396$ and $0.00416$ on the sparser four-regular and bridged square chains below). The strongly coupled point $t_d/t=1/2$ studied on finite clusters in the main text lies outside the present multi-scale rotation radius and remains open in the limit $L\to\infty$. Physically, Theorem~\ref{th:thermo-main} and Corollary~\ref{cor:thermo-rect} establish strictly negative two-hole binding ($\dd(L)\le\Delta_{\mathrm{unif}}^{\mathrm{hi}}<0$ for all $L\ge 2$ and $m_2<2m_1$ in the infinite-volume ground-state sector); they do \emph{not} establish macroscopic phase coherence, off-diagonal long-range order, nonzero superfluid stiffness, stability against multi-hole phase separation at finite doping, or superconductivity.
+
+\subsection*{Lattice families, centered Hamiltonian, and twin-orbital basis}
+Label the $L$ rings by $r\in\mathbb Z_L$ and the four sites of ring $r$ cyclically by $(0_r,1_r,2_r,3_r)$ with sublattices $A_r=\{0_r,2_r\}$ and $B_r=\{1_r,3_r\}$. With intra-ring hopping $t>0$ (set $t=1$ below), uniform on-site repulsion $U>0$, and total electron number operator $\widehat N=\sum_{r\in\mathbb Z_L}\widehat N_r$, $\widehat N_r=\sum_{x=0}^{3}(n_{x_r,\uparrow}+n_{x_r,\downarrow})$, the repulsive Hubbard Hamiltonian on the $2^{8L}$-dimensional Fock space $\mathcal F_L$ ($M=4L$ sites) is
+\[
+ H_L(U,t_d)
+ = -\sum_{r\in\mathbb Z_L}\sum_{x=0}^{3}\sum_{\sigma\in\{\uparrow,\downarrow\}}
+   \bigl(c^\dagger_{x_r,\sigma}c_{(x+1)_r,\sigma}+\mathrm{h.c.}\bigr)
+   + U\sum_{r\in\mathbb Z_L}\sum_{x=0}^{3} n_{x_r,\uparrow}n_{x_r,\downarrow}
+   + t_d V_L.
+\]
+Define the particle--hole centered Hamiltonian
+\begin{equation}\label{eq:thermo-KL-def}
+ K_L(U,t_d) := H_L(U,t_d)-\tfrac{U}{2}\widehat N
+ = \sum_{r\in\mathbb Z_L} K_r(U) + t_d V_L,
+\end{equation}
+where each centered single-ring operator is
+\[
+ K_r(U)
+ = -\sum_{x=0}^{3}\sum_{\sigma\in\{\uparrow,\downarrow\}}
+   \bigl(c^\dagger_{x_r,\sigma}c_{(x+1)_r,\sigma}+\mathrm{h.c.}\bigr)
+   + U\sum_{x=0}^{3}\Bigl(n_{x_r,\uparrow}n_{x_r,\downarrow}-\tfrac12(n_{x_r,\uparrow}+n_{x_r,\downarrow})\Bigr).
+\]
+For $0\le n\le 2M$, let $E_n(L)$ and $e_n(L)$ be the lowest energies of $H_L$ and $K_L$, respectively, in the sector $\widehat N=n$. Then $e_n(L)=E_n(L)-Un/2$. The centering shift cancels in the binding energy because $(M-2)+M-2(M-1)=0$. Thus
+\begin{equation}\label{eq:thermo-dd-cancel}
+ \dd(L)=E_{M-2}(L)+E_M(L)-2E_{M-1}(L)=e_{M-2}(L)+e_M(L)-2e_{M-1}(L)=a_2(L)-2a_1(L),
+\end{equation}
+with $a_h(L)=e_{M-h}(L)-e_M(L)=E_{M-h}(L)-E_M(L)+hU/2$. For $L=2$ we abbreviate $E_n:=E_n(2)$ and $e_n:=e_n(2)$.
+
+On each ring introduce the orthogonal twin orbitals $b_{a,r,\sigma}=(c_{0_r,\sigma}+c_{2_r,\sigma})/\sqrt2$, $d_{a,r,\sigma}=(c_{0_r,\sigma}-c_{2_r,\sigma})/\sqrt2$, $b_{b,r,\sigma}=(c_{1_r,\sigma}+c_{3_r,\sigma})/\sqrt2$, and $d_{b,r,\sigma}=(c_{1_r,\sigma}-c_{3_r,\sigma})/\sqrt2$. The intra-ring kinetic energy is $-2\sum_\sigma(b^\dagger_{a,r,\sigma}b_{b,r,\sigma}+\mathrm{h.c.})$, and both twin antisymmetric-orbital parities $p_{a,r}=n_{d_a,r}\bmod 2$ and $p_{b,r}=n_{d_b,r}\bmod 2$ commute with $K_r(U)$. For dyadic $U=u_{\mathrm{num}}/2$ ($u_{\mathrm{num}}\in\{3,4,5,6,7,8\}$), every entry of $K_r(U)$ in both bases is an exact integer multiple of $1/4$. We treat three inter-ring couplings $V_L=\sum_{r\in\mathbb Z_L}V_{r,r+1}$ (with zero twist; for $L=2$ on \texttt{paper-4bond}, parallel inter-ring edges are counted once as in Sec.~1, giving a single seam $V_2=V_{0,1}^{\mathrm{4b}}$, while Lemma~\ref{lem:thermo-L2} verifies that the doubled-edge convention satisfies the same bound):
+\begin{enumerate}
+ \item \texttt{paper-4bond} (the bipartite six-regular strip of the main text): per seam $(r,r+1)$, all eight edges $A_r\times B_{r+1}\cup B_r\times A_{r+1}$ with hopping $-t_d$. In the twin basis,
+ $V_{r,r+1}=-2\sum_\sigma(b^\dagger_{a,r,\sigma}b_{b,r+1,\sigma}+b^\dagger_{b,r,\sigma}b_{a,r+1,\sigma}+\mathrm{h.c.})$,
+ preserving $(p_{a,r},p_{b,r})$ on every ring, with full Fock-space operator norm $\|V_{r,r+1}\|=8$.
+ \item \texttt{sym-2bond} (bipartite four-regular twin-preserving strip): per directed seam $r\to r+1$, the four edges $A_r\times B_{r+1}$ with hopping $-t_d$, i.e.\ $V_{r,r+1}=-2\sum_\sigma(b^\dagger_{a,r,\sigma}b_{b,r+1,\sigma}+\mathrm{h.c.})$, preserving $(p_{a,r},p_{b,r})$ on every ring, with $\|V_{r,r+1}\|=4$. (At $L=2$, the two edge-disjoint directed seams $A_0\times B_1$ and $A_1\times B_0$ yield the same simple eight-site graph as \texttt{paper-4bond}.)
+ \item \texttt{bridge-1bond} (planar max-degree-$3$ bridged square chain): per directed seam $r\to r+1$, a single nearest-neighbor edge of hopping $-t_d$ with $\|V_{r,r+1}\|=2$. The finite-$L=2$ check connects $2_r\leftrightarrow 0_{r+1}$ (bipartite for even $L$); because the Stage~2 single-ring proof uses only $\ex{n_{x,\sigma}}_{\phi_0}=1/2$ and $\|V_{r,r+1}\|=2$ without assuming chain bipartiteness, every estimate below holds identically for all $L\ge 2$ for both $2_r\leftrightarrow 0_{r+1}$ and the bipartite-for-all-$L$ linkage $2_r\leftrightarrow 1_{r+1}$.
+\end{enumerate}
+
+\begin{theorem}[Uniform and thermodynamic-limit two-hole binding]\label{th:thermo-main}
+Choose a row of Table~\ref{tab:thermo-18}. The following bounds hold at the specified $U/t$ for every $|t_d|\le t_d^*$ and every periodic length $L\ge 2$, with $M=4L$ sites.
+\begin{enumerate}
+ \item $K_L(U,t_d)$ has a unique ground state $\Omega_L$ in the full $2^{8L}$-dimensional Fock space $\mathcal F_L$, lying at half filling $N=M$ with total spin $S=0$, separated from all orthogonal states across all particle numbers by a uniform spectral gap
+ \[
+  \mathrm{gap}\bigl(K_L(U,t_d)\bigr)\ge \gamma_{\mathrm{unif}}^{\mathrm{lo}} > 0.
+ \]
+ \item The two-hole binding energy satisfies the uniform negative bound
+ \begin{equation}\label{eq:thermo-unif}
+  \dd(L)=E_{M-2}(L)+E_M(L)-2E_{M-1}(L)\le \Delta_\infty^{\mathrm{hi}}+4w_L\le \Delta_{\mathrm{unif}}^{\mathrm{hi}}<0,
+ \end{equation}
+ where $w_L=L e^{-\kappa_*(L-1)}\Theta_\infty\le w_{\max}:=\sup_{L\ge 3}L e^{-\kappa_*(L-1)}\Theta_\infty$ for $L\ge 3$ (and $w_2=0$) vanishes exponentially in $L$.
+ \item As $L\to\infty$ on the infinite-chain CAR $C^*$-algebra $\mathcal A$, the finite-volume ground states $\omega_L(\cdot)=\bra{\Omega_L}\cdot\ket{\Omega_L}$ converge weak-$*$ along the full sequence to the unique translation-invariant algebraic ground state $\omega$ of the infinite-volume physical dynamics $\tau_t^{\mathrm{phys}}$, which is pure, $U(1)$ gauge-invariant, and gapped with GNS spectral gap at least $\gamma_0\ge\gamma_{\mathrm{unif}}^{\mathrm{lo}}+2w_{\max}>0$. In the covariant GNS representation $(\mathcal H_\omega,\pi_\omega,\Omega,K_\omega)$ of $\omega$, the charge-$-1$ and charge-$-2$ spectral thresholds $m_h=\inf\Sigma_h$ of Sec.~\ref{sec:thermothreshold} (Theorem~\ref{th:double-spectrum}) satisfy
+ \begin{equation}\label{eq:thermo-gns}
+  m_2 = \inf\Sigma_2 \le a_2^{\mathrm{ub}} < 2\mu_1^{\mathrm{lo}} \le 2\inf\Sigma_1 = 2m_1,
+  \qquad m_2 - 2m_1 \le \Delta_\infty^{\mathrm{hi}} < 0.
+ \end{equation}
+ (For \texttt{bridge-1bond}, the bipartite context of Sec.~\ref{sec:thermothreshold} applies at all even $L$ for $2_r\leftrightarrow 0_{r+1}$ and at all $L\ge 2$ for $2_r\leftrightarrow 1_{r+1}$; the weak-$*$ limit, uniqueness, gap, and~\eqref{eq:thermo-gns} themselves hold along all $L\to\infty$ for both linkages.)
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Certified closed rectangles with non-empty open interiors in $(U/t,t_d/t)$]\label{cor:thermo-rect}
+For each of the four closed two-dimensional rectangles $[U_0-\delta_U,U_0+\delta_U]\times[-t_d^*,+t_d^*]$ in Table~\ref{tab:thermo-rect} (with exact decimal-rational endpoints, hence covering their boundaries, both signs of $t_d$, and their non-empty open interiors), conclusions (1)--(3) of Theorem~\ref{th:thermo-main} hold uniformly for every $(U,t_d)$ in the rectangle and every $L\ge 2$.
+\end{corollary}
+
+\subsection*{Proof architecture}
+All numerical steps execute inside \texttt{tools/quantum/hubbard\_thermo\_binding\_proof.cpp} in IEEE-754 strict binary64 proof mode (\texttt{Binary64ProofScope}) wrapping outward-rounded 212-bit QDI arithmetic (\texttt{cnc::exact::qd::QDI}, extended with zero-\texttt{libm} outward Taylor/geometric-tail bounds for $\exp(\pm x)$ and $-\ln(1-u)/u$) and canonical Rump--Gershgorin / Cholesky PSD certifiers (\texttt{QdSdpBridge.h}, \texttt{QdSdpCertifier.h}).
+
+\paragraph{Exact decimal-rational endpoints, monotonicity on closed intervals, and safe rounding.}
+Every printed coupling endpoint $t_d^*/t=p/10^5$ in Table~\ref{tab:thermo-18} and Table~\ref{tab:thermo-rect}, and every rectangle half-width $\delta_U/t=p_U/10^4$ in Table~\ref{tab:thermo-rect}, is interpreted as an \emph{exact} decimal rational (the centers $U_0/t\in\{3/2,2,5/2,3,7/2,4\}$ are exact dyadic binary64 numbers). Because non-dyadic decimals such as $208/100000$ round slightly \emph{below} their exact value in round-to-nearest IEEE-754 binary64, the prover replaces each requested $p/q$ with its minimal binary64 ceiling $r_{\mathrm{cert}}\ge p/q$ (at most $+1\,\mathrm{ulp}$ above nearest) and verifies both $r_{\mathrm{cert}}\ge p/q$ and $\mathrm{nextafter}(r_{\mathrm{cert}},-\infty)<p/q$ using exact multi-precision integer cross-multiplication (\texttt{cnc::exact::BigInt} on the IEEE-754 dyadic decomposition, cross-checked against \texttt{RationalBinary64::compareMagnitude}); Table~\ref{tab:thermo-endpoints} records every requested rational, actual verifier binary64 input (hex float and 64-bit word), and containment check.
+
+Certification at the widened nonnegative binary64 endpoints $(t_{d,\mathrm{cert}},\delta_{U,\mathrm{cert}})$ rigorously covers the \emph{entire} closed interval $[-p/q,+p/q]$ (and closed rectangle $[U_0-p_U/q_U,U_0+p_U/q_U]\times[-p/q,+p/q]$, including all boundaries and both signs of $t_d$): (i)~for any real $t_d$ with $|t_d|\le p/q\le t_{d,\mathrm{cert}}$, we have $v_0(|t_d|)=|t_d|v_0^{(0)}\le t_{d,\mathrm{cert}}v_0^{(0)}$ and $v_d(|t_d|)=|t_d|\|V_{0,1}\|\le t_{d,\mathrm{cert}}\|V_{0,1}\|$. In Steps~2--3, every coefficient entering the two-block Banach self-map, weighted $\ell_\infty$ Jacobian row bounds, $r_1,z_1,d_{1,\mathrm{rot}},d_1,x_1,\Phi_2$, and all scale-$k\ge 2$ induction majorants ($v_{\max},c_s,c_d,c_x,\eta_{\mathrm{hi}},\eta_{2\mathrm r},\eta_{\mathrm{tot}},\beta_k,E_{\mathrm{prod}},M_{\mathrm{strad}},M_{\mathrm{quad}},B_{\mathrm{req}},\Theta_\infty,w_{\max}$) is nonnegative and monotone non-decreasing in $(v_0,v_d)$ (with $g_{\mathrm{tail}}$ non-increasing in $\eta_{\mathrm{tot}}$ for \texttt{bridge-1bond} and constant for the two-ring families). Hence the identical fixed-point witness certified at $t_{d,\mathrm{cert}}$ holds for every real $t_d\in[-t_{d,\mathrm{cert}},+t_{d,\mathrm{cert}}]\supseteq[-p/q,+p/q]$ (at $t_d=0$, $S_L^{(k)}=0$ trivially). (ii)~In Step~4, conjugating~\eqref{eq:thermo-2r} at $+t_{d,\mathrm{cert}}$ by $\Pi_1=(-1)^{\widehat N_1}$ yields~\eqref{eq:thermo-2r} at $-t_{d,\mathrm{cert}}$, and operator convexity $B_{0,1}(t_d)=\lambda B_{0,1}(+t_{d,\mathrm{cert}})+(1-\lambda)B_{0,1}(-t_{d,\mathrm{cert}})$ with $\lambda=(t_{d,\mathrm{cert}}+t_d)/(2t_{d,\mathrm{cert}})\in[0,1]$ extends~\eqref{eq:thermo-2r} to every $t_d\in[-t_{d,\mathrm{cert}},+t_{d,\mathrm{cert}}]$ (for \texttt{bridge-1bond}, $\|t_d V_{r,r+1}\|=2|t_d|\le 2t_{d,\mathrm{cert}}$ directly). (iii)~On each closed rectangle, $|U-U_0|\le p_U/q_U\le\delta_{U,\mathrm{cert}}$, and all Weyl and Davis--Kahan shifts in Step~5 are nonnegative and monotone non-decreasing in $(|U-U_0|,|t_d|)$. Finally, every numeric bound printed in Tables~\ref{tab:thermo-1r}--\ref{tab:thermo-rect} is emitted directly from the binary64 certificate's exact terminating decimal expansion (\texttt{cnc::exact::binary64ExactDecimal}), rounded \emph{down} (toward $-\infty$) for lower bounds and \emph{up} (toward $+\infty$) for upper bounds (including negative binding energies, which round toward $0$), and checked back against the binary64 word using exact \texttt{BigInt} cross-multiplication.
+
+Throughout Steps~1--4 we first fix any entry of Table~\ref{tab:thermo-18} and write $t_d^*$ for its exact certified radius $t_{d,\mathrm{cert}}\ge p/10^5$ (Step~5 records the Davis--Kahan uniformization over each closed rectangle of Table~\ref{tab:thermo-rect} at $(\delta_{U,\mathrm{cert}},t_{d,\mathrm{cert}})$, after which Lemmas~\ref{lem:thermo-L2}--\ref{lem:thermo-thresholds} apply verbatim at every pointwise $(U,t_d)$ in the closed rectangle).
+
+\paragraph{Step 1: Exact single-ring spectrum (256 states, 80 symmetry blocks, 85 shifted PD matrices).}
+At each $U=u_{\mathrm{num}}/2$, the $256\times 256$ twin-basis matrix $K_r(U)$ is checked against the conjugated physical site-basis Hamiltonian $T^\mathsf T K_{\mathrm{site}} T$ entrywise in 212-bit QDI (max entrywise upper bound $\le 1.51\times 10^{-57}$ across all six couplings) and cross-checked against \texttt{cnc::qmanybody::applyHubbardCpu}. The prover verifies zero coupling outside the 80 non-empty symmetry blocks labeled by $(n_\uparrow,n_\downarrow,p_a,p_b)$ (total dimension $256$) and checks $[K_{\mathrm{gs}},\mathbf S^2]=0$ on the $10$-dimensional ground block $(2,2,1,1)$ (max entry $\le 10^{-55}$). Let $k_4=k_4(U):=\min\sigma(K_r(U))\in[k_4^{\mathrm{lo}},k_4^{\mathrm{hi}}]$ enclose $\lambda_1(K_{\mathrm{gs}})$ via a QDI Rayleigh quotient upper bound on an approximate unit vector $u_0$ and a strict PD QDI Cholesky certificate of $K_{\mathrm{gs}}-k_4^{\mathrm{lo}}I\succ 0$. Put $\widetilde K_r:=K_r-k_4 I\ge 0$ and $q_r:=I-\ket{\phi_0}\bra{\phi_0}$, where $\ket{\phi_0}$ is the unique normalized real ground state of $K_{\mathrm{gs}}$ ($\widehat N_r\ket{\phi_0}=4\ket{\phi_0}$, $S_r=0$, $p_{a,r}=p_{b,r}=1$). By Cauchy interlacing on the rank-$1$ lift $K_{\mathrm{gs}}+8\ket{u_0}\bra{u_0}$ and the Casimir-plus-rank-$1$ lift $K_{\mathrm{gs}}+8\mathbf S^2+8\ket{u_0}\bra{u_0}$ (which restricts on $\ker\mathbf S^2$ to $K_{\mathrm{gs}}|_{S=0}+8P_{S=0}\ket{u_0}\bra{u_0}P_{S=0}$ of rank at most $1$), together with Casimir lifts on the three remaining $(2,2,p_a,p_b)$ blocks and QDI Cholesky certificates on all 79 non-ground blocks ($1+2+3+79=85$ shifted PD matrices in total), we certify strict lower bounds: $g_{s1}^{\mathrm{lo}}$ on all 69 excited $N_r=4$ states, $g_{s0}^{\mathrm{lo}}$ on all excited $(N_r=4,S_r=0,p_a=p_b=1)$ states, $g_{s0,\mathrm{all}}^{\mathrm{lo}}$ on all excited $(N_r=4,S_r=0)$ states, $a_1^{\mathrm{lo}}$ on all $N_r\ne 4$ states (with $g_{s1}^{\mathrm{lo}}<a_1^{\mathrm{lo}}$ at all six $U$, so $g_0:=g_{s1}^{\mathrm{lo}}$ bounds all 255 excited states), $a_{1,\mathrm{sym}}^{\mathrm{lo}}$ and $a_{2,\mathrm{sym}}^{\mathrm{lo}}$ on $(N_r\text{ odd},p_a=p_b=1)$ and $(N_r\in\{0,2,6,8\},p_a=p_b=1)$ respectively, and a QDI Rayleigh upper bound $a_2^{\mathrm{hi}}$ on a normalized real state $\ket{\psi_2}$ in block $(1,1,0,0)$ ($\widehat N_r\ket{\psi_2}=2\ket{\psi_2}$, $\bra{\psi_2}\widetilde K_r\ket{\psi_2}=\bra{\psi_2}K_r\ket{\psi_2}-k_4\le a_2^{\mathrm{hi}}$). Write $d_0:=\|\widetilde K_0\|<\infty$. The Davis--Kahan inequality encloses $\ket{\phi_0}$ around $u_0$ with $\varepsilon_\phi\le 1.52\times 10^{-49}$, yielding certified upper bounds $v_0^{(0)}\ge\|V_{0,1}\ket{\phi_0,\phi_0}\|_2$ via the exact single-ring 1-RDM (widened upward by $10^{-13}$). On \texttt{paper-4bond}, bonding--antibonding interference reduces $v_0^{(0)}$ from $2\sqrt2\approx 2.828$ to at most $0.80310341$ at $U/t=3/2$ and to at most $1.64684107$ at $U/t=4$ (Table~\ref{tab:thermo-1r}); on the two-ring exports the prover independently verifies the direct 346-state norm bound against $v_0^{(0)}$.
+
+Because $\widehat N_r\ket{\phi_0}=4\ket{\phi_0}$ is even, the single-ring creation operator $F_r^\dagger\in\mathcal A_{\{r\}}$ defined by $\ket{\phi_0}_r=F_r^\dagger\ket{\mathrm{vac}}$ is \emph{even} under fermion parity and commutes between distinct rings ($[F_r^\dagger,F_s^\dagger]=0$). Hence for any finite ring subset $I$, the product vector $\ket{\phi_I}:=\prod_{r\in I}F_r^\dagger\ket{\mathrm{vac}}$ is completely independent of ring ordering, satisfies $\widehat N_I\ket{\phi_I}=4|I|\ket{\phi_I}$ (even) and $\mathbf S_I\ket{\phi_I}=0$, and is fixed with sign $+1$ (zero fermionic wrap-around sign) by ring translations. Likewise the orthogonal rank-$1$ projector $P_I:=\ket{\phi_I}\bra{\phi_I}=\prod_{r\in I}p_r$ ($p_r:=I-q_r$) and $Q_I:=I-P_I$ are even and satisfy
+\begin{equation}\label{eq:thermo-QI-sum}
+ 0 \preceq Q_I = I - \prod_{r\in I} p_r = \sum_{s\in I}\Bigl(\prod_{r\in I,\,r<s} p_r\Bigr) q_s \preceq \sum_{r\in I} q_r.
+\end{equation}
+
+\paragraph{Step 2: Geodesic 2-plane Kato rotation.}
+Let $H_I=H_{I,0}+V_I$ be real symmetric on a finite interval $I$, preserving particle number $\widehat N_I$ and total spin $\mathbf S_I$ (and on \texttt{paper-4bond}/\texttt{sym-2bond}, every twin parity $(p_{a,r},p_{b,r})$ for $r\in I$), with $H_{I,0}\ket{\phi_I}=0$ and $H_{I,0}|_{Q_I^{\mathrm{sym}}}\ge g>0$ on the invariant symmetry subspace $\mathcal H_I^{\mathrm{sym}}$ containing $\ket{\phi_I}$ and preserved by $V_I$ (namely $\widehat N_I=4|I|$, $S_I=0$, plus $p_{a,r}=p_{b,r}=1$ for the two-ring families). Solving $(H_{I,0}+V_I)(\ket{\phi_I}+\ket{w})=\delta e(\ket{\phi_I}+\ket{w})$ with $\ket{w}\in Q_I^{\mathrm{sym}}$ gives $\delta e=\bra{\phi_I}V_I(\ket{\phi_I}+\ket{w})\in\mathbb R$ and the fixed-point map
+\[
+ \ket{w}=-H_{I,0}^{-1}Q_I\bigl(V_I\ket{\phi_I}+V_I\ket{w}-\delta e\,\ket{w}\bigr).
+\]
+At scale $k=1$ ($|I|=2$, $H_{I,0}=\widetilde K_r+\widetilde K_{r+1}$, $V_I=t_d V_{r,r+1}$), $\bra{\phi_I}V_I\ket{\phi_I}=0$ and $V_I$ flips the parity of $\widehat N_r$. Splitting $\ket{w}=\ket{w_o}+\ket{w_e}$ into odd- and even-$\widehat N_r$ parts with gaps $g_{\mathrm{odd}}$ ($2a_{1,\mathrm{sym}}^{\mathrm{lo}}$ for the twin-preserving families, $2a_1^{\mathrm{lo}}$ for \texttt{bridge-1bond}) and $g_s=\min(g_{s0},2g_{s1}^{\mathrm{lo}},2a_{2,\mathrm{use}}^{\mathrm{lo}})$ (where $g_{s0}=g_{s0}^{\mathrm{lo}},a_{2,\mathrm{use}}^{\mathrm{lo}}=a_{2,\mathrm{sym}}^{\mathrm{lo}}$ for the two-ring families and $g_{s0}=g_{s0,\mathrm{all}}^{\mathrm{lo}},a_{2,\mathrm{use}}^{\mathrm{lo}}=a_1^{\mathrm{lo}}$ for \texttt{bridge-1bond}), let $v_d=|t_d|\|V_{0,1}\|$ and $v_0=|t_d|v_0^{(0)}$. When a pair $(r_o,r_e)$ satisfies $(v_0+v_d r_e+v_0 r_o^2)/g_{\mathrm{odd}}\le r_o$, $(v_d r_o+v_0 r_o r_e)/g_s\le r_e$, and (for $t_d^*>0$) the strict weighted $\ell_\infty$ Jacobian row bounds $(2v_0 r_o^2+v_d r_e)/(g_{\mathrm{odd}}r_o)<1$ and $(v_d r_o+2v_0 r_o r_e)/(g_s r_e)<1$, Banach's contraction theorem yields a unique real fixed point $\ket{w}\in Q_I^{\mathrm{sym}}$ with $r=\|w\|\le r_1:=\sqrt{r_o^2+r_e^2}<0.9$ and $|\delta e|\le v_0 r_o$. At scales $k\ge 2$ with $\|V_I\|\le v\le v_{\max}$ and tail gap $g_{\mathrm{tail}}>4v_{\max}$, the scalar majorant $v r^2-(g_{\mathrm{tail}}-2v)r+v=0$ gives a unique contraction fixed point $\ket{w}\in Q_I^{\mathrm{sym}}$ with $r\le c_s v$, where $c_s=2/\bigl(g_{\mathrm{tail}}-2v_{\max}+\sqrt{(g_{\mathrm{tail}}-2v_{\max})^2-4v_{\max}^2}\bigr)$.
+
+Define $\operatorname{atanx}(r):=(\arctan r)/r$ for $r>0$ and $\operatorname{atanx}(0):=1$, and set
+\begin{equation}\label{eq:thermo-SI-def}
+ S_I := \operatorname{atanx}(\|w\|)\bigl(\ket{\phi_I}\bra{w}-\ket{w}\bra{\phi_I}\bigr),
+\end{equation}
+which equals $\theta(\ket{\phi_I}\bra{\hat w}-\ket{\hat w}\bra{\phi_I})$ ($\hat w=w/r$, $\theta=\arctan r\le r$) when $r>0$ and $S_I=0$ when $w=0$, with no phase ambiguity. Because both $\ket{\phi_I}$ and $\ket{w}$ are real elements of $\mathcal H_I^{\mathrm{sym}}$, $S_I$ is anti-Hermitian ($S_I^\dagger=-S_I$), real antisymmetric, obeys $\|S_I\|=\theta\le r$, preserves $\widehat N_I$ ($[S_I,\widehat N_I]=0$), commutes with every spin generator $S_I^\alpha$ ($\alpha\in\{x,y,z\}$, since both vectors are singlets) and with the twin parities on the two-ring families, and is \emph{even} under fermion parity ($[S_I,(-1)^{\widehat N_I}]=0$). Its unitary exponential $e^{S_I}$ maps the normalized eigenstate $\ket{\psi_I}=\cos\theta\ket{\phi_I}+\sin\theta\ket{\hat w}$ onto $\ket{\phi_I}$ (or equals $I$ if $w=0$), so $D_I:=e^{S_I}H_I e^{-S_I}-H_{I,0}-\delta e\,I$ is Hermitian, real symmetric, preserves all the same symmetries (hence is even), and obeys $D_I=Q_I D_I Q_I$ after the scalar shift by $\delta e\,I$. If $w=0$, the rotation is the identity and $Q_I(V_I-\delta e)\ket{\phi_I}=0$. The commutator and the rotated $H_{I,0}$ difference below then vanish. For $r>0$, using $H_{I,0}\ket{\phi_I}=0$ (hence $\bra{\phi_I}H_{I,0}=0$ by Hermiticity) and $H_{I,0}(\sin\theta\ket{\hat w})=-Q_I(V_I-\delta e)\ket{\psi_I}=:-\ket{\zeta}$ (so $H_{I,0}\ket{\hat w}=-(\sin\theta)^{-1}\ket{\zeta}$ and $\bra{\hat w}H_{I,0}=-(\sin\theta)^{-1}\bra{\zeta}$), direct expansion gives $S_I H_{I,0}=-(\theta/\sin\theta)\ket{\phi_I}\bra{\zeta}$ and $H_{I,0}S_I=+(\theta/\sin\theta)\ket{\zeta}\bra{\phi_I}$, hence
+\begin{equation}\label{eq:thermo-comm-sign}
+ [S_I,H_{I,0}] = -\frac{\theta}{\sin\theta}\bigl(\ket{\phi_I}\bra{\zeta}+\ket{\zeta}\bra{\phi_I}\bigr),
+\end{equation}
+whose minus sign matches first-order cancellation of $P_I V_I Q_I+Q_I V_I P_I$ in $e^{S_I}(H_{I,0}+V_I)e^{-S_I}$ (since $\ket{\zeta}=Q_I V_I\ket{\phi_I}+O(\theta)$ and $\theta/\sin\theta=1+O(\theta^2)$). Using the closed-form 2-plane rotation $e^{S_I}=I+\sin\theta(\ket{\phi_I}\bra{\hat w}-\ket{\hat w}\bra{\phi_I})-c(\ket{\phi_I}\bra{\phi_I}+\ket{\hat w}\bra{\hat w})$ with $c:=1-\cos\theta=\sin\theta\tan(\theta/2)$ (so $Q_I e^{S_I}Q_I=Q_I-c\ket{\hat w}\bra{\hat w}$ and $H_{I,0}=Q_I H_{I,0}Q_I$), substituting $H_{I,0}\ket{\hat w}=-(\sin\theta)^{-1}\ket{\zeta}$ and $c/\sin\theta=\tan(\theta/2)$ gives
+\[
+ Q_I(e^{S_I}H_{I,0}e^{-S_I}-H_{I,0})Q_I
+ = \tan(\theta/2)\bigl(\ket{\hat w}\bra{\zeta}+\ket{\zeta}\bra{\hat w}\bigr)
+  - \sin\theta\tan^2(\theta/2)\langle\hat w,\zeta\rangle\,\ket{\hat w}\bra{\hat w},
+\]
+and the triangle inequality yields
+\[
+ \bigl\|Q_I(e^{S_I}H_{I,0}e^{-S_I}-H_{I,0})Q_I\bigr\|
+ \le \bigl(2+\sin\theta\tan(\theta/2)\bigr)\tan(\theta/2)\,\|\zeta\|.
+\]
+Tracing the minus sign in~\eqref{eq:thermo-comm-sign} through every remaining estimate of Steps~2--3 confirms that all downstream constants are unaffected: (i)~block-diagonality $D_I=Q_I D_I Q_I$ follows from the exact eigenstate property $e^{S_I}\ket{\psi_I}=\ket{\phi_I}$ (with $O(\theta)$ cancellation consistent with the minus sign in~\eqref{eq:thermo-comm-sign}); (ii)~the 2-plane rotation bound above follows directly from $e^{S_I}$, and $\|Q_I(e^{S_I}V_I e^{-S_I}-V_I-\delta e\,I)Q_I\|\le 2r\|V_I\|+|\delta e|$ uses only operator norms, leaving $D_I^{(1)}=Q_I V_I Q_I+R_I^{(1)}$ (here $Q_I V_I Q_I=t_d Q_I V_{r,r+1} Q_I$ for $I=\{r,r+1\}$, $R_I^{(1)}=Q_I R_I^{(1)}Q_I$, $\|R_I^{(1)}\|\le d_{1,\mathrm{rot}}$, $\|D_I^{(1)}\|\le v_d+d_{1,\mathrm{rot}}=:d_1$) and $\|D_I^{(k)}\|\le c_d v_k$ ($k\ge 2$, $c_d\ge 2$) unchanged; (iii)~writing $Z_I(t)=e^{t\,\mathrm{ad}_{S_I}}(H_I)-H_{I,0}=V_I+\int_0^t e^{u\,\mathrm{ad}_{S_I}}([S_I,H_{I,0}]+[S_I,V_I])\,\mathrm du$ for $t\in[0,1]$, because $\langle\phi_I|\zeta\rangle=0$ the rank-$2$ Hermitian operator $\ket{\phi_I}\bra{\zeta}+\ket{\zeta}\bra{\phi_I}$ has exact eigenvalues $\pm\|\zeta\|$ (and $0$), so $\|[S_I,H_{I,0}]\|=(\theta/\sin\theta)\|\zeta\|\le(1-r^2/6)^{-1}\|\zeta\|$ depends \emph{only} on the operator norm of~\eqref{eq:thermo-comm-sign}, yielding the unchanged drift bounds $\|Z_I(t)-V_I\|\le t\,x_1$ at $k=1$ (with $x_1=(\theta/\sin\theta)z_1+2r_1 v_d$) and $\|Z_I(t)-V_I\|\le t\,c_x v_k$ at $k\ge 2$ (with $c_x=(\theta/\sin\theta)(1+2r_m+r_m^2)+4r_m$); and (iv)~the Duhamel identity~\eqref{eq:thermo-flow-id} differentiates $h(t)$ via $\frac{\mathrm d}{\mathrm dt}Z_I(t)=[S_I,H_{I,0}+Z_I(t)]$ without substituting~\eqref{eq:thermo-comm-sign}, and enters the contraction budgets strictly through the norm $\|Z_{I'}(t)\|\le\|V_{I'}\|+\|Z_{I'}(t)-V_{I'}\|$. (Regression test \texttt{[ADV~11]} verifies both~\eqref{eq:thermo-comm-sign} and the closed-form 2-plane rotation identity directly on an explicit matrix, rejecting the opposite sign.)
+
+\paragraph{Step 3: Multi-scale Duhamel flow, stopped-wrapping expansion, and strong induction ($L\ge 3$).}
+Fix any integer $L\ge 3$ and put $H^{(1)}:=K_L-Lk_4 I=H_0^{(1)}+\sum_{|I|=2}V_{L,I}^{(1)}$ with $H_0^{(1)}=\sum_{r\in\mathbb Z_L}\widetilde K_r$, $V_{L,\{r,r+1\}}^{(1)}=t_d V_{r,r+1}$, $c_L^{(1)}=Lk_4$, and $R_L^{(1)}=0$. Recursively for $k=1,\dots,L-2$, we maintain
+\[
+ H^{(k)} = \bigl(c_L^{(k)}-Lk_4\bigr)I + H_0^{(k)}
+ + \sum_{m=k}^{L-2}\sum_{\substack{I\subset\mathbb Z_L\\|I|=m+1}} V_{L,I}^{(k)}
+ + R_L^{(k)},
+\]
+where $c_L^{(k)}\in\mathbb R$, $H_0^{(k)}=\sum_{r\in\mathbb Z_L}\widetilde K_r+\sum_{j=1}^{k-1}\sum_{|J|=j+1}D_{L,J}^{(j)}$ runs over proper connected cyclic arcs $J\subsetneq\mathbb Z_L$ of bond-length $j=|J|-1\le k-1\le L-3$, each $V_{L,I}^{(k)}$ is supported on a proper connected arc $I\subsetneq\mathbb Z_L$ of bond-length $m=|I|-1\in\{k,\dots,L-2\}$ with cyclic translation covariance $T_L V_{L,I}^{(k)}T_L^\dagger=V_{L,I+1}^{(k)}$ (here $T_L$ is the unitary cyclic shift $T_L c_{x_r,\sigma}T_L^\dagger=c_{x_{r+1\bmod L},\sigma}$, $T_L\ket{\mathrm{vac}}=\ket{\mathrm{vac}}$), and the global wrapped remainder $R_L^{(k)}$ is Hermitian, symmetry- and parity-preserving, and satisfies $\|R_L^{(k)}\|\le L\sum_{m\ge L-1}\rho_m^{(k)}$ for nonnegative formal per-site wrapped weights $\{\rho_m^{(k)}\}_{m\ge L-1}$. Setting $v_m^{(k)}:=\|V_{L,I}^{(k)}\|$ ($|I|=m+1$) for $k\le m\le L-2$ and $v_m^{(k)}:=\rho_m^{(k)}$ for $m\ge L-1$, define the weighted norm $\Phi_k:=\sum_{m\ge k}e^{\kappa_k m}v_m^{(k)}$ and $B_k:=e^{\kappa_k k}v_k^{(k)}$ (for $k\ge 2$).
+
+At step $k$, let $S_L^{(k)}:=\sum_{|I|=k+1}S_{L,I}^{(k)}$ be summed over all $L$ proper arcs of bond-length $k$, with $\|S_{L,I}^{(k)}\|\le s_k$ ($s_1:=r_1$, $s_k:=c_s v_k^{(k)}$ for $k\ge 2$) and $2ks_k<1$. Because every $S_{L,I}^{(k)}$ is even, $[S_{L,I}^{(k)},X]=0$ whenever $I$ is disjoint from the support of $X$. For any operator $X$ supported on a proper arc $J\subsetneq\mathbb Z_L$, split $\mathrm{ad}_{S_L^{(k)}}(X)=\mathcal L_{\mathrm{in}}(X)+\mathcal L_{\mathrm{wrap}}(X)$, where $\mathcal L_{\mathrm{in}}$ keeps proper arcs $I$ with $I\cap J\ne\emptyset$ and $J\cup I\subsetneq\mathbb Z_L$, and $\mathcal L_{\mathrm{wrap}}$ keeps wrapping arcs with $I\cap J\ne\emptyset$ and $J\cup I=\mathbb Z_L$. Iterating Duhamel's formula $e^{u\,\mathrm{ad}_S}(X)=X+\int_0^u e^{(u-s)\,\mathrm{ad}_S}(\mathcal L_{\mathrm{in}}+\mathcal L_{\mathrm{wrap}})(X)\,\mathrm ds$ ($u\in[0,1]$) $N$ times gives the exact stopped-wrapping expansion
+\begin{equation}\label{eq:thermo-stopped-duhamel}
+ e^{u\,\mathrm{ad}_{S_L^{(k)}}}(A_{J_0})
+ = \sum_{q=0}^{\infty}\frac{u^q}{q!}\mathcal L_{\mathrm{in}}^q(A_{J_0})
+ + \sum_{q=1}^{\infty}\int_0^u\frac{s^{q-1}}{(q-1)!}\,
+   e^{(u-s)\,\mathrm{ad}_{S_L^{(k)}}}\!\bigl(\mathcal L_{\mathrm{wrap}}\mathcal L_{\mathrm{in}}^{q-1}(A_{J_0})\bigr)\,\mathrm ds,
+\end{equation}
+once the $N\to\infty$ remainder $\int_0^u\frac{s^{N-1}}{(N-1)!}e^{(u-s)\,\mathrm{ad}_S}(\mathcal L_{\mathrm{in}}^N(A_{J_0}))\,\mathrm ds$ vanishes in norm. Throughout, we distinguish \emph{covering the whole cycle} ($J\cup I=\mathbb Z_L$, cardinality $L$, which moves a commutator into $R_L^{(k)}$) from merely \emph{crossing the chosen periodic seam} $(r_+(L),r_-(L))$ of Lemma~\ref{lem:thermo-aut} (which a proper cyclic arc $I\subsetneq\mathbb Z_L$ of size $k+1\le L-1$ may do without wrapping around the entire cycle).
+
+Let us verify the general cyclic arc partition and all multiplicities for any $L\ge 3$, any proper cyclic arc $J=[a,a+m]:=\{a,a+1,\dots,a+m\}\pmod L$ of bond-length $m\in\{k,\dots,L-2\}$ ($|J|=m+1$), and all $L$ proper cyclic arcs $I_b=[b,b+k]:=\{b,b+1,\dots,b+k\}\pmod L$ of bond-length $k\in\{1,\dots,L-2\}$ ($|I_b|=k+1$). Write $b\equiv a+s\pmod L$ with $s\in\{0,1,\dots,L-1\}$, set $r_{\max}:=\min(k,L-2-m)\ge 0$, and put $d:=m+k-(L-1)$. The $L$ residues $s\in\{0,\dots,L-1\}$ partition into pairwise disjoint contiguous blocks:
+\begin{itemize}
+ \item \emph{Interior arcs} ($I_b\subseteq J$, increment $r=0$, weight $1$): $s\in\{0,\dots,m-k\}$ (since $s\ge 0$ and $s+k\le m$). Exact count: $m-k+1\le m$ (as $k\ge 1$).
+ \item \emph{Unwrapped right-extending arcs} ($I_b\cap J\ne\emptyset$, $I_b\not\subseteq J$, $J\cup I_b=[a,a+m+r]\subsetneq\mathbb Z_L$ adding $r\in\{1,\dots,r_{\max}\}$ sites to the right of $a+m$): the right endpoint obeys $b+k\equiv a+m+r\pmod L$, so
+ \[
+  b \equiv a + m - k + r \pmod L,
+  \qquad s = m - k + r \in \{m - k + 1,\dots,m - k + r_{\max}\}.
+ \]
+ Since $1\le r\le k$, the left endpoint obeys $m-k+1\le s\le m$, so $a+m\in I_b\cap J$; since $m+r\le L-2$, $a+L-1\notin J\cup I_b$, so $|J\cup I_b|=m+r+1\le L-1$. Exact count: $r_{\max}$ (one per $r$, each weighted by $e^{\kappa_{k+1}r}$).
+ \item \emph{Unwrapped left-extending arcs} ($I_b\cap J\ne\emptyset$, $I_b\not\subseteq J$, $J\cup I_b=[a-r,a+m]\subsetneq\mathbb Z_L$ adding $r\in\{1,\dots,r_{\max}\}$ sites to the left of $a$): the left endpoint obeys $b\equiv a-r\equiv a+(L-r)\pmod L$, so $s=L-r\in\{L-r_{\max},\dots,L-1\}$. Since $r\le k$, $a\in I_b\cap J$; since $L-r\ge m+2$, $a+m+1\notin J\cup I_b$, so $|J\cup I_b|=m+r+1\le L-1$. Exact count: $r_{\max}$ (one per $r$, each weighted by $e^{\kappa_{k+1}r}$).
+ \item \emph{Middle band} $s\in\{m-k+r_{\max}+1,\dots,L-r_{\max}-1\}$:
+ \begin{enumerate}
+  \item[(i)] If $d<0$ ($m+k\le L-2$, so $r_{\max}=k$), the band is $s\in\{m+1,\dots,L-k-1\}$ of exact size $(L-k-1)-(m+1)+1=-d\ge 1$. For each such $s$, $m+1\le s\le s+k\le L-1$, so $I_b\subseteq\mathbb Z_L\setminus J$ is \emph{strictly disjoint} from $J$ (hence $\mathrm{ad}_{S_{L,I_b}^{(k)}}(X)=0$; when $d=-1$, the single residue $s=m+1$ gives the disjoint complement $I_b=\mathbb Z_L\setminus J$). No intersecting arc can cover $\mathbb Z_L$, since $I_b\cap J\ne\emptyset$ implies $|J\cup I_b|\le(m+1)+(k+1)-1=m+k+1\le L-1$. Check sum: $(m-k+1)+2k+(-d)=L$.
+  \item[(ii)] If $d\ge 0$ ($m+k\ge L-1$, so $r_{\max}=L-2-m$), the band is $s\in\{L-1-k,\dots,m+1\}$, disjoint from the interior and unwrapped bands, consisting precisely of the \emph{cycle-covering (wrapping)} arcs that cover $\mathbb Z_L\setminus J=[a+m+1,a+L-1]$ (equivalently $s\le m+1$ and $s+k\ge L-1$), so $J\cup I_b=\mathbb Z_L$ and $|I_b\cap J|=(m+1)+(k+1)-L=d+1\ge 1$. Their exact count is $(m+1)-(L-1-k)+1=d+2$. Check sum: $(m-k+1)+2(L-2-m)+(d+2)=L$. Because $d+2\le 2(d+1)$ for every integer $d\ge 0$ (equality iff $d=0$), they inject explicitly into the $2(d+1)$ unused extension labels $\{\mathrm L,\mathrm R\}\times\{L-1-m,\dots,k\}$ via
+  \[
+   s\longmapsto
+   \begin{cases}
+    (\mathrm L,L-1-m), & s=m+1,\\
+    (\mathrm R,L-1-m), & s=m,\\
+    (\mathrm R,L-1-s), & L-1-k\le s\le m-1.
+   \end{cases}
+  \]
+  The third range is empty for $d=0$. The second coordinate supplies the formal increment $r\in\{L-1-m,\ldots,k\}$. The corresponding bond-length is $m+r$, with weight $e^{\kappa_{k+1}r}$.
+ \end{enumerate}
+\end{itemize}
+Applying this partition with $J=J_{q-1}$ ($m=m_{q-1}\ge m_0\ge k+1>k$), encoding each chain by $\sigma=(c_1,\dots,c_q)$ of interior offsets $s\in\{0,\dots,m_{j-1}-k\}$ or labels $(\mathrm L/\mathrm R,r_j)$ makes $(J_0,I_1,\dots,I_q)\mapsto(K,m_0,\sigma)$ injective for every unwrapped final arc $K=[c,c+\ell]\subsetneq\mathbb Z_L$ (reconstructed backward: interior leaves $J_{j-1}=K$ and $I_j=[c+s,c+s+k]$; $(\mathrm R,r_j)$ recovers $J_{j-1}=[c,c+\ell_j-r_j]$ and $I_j=[c+\ell_j-k,c+\ell_j]$; $(\mathrm L,r_j)$ recovers $J_{j-1}=[c+r_j,c+\ell_j]$ and $I_j=[c,c+k]$), and makes $(J_0,I_1,\dots,I_q)\mapsto(a_0,m_0,\sigma)$ injective for every stopped wrapping term of formal bond-length $\ell=m_0+\sum_{j=1}^q r_j\ge L-1$ (reconstructed forward from the left endpoint $a_0\in\mathbb Z_L$ of $J_0$, giving the global factor $L$). Likewise, for the source commutators in~\eqref{eq:thermo-flow-id} with $|I|=k+1$ and $|J'|=j+1$ ($1\le j\le k$, $J'\not\subseteq I$, $I\ne J'$), replacing $(m,k)$ by $(k,j)$ shows that every unwrapped proper union arc $K=[c,c+\ell]\subsetneq\mathbb Z_L$ receives \emph{exactly two} ordered pairs $(I,J')$ when $k+1\le\ell\le\min(k+j,L-2)$—namely $([c,c+k],[c+\ell-j,c+\ell])$ and $([c+\ell-k,c+\ell],[c,c+j])$—and zero otherwise, while for $d=k+j-(L-1)\ge 0$ each left endpoint $a\in\mathbb Z_L$ of $I$ has exactly $d+2\le 2(d+1)$ cycle-covering pairs, injecting with at most two per formal bond-length $\ell\in\{L-1,\dots,k+j\}$. (Regression test \texttt{[ADV~10]} in \texttt{hubbard\_thermo\_binding\_proof.cpp} verifies this entire partition, $b\equiv a+m-k+r$, wrapping injection, backward reconstruction, unwrapped multiplicity $2$, Lemma~\ref{lem:thermo-aut} Case~$2$ ($0\le m<k$), and cyclic pair-containment bound by exhaustive enumeration for every $3\le L\le 32$.) Since $C_k:=2\sum_{r=1}^{k}e^{\kappa_{k+1}r}\le 2e^{\kappa_{k+1}k}/(1-e^{-\kappa_{k+1}})$ bounds the extension weight sum at step $q$ and $m_{q-1}\le m_0+(q-1)k$, unitary invariance $\|e^{(u-s)\,\mathrm{ad}_{S_L^{(k)}}}(Y)\|=\|Y\|$ and $\int_0^u\frac{s^{q-1}}{(q-1)!}\,\mathrm ds=\frac{u^q}{q!}\le\frac{1}{q!}$ give, with $\beta_k:=-\ln(1-2ks_k)/k$ and $\kappa_{k+1}:=\kappa_k-\beta_k$,
+\begin{equation}\label{eq:thermo-negbin}
+ \sum_{q=0}^{\infty}\frac{(2s_k)^q}{q!}\prod_{j=0}^{q-1}(m_0+C_k+jk)
+ =(1-2ks_k)^{-(m_0+C_k)/k}
+ =E_k\,e^{(\kappa_k-\kappa_{k+1})m_0},
+ \qquad E_k:=e^{\beta_k C_k},
+\end{equation}
+which shows both that the remainder in~\eqref{eq:thermo-stopped-duhamel} vanishes as $N\to\infty$ and that $e^{u\,\mathrm{ad}_{S_L^{(k)}}}$ maps unwrapped source weights of $\kappa_k$-norm $M$ (supported on $m_0\ge k$) into unwrapped-plus-stopped-wrapped outputs of $\kappa_{k+1}$-norm at most $E_k M$, uniformly for $u\in[0,1]$. For already-wrapped terms $W$ in formal bucket $\ell\ge L-1$ (including $R_L^{(k)}$), we do \emph{not} expand in commutators: unitary invariance preserves $\|e^{u\,\mathrm{ad}_{S_L^{(k)}}}(W)\|=\|W\|$ directly, and $\kappa_{k+1}\le\kappa_k$, $E_k\ge 1$ keep $e^{\kappa_{k+1}\ell}\|W\|\le e^{\kappa_k\ell}\|W\|\le E_k e^{\kappa_k\ell}\|W\|$.
+
+Differentiating $h(t)=e^{-t\,\mathrm{ad}_{S_L^{(k)}}}\bigl(H_0^{(k)}+\sum_{|I|=k+1}Z_{L,I}^{(k)}(t)\bigr)$ from $t=0$ to $t=1$ and applying $e^{\mathrm{ad}_{S_L^{(k)}}}$ yields the exact flow identity
+\begin{align}
+ e^{\mathrm{ad}_{S_L^{(k)}}}(H^{(k)})
+ &= \bigl(c_L^{(k+1)}-Lk_4\bigr)I + H_0^{(k+1)}
+  + e^{\mathrm{ad}_{S_L^{(k)}}}\!\Bigl(R_L^{(k)}+\sum_{m=k+1}^{L-2}\sum_{|J|=m+1}V_{L,J}^{(k)}\Bigr) \nonumber\\
+ &\quad + \int_0^1 e^{(1-t)\,\mathrm{ad}_{S_L^{(k)}}}\!\left(
+   \sum_I\bigl[S_{L,I}^{(k)},H_0^{(k)}-H_{L,I,0}^{(k)}\bigr]
+   +\sum_{I\ne I'}\bigl[S_{L,I}^{(k)},Z_{L,I'}^{(k)}(t)\bigr]
+  \right)\mathrm dt,\label{eq:thermo-flow-id}
+\end{align}
+where $c_L^{(k+1)}:=c_L^{(k)}+L\,\delta e^{(k)}$. Every nonzero source commutator $[S_{L,I}^{(k)},A_J]$ ($|I|=k+1$, $|J|=j+1\le k+1$, $J\not\subseteq I$, $I\ne J$) falls into the exact same disjoint partition modulo $L$ (with $m_{q-1}$ replaced by $k$ and $k$ by $j$): at most two ordered pairs per unwrapped union arc $K=I\cup J\subsetneq\mathbb Z_L$ of bond-length $\ell\in\{k+1,\dots,\min(k+j,L-2)\}$, and when $d:=k+j-(L-1)\ge 0$, exactly $d+2\le 2(d+1)$ wrapped pairs ($I\cup J=\mathbb Z_L$) per left endpoint $a\in\mathbb Z_L$ of $I$, injected with at most two per formal bond-length $\ell\in\{L-1,\dots,k+j\}$ (kept intact under $e^{(1-t)\,\mathrm{ad}_{S_L^{(k)}}}$ by unitary invariance). Note that for $k=1$, $H_0^{(1)}-H_{L,I,0}^{(1)}$ commutes with $S_{L,I}^{(1)}$ and $\int_0^1\|Z_{L,I'}^{(1)}(t)\|\,\mathrm dt\le v_d+x_1/2$, so multiplying by $2s_1$ and factor $2$ (two ordered placements per $\ell=2$; at $L=3$, $d=1+1-2=0$ puts both pairs per $a$ into the wrapped bucket $\ell=2=L-1$) yields $\Phi_2\le E_1 e^{2\kappa_1}\cdot 2s_1(x_1+2v_d)$ (using $\kappa_2\le\kappa_1$ and $E_1\ge 1$ when $L=3$).
+
+For a witness $(\kappa_1,r_o,r_e,\kappa_*,B_*,E_{\mathrm{prod}}^*)$ with $\kappa_1>\kappa_*>0.05$, the helper \texttt{supPolyExpQdi} certifies strict 212-bit QDI upper bounds $J_1^{\max}\ge\sup_{j\ge 2}(j+1)e^{-\kappa_* j}$, $K_1^{\max}\ge\sup_{k\ge 2}k e^{-\kappa_* k}$, and $L_1^{\max}\ge\sup_{L\ge 3}L e^{-\kappa_*(L-1)}$ by unimodal ratio bracketing. Strong induction over $n=2,\dots,L-2$ with rescaled quantities $\widetilde\Phi_k=\Phi_k/P_{k-1}$, $\widetilde B_k=B_k/P_{k-1}$ ($P_{k-1}=\prod_{m=2}^{k-1}E_m$, $P_1=1$) propagates $\widetilde\Phi_{k+1}\le\widetilde\Phi_k-(1-M_{\mathrm{tot}})\widetilde B_k$ whenever the prover certifies outward in 212-bit QDI: $2r_1<0.5$,
+\[
+ \begin{gathered}
+ \eta_{\mathrm{tot}}=2d_1+c_d J_1^{\max}B_*,\qquad
+ 2c_s K_1^{\max}B_*\le 0.6,\qquad
+ \kappa_2-\sum\beta_k>\kappa_*,\\
+ E_{\mathrm{prod}}<E_{\mathrm{prod}}^*,\qquad
+ M_{\mathrm{tot}}=M_{\mathrm{strad}}+M_{\mathrm{quad}}<1,
+ \end{gathered}
+\]
+and $E_{\mathrm{prod}}^*\Phi_2/(1-M_{\mathrm{tot}})<B_*$, where $M_{\mathrm{strad}}=4c_s\bigl(d_1 e^{\kappa_2}+(1-e^{-\kappa_*})^{-1}c_d B_*\bigr)$ (noting that $j=1$ straddling contributes only the single formal bond-length $\ell=k+1$, carrying factor $1$ rather than $(1-e^{-\kappa_*})^{-1}$, and $2\le j\le k-1$ uses $e^{(\kappa_k-\kappa_j)j}\le 1$) and $M_{\mathrm{quad}}=2c_s(c_x+2)(1-e^{-\kappa_*})^{-1}B_*$. For \texttt{bridge-1bond}, $\eta_{\mathrm{tot}}<g_0$ gives $g_{\mathrm{tail}}=g_s(1-\eta_{\mathrm{tot}}/g_0)$ via~\eqref{eq:thermo-QI-sum}, $|\sum_{J\subsetneq I}D_J|\le\eta_{\mathrm{tot}}\sum_{r\in I}q_r\le(\eta_{\mathrm{tot}}/g_0)\sum_{r\in I}\widetilde K_r$. For \texttt{paper-4bond} and \texttt{sym-2bond}, the local gap $g_{\mathrm{tail}}\le\min(2\mu_1^{\mathrm{lo}},2\gamma_{\mathrm{gap}}^{\mathrm{lo}})$ follows from the two-ring inequality~\eqref{eq:thermo-2r} below: averaging~\eqref{eq:thermo-2r} at $\pm t_d^*$ gives $\tfrac12(\widetilde K_0+\widetilde K_1)\succeq\tfrac{\eta_{2\mathrm r}}{2}(q_0+q_1)+\tfrac12(W_0+W_1)$, and compressing ring~$1$ to $\ket{\phi_0}_1$ yields the single-ring inequality
+\begin{equation}\label{eq:thermo-1r-from-2r}
+ \widetilde K_r \succeq \eta_{2\mathrm r} q_r + W_r.
+\end{equation}
+On any proper interval $I=\{a,\dots,a+k\}$, summing~\eqref{eq:thermo-2r} (at $t_d\in[-t_d^*,+t_d^*]$) over its $k$ interior bonds, adding $\tfrac12\widetilde K_a+\tfrac12\widetilde K_{a+k}\succeq\tfrac{\eta_{2\mathrm r}}{2}(q_a+q_{a+k})+\tfrac12(W_a+W_{a+k})$ from~\eqref{eq:thermo-1r-from-2r}, and subtracting the rotation and higher-scale remainders using~\eqref{eq:thermo-QI-sum} (at most $2$ bonds and $j+1$ intervals of bond-length $j\ge 2$ contain each ring $r\in I$) cancels $\eta_{2\mathrm r}\sum_{r\in I}q_r$ identically, yielding $H_{L,I,0}^{(k)}\succeq\sum_{r\in I}W_r$. On $Q_I^{\mathrm{sym}}$, any basis vector with at least two excited rings has $\sum_{r\in I}W_r\ge 2\min(\mu_1^{\mathrm{lo}},\gamma_{\mathrm{gap}}^{\mathrm{lo}})$, while a single excited ring $r_0$ must carry $N_{r_0}=4$, $p_{a,r_0}=p_{b,r_0}=1$, and $S_{r_0}=0$, hence lies in $\operatorname{ran}(P_{S=0,\mathrm{ex},r_0})$ where $W_{r_0}=2\gamma_{\mathrm{gap}}^{\mathrm{lo}}$. Telescoping $\widetilde\Phi_{k+1}\le\widetilde\Phi_k-(1-M_{\mathrm{tot}})\widetilde B_k$ from $k=2$ to $n-1$ gives $(1-M_{\mathrm{tot}})\sum_{j=2}^n B_j\le P_{n-1}\Phi_2<E_{\mathrm{prod}}^*\Phi_2<(1-M_{\mathrm{tot}})B_*$, closing the induction uniformly for every $L\ge 3$ and yielding (with the empty sum at $L=3$)
+\begin{equation}\label{eq:thermo-UL-conj}
+ U_L K_L U_L^\dagger = c_L I + D_L + R_L,
+ \qquad U_L := e^{S_L^{(L-2)}}\cdots e^{S_L^{(1)}},
+\end{equation}
+where $c_L:=c_L^{(L-1)}\in\mathbb R$ (a scalar constant, distinct from the neutral threshold of Sec.~\ref{sec:thermothreshold}), $D_L:=H_0^{(L-1)}=\sum_{r\in\mathbb Z_L}\widetilde K_r+\sum_{j=1}^{L-2}\sum_{|J|=j+1}D_{L,J}^{(j)}$, $R_L:=R_L^{(L-1)}$, and $U_L$ is unitary and conserves $\widehat N$, $\mathbf S^2$, fermion parity, and (for the two-ring families) all twin parities.
+
+\paragraph{Step 4: Two-ring 65,536-state PSD inequality, finite volumes ($L\ge 3$ and $L=2$), and infinite-volume limit.}
+Set $\eta_{2\mathrm r}:=2d_{1,\mathrm{rot}}+c_d J_1^{\max}B_*\ge 0$ (note $\eta_{2\mathrm r}\le\eta_{\mathrm{tot}}$). On the 10-dimensional four-electron block $(2,2,1,1)$ ($N_r=4$, $S_z=0$), four spin-$\tfrac12$ fermions carry total spin $S\in\{0,1,2\}$, so the Hermitian spin Casimir $\mathbf S^2$ has spectrum contained in $\{0,2,6\}$ and minimal polynomial dividing $x(x-2)(x-6)$. Because $S^\pm=\sum_\alpha c^\dagger_{\alpha,\uparrow/\downarrow}c_{\alpha,\downarrow/\uparrow}$ is invariant under the real orthogonal twin-orbital rotation, $\mathbf S^2=S^-S^+$ has exact \emph{integer} entries in the $S_z=0$ twin basis. Therefore the Lagrange interpolation polynomial
+\[
+ P_0 := P_{S=0} = \bigl(I-\tfrac12\mathbf S^2\bigr)\bigl(I-\tfrac16\mathbf S^2\bigr)
+ = \tfrac{1}{12}\bigl(12I-8\mathbf S^2+\mathbf S^4\bigr)
+\]
+is an exact \emph{rational} ($\tfrac{1}{12}\mathbb Z$-valued) Hermitian orthogonal projector onto $\ker(\mathbf S^2)$: algebraically $P_0^\dagger=P_0$, $\mathbf S^2 P_0=\tfrac{1}{12}\mathbf S^2(\mathbf S^2-2I)(\mathbf S^2-6I)=0$, and $P_0^2-P_0=P_0(-\tfrac23\mathbf S^2+\tfrac{1}{12}\mathbf S^4)=0$ (cross-checked entrywise in 212-bit QDI to $\le 10^{-55}$). Because $K_{\mathrm{gs}}$ commutes with $\mathbf S^2$ algebraically by $\mathrm{SU}(2)$ invariance (cross-checked to $\le 10^{-55}$) and its ground eigenvalue $k_4$ is simple (Step~1), the exact normalized ground state $\ket{\phi_0}$ is an eigenvector of $\mathbf S^2$ with eigenvalue in $\{0,2,6\}$. Since $\|\phi_0\|_2=1$ implies $\|\phi_0\|_\infty\ge 1/\sqrt{10}>0.316$, the certified QDI check $\|P_0\ket{\phi_0}-\ket{\phi_0}\|_\infty\le 10^{-44}$ rules out $S\in\{1,2\}$ (where $P_0\ket{\phi_0}=0$) and proves $P_0\ket{\phi_0}=\ket{\phi_0}$ \emph{exactly}. Consequently, the \emph{excited-singlet projector}
+\[
+ P_{S=0,\mathrm{ex}} := P_0 - \ket{\phi_0}\bra{\phi_0}
+\]
+is an \emph{exact} Hermitian orthogonal projector onto $\ker(\mathbf S^2)\cap\ket{\phi_0}^\perp$: algebraically $P_{S=0,\mathrm{ex}}^\dagger=P_{S=0,\mathrm{ex}}$, $P_{S=0,\mathrm{ex}}^2=P_0^2-P_0\ket{\phi_0}\bra{\phi_0}-\ket{\phi_0}\bra{\phi_0}P_0+\ket{\phi_0}\bra{\phi_0}=P_{S=0,\mathrm{ex}}$ (since $P_0\ket{\phi_0}=\ket{\phi_0}$ and $\langle\phi_0|\phi_0\rangle=1$), $P_{S=0,\mathrm{ex}}\ket{\phi_0}=0$, and $P_{S=0,\mathrm{ex}}$ commutes with $q_r=I-\ket{\phi_0}\bra{\phi_0}$ and $\mathbf 1_{\widehat N_r=4}$. Whereas $P_0$ is a rational matrix, the ground eigenvector $\ket{\phi_0}$ of $K_{\mathrm{gs}}(U)$ is in general irrational, so $P_{S=0,\mathrm{ex}}$ as a whole is \emph{not} rational; in the numerical verifier its ground-state contribution $-\ket{\phi_0}\bra{\phi_0}$ is enclosed entrywise in 212-bit QDI from the Davis--Kahan box \texttt{phi0\_qdi} ($\varepsilon_\phi\le 1.52\times 10^{-49}$), subtracted in QDI from the 212-bit QDI enclosure of $P_0$ ($1/2$ exact, $1/6$ outward-enclosed) to produce \texttt{p\_s0\_ex\_qdi}. Define the commuting, nonnegative, even single-ring weight operator
+\[
+ W_r := \mu_1^{\mathrm{lo}}\mathbf 1_{\widehat N_r\ne 4}
+      + \gamma_{\mathrm{gap}}^{\mathrm{lo}}\bigl(q_r\mathbf 1_{\widehat N_r=4}+P_{S=0,\mathrm{ex},r}\bigr).
+\]
+In the 1,072-block positivity checks below, numerical 212-bit QDI enclosures enter at exactly six places: (i)~\texttt{k4\_qdi} in the diagonal shift; (ii)~\texttt{K\_twin} (exact dyadic entries in $\tfrac14\mathbb Z$, cross-checked against $T^\mathsf T K_{\mathrm{site}}T$); (iii)~\texttt{phi0\_qdi} in the positive rank-$1$ contributions $+\tfrac12(\eta_{2\mathrm r}+\gamma_{\mathrm{gap}}^{\mathrm{lo}})\ket{\phi_0}\bra{\phi_0}$; (iv)~\texttt{p\_s0\_ex\_qdi} in $-\tfrac12\gamma_{\mathrm{gap}}^{\mathrm{lo}}P_{S=0,\mathrm{ex},r}$; (v)~\texttt{phi0\_qdi}$\otimes$\texttt{phi0\_qdi} in $Q_{0,1}(t_d^* V_{0,1})Q_{0,1}$ and the rank-$1$ lift $+\tfrac12 P_{0,1}$ on the single block $(4,4,1,1,1,1)$; and (vi)~\texttt{verifyIntervalMatrixPd} (outward interval Rump/Cholesky certifying strict PD across the whole interval matrix family on non-exported rows) or \texttt{makeConservativeCsdpBlock} (midpoint symmetrization followed by upward-rounded Gershgorin row-sum diagonal subtraction so the exported \texttt{.csdp1} matrix obeys $C_{\mathrm{exp}}\preceq M$ for every matrix $M$ in the QDI enclosure).
+For \texttt{paper-4bond} and \texttt{sym-2bond}, decompose the two-ring Fock space $\mathcal F_2$ ($\dim=2^{16}=65{,}536$) into $1{,}072$ disjoint symmetry blocks labeled by $(n_\uparrow,n_\downarrow,p_{a,0},p_{b,0},p_{a,1},p_{b,1})$ (max order $346$). Writing $P_{0,1}:=\ket{\phi_0,\phi_0}\bra{\phi_0,\phi_0}$, $Q_{0,1}:=I-P_{0,1}$, and for any real $s$,
+\[
+ B_{0,1}(s) := \tfrac12\widetilde K_0+\tfrac12\widetilde K_1+Q_{0,1}(s V_{0,1})Q_{0,1},
+\]
+the prover certifies strict positive definiteness on all $1{,}072$ blocks of $M(+t_d^*)+\tfrac12 P_{0,1}\succ 0$, where $M(s):=B_{0,1}(s)-\tfrac{\eta_{2\mathrm r}}{2}(q_0+q_1)-\tfrac12(W_0+W_1)$. Because $\widetilde K_r\ket{\phi_0}_r=q_r\ket{\phi_0}_r=W_r\ket{\phi_0}_r=0$ and $Q_{0,1}\ket{\phi_0,\phi_0}=0$, the Hermitian operator $M(+t_d^*)$ commutes with $P_{0,1}$ and annihilates $\mathbb C\ket{\phi_0,\phi_0}$; removing the rank-$1$ lift $+\tfrac12 P_{0,1}$ therefore lowers only the eigenvalue on $\mathbb C\ket{\phi_0,\phi_0}$ from $+\tfrac12$ to $0$, leaving all orthogonal eigenvalues strictly positive and establishing exact positive semidefiniteness:
+\begin{equation}\label{eq:thermo-2r}
+ B_{0,1}(s)
+ = \tfrac12\widetilde K_0+\tfrac12\widetilde K_1+Q_{0,1}(s V_{0,1})Q_{0,1}
+ \succeq \tfrac{\eta_{2\mathrm r}}{2}(q_0+q_1)+\tfrac12(W_0+W_1)
+ \qquad \forall\, s\in[-t_d^*,+t_d^*].
+\end{equation}
+Here the extension from $s=+t_d^*$ to all $s\in[-t_d^*,+t_d^*]$ follows by unitary conjugation with the ring-$1$ parity involution $\Pi_1:=(-1)^{\widehat N_1}$: every term in $V_{0,1}$ changes $\widehat N_1$ by $\pm 1$, so $\Pi_1 V_{0,1}\Pi_1^\dagger=-V_{0,1}$, whereas $\Pi_1$ commutes with $\widetilde K_0,\widetilde K_1,q_0,q_1,W_0,W_1$ and with $P_{0,1},Q_{0,1}$ (since $\widehat N_1\ket{\phi_0}_1=4\ket{\phi_0}_1$ is even). Thus $\Pi_1 B_{0,1}(+t_d^*)\Pi_1^\dagger=B_{0,1}(-t_d^*)$ satisfies~\eqref{eq:thermo-2r}, and writing any $s\in[-t_d^*,+t_d^*]$ as a convex combination $s=\lambda(+t_d^*)+(1-\lambda)(-t_d^*)$ ($\lambda=(t_d^*+s)/(2t_d^*)\in[0,1]$ for $t_d^*>0$) gives $B_{0,1}(s)=\lambda B_{0,1}(+t_d^*)+(1-\lambda)B_{0,1}(-t_d^*)$, yielding~\eqref{eq:thermo-2r} for both signs and all intermediate values of $s$.
+
+Define the uniform diagonal gap floor
+\begin{equation}\label{eq:thermo-gamma0}
+ \gamma_0 := \begin{cases}
+  \min(\mu_1^{\mathrm{lo}},\gamma_{\mathrm{gap}}^{\mathrm{lo}}), & \text{\texttt{paper-4bond}, \texttt{sym-2bond}},\\
+  g_{s1}^{\mathrm{lo}}-\eta_{\mathrm{tot}}, & \text{\texttt{bridge-1bond}},
+ \end{cases}
+\end{equation}
+and for \texttt{bridge-1bond} put $\mu_1^{\mathrm{lo}}:=a_1^{\mathrm{lo}}-\eta_{\mathrm{tot}}$. In every certified entry of Table~\ref{tab:thermo-18} and every rectangle of Table~\ref{tab:thermo-rect}, outward rounding guarantees $\gamma_0\ge\gamma_{\mathrm{unif}}^{\mathrm{lo}}+2w_{\max}\ge\gamma_{\mathrm{unif}}^{\mathrm{lo}}>0$ and (for \texttt{bridge-1bond}) $\gamma_0<\mu_1^{\mathrm{lo}}$ since $g_{s1}^{\mathrm{lo}}<a_1^{\mathrm{lo}}$.
+
+\emph{Conclusions (1) and (2) for $L\ge 3$.} Put $\ket{\Phi_{0,L}}:=\ket{\phi_{\mathbb Z_L}}$ and $P_{0,L}:=\ket{\Phi_{0,L}}\bra{\Phi_{0,L}}$. Then $D_L\ket{\Phi_{0,L}}=0$. For \texttt{paper-4bond} and \texttt{sym-2bond}, summing~\eqref{eq:thermo-2r} (at $s=t_d$) over all $L$ bonds of $\mathbb Z_L$ and absorbing $R_{L,\{r,r+1\}}^{(1)}$ and $D_{L,J}^{(j)}$ ($2\le j\le L-2$) via~\eqref{eq:thermo-QI-sum} gives $D_L\succeq\sum_{r\in\mathbb Z_L}W_r$; for \texttt{bridge-1bond}, \eqref{eq:thermo-QI-sum} directly gives $D_L\succeq\sum_{r\in\mathbb Z_L}(\widetilde K_r-\eta_{\mathrm{tot}}q_r)$. Consequently, for all three families and all $L\ge 3$:
+\begin{equation}\label{eq:thermo-DL-bounds}
+ D_L\ket{\Phi_{0,L}}=0,\qquad
+ D_L\succeq \gamma_0(I-P_{0,L}),\qquad
+ D_L\big|_{\widehat N=M-1}\succeq \mu_1^{\mathrm{lo}}I.
+\end{equation}
+(Indeed, on $\ket{\Phi_{0,L}}^\perp$ at least one ring is excited, giving $\ge\gamma_0$; on $\widehat N=M-1=4L-1$, since $4L-1$ is odd at least one ring has $N_r\ne 4$, giving $\ge\mu_1^{\mathrm{lo}}$.) On the $(M-2)$-electron sector, the normalized rotated trial vector $\ket{\Psi_{2,L}}:=\ket{\psi_2}_0\otimes\ket{\phi_{\mathbb Z_L\setminus\{0\}}}$ is annihilated by $\widetilde K_r$ ($r\ne 0$) and by every $D_{L,J}^{(j)}$ with $0\notin J$ (since $Q_J\ket{\Psi_{2,L}}=0$); on the two distinct nearest-neighbor bonds $\{-1,0\}$ and $\{0,1\}$ (distinct since $L\ge 3$), $Q_{\{r,r+1\}}\ket{\Psi_{2,L}}=\ket{\Psi_{2,L}}$ and $\bra{\Psi_{2,L}}V_{r,r+1}\ket{\Psi_{2,L}}=0$ because $V_{r,r+1}$ changes $N_0$ from $2$ to $1$ or $3$, leaving at most $2d_{1,\mathrm{rot}}$ from $R^{(1)}$ and at most $\sum_{j=2}^{L-2}(j+1)c_d B_j e^{-\kappa_* j}\le c_d J_1^{\max}B_*$ from $j\ge 2$. Thus for all three families (including \texttt{bridge-1bond}),
+\[
+ \bra{\Psi_{2,L}}D_L\ket{\Psi_{2,L}}
+ \le a_2^{\mathrm{hi}}+2d_{1,\mathrm{rot}}+c_d J_1^{\max}B_*
+ = a_2^{\mathrm{hi}}+\eta_{2\mathrm r} \le a_2^{\mathrm{ub}}.
+\]
+Using the remainder bound $\|R_L\|\le w_L\le w_{\max}$ proved in Lemma~\ref{lem:thermo-dyn-gs} below and Weyl's inequality on~\eqref{eq:thermo-UL-conj} (with $U_L$ preserving $\widehat N$ and $\mathbf S^2$), we obtain: $\lambda_1(K_L)\le e_M(L)\le c_L+w_L$, $\lambda_2(K_L)\ge c_L+\gamma_0-w_L$, so $\mathrm{gap}(K_L)\ge\gamma_0-2w_L\ge\gamma_0-2w_{\max}\ge\gamma_{\mathrm{unif}}^{\mathrm{lo}}>0$; every sector with $(N,S)\ne(M,0)$ lies inside $U_L^\dagger(\ket{\Phi_{0,L}}^\perp)$, where $K_L\ge c_L+\gamma_0-w_L>c_L+w_L\ge e_M(L)$, so the unique ground state $\Omega_L$ lies at $N=M,S=0$; and $e_{M-1}(L)\ge c_L+\mu_1^{\mathrm{lo}}-w_L$, $e_{M-2}(L)\le c_L+a_2^{\mathrm{ub}}+w_L$. Substituting into~\eqref{eq:thermo-dd-cancel} cancels $c_L$ and gives
+\begin{align*}
+ \dd(L)=e_{M-2}(L)+e_M(L)-2e_{M-1}(L)
+ &\le (c_L+a_2^{\mathrm{ub}}+w_L)+(c_L+w_L)-2(c_L+\mu_1^{\mathrm{lo}}-w_L) \\
+ &= a_2^{\mathrm{ub}}-2\mu_1^{\mathrm{lo}}+4w_L
+  \le \Delta_\infty^{\mathrm{hi}}+4w_L
+  \le \Delta_{\mathrm{unif}}^{\mathrm{hi}}<0,
+\end{align*}
+establishing (1) and (2) of Theorem~\ref{th:thermo-main} for all $L\ge 3$.
+
+The case $L=2$, the infinite-volume rotation automorphism $\alpha_\infty$, the limiting dynamics and unique translation-invariant ground state $\omega$, and the two infinite-volume charged thresholds $m_1,m_2$ are proved separately in Lemmas~\ref{lem:thermo-L2}--\ref{lem:thermo-thresholds}.
+
+\begin{lemma}[Exact $L=2$ charge bounds, binding inequality, and full-Fock-space gap]\label{lem:thermo-L2}
+Fix any entry of Table~\ref{tab:thermo-18} and any real $t_d\in[-t_d^*,+t_d^*]$ (or any $(U,t_d)$ in one of the four closed rectangles of Table~\ref{tab:thermo-rect}, with $a_2^{\mathrm{hi}}$ denoting $a_2^{\mathrm{hi}}(U_0)+2\delta_U$ and $k_4=k_4(U)$). At $L=2$ ($M=8$ sites, two rings $r\in\{0,1\}$), recall $K_2=H_2-\tfrac{U}{2}\widehat N=K_0+K_1+t_d V_2$, $k_4=\min\sigma(K_r)$, $\widetilde K_r=K_r-k_4 I\ge 0$, and $e_n=\min\sigma(K_2|_{\widehat N=n})=E_n-\tfrac{U}{2}n$. Then for all three lattice families (\texttt{paper-4bond}, \texttt{sym-2bond}, and \texttt{bridge-1bond}) and both signs of $t_d$:
+\begin{enumerate}
+ \item[(a)] $e_7\ge 2k_4+\mu_1^{\mathrm{lo}}$ (indeed $e_n\ge 2k_4+\mu_1^{\mathrm{lo}}$ for every $n\ne 8$), $e_8\le 2k_4$, and $e_6\le 2k_4+a_2^{\mathrm{hi}}$;
+ \item[(b)] $\dd(2)=E_6+E_8-2E_7=e_6+e_8-2e_7\le a_2^{\mathrm{hi}}-2\mu_1^{\mathrm{lo}}\le a_2^{\mathrm{ub}}-2\mu_1^{\mathrm{lo}}\le\Delta_\infty^{\mathrm{hi}}\le\Delta_{\mathrm{unif}}^{\mathrm{hi}}<0$;
+ \item[(c)] $K_2(U,t_d)$ has a unique ground state $\Omega_2$ in the full $2^{16}$-dimensional Fock space $\mathcal F_2$, lying at $N=8$ with total spin $S=0$ (and $p_{a,r}=p_{b,r}=1$ on \texttt{paper-4bond} and \texttt{sym-2bond}), and satisfies
+ \[
+  \mathrm{gap}\bigl(K_2(U,t_d)\bigr)\ge\gamma_0\ge\gamma_{\mathrm{unif}}^{\mathrm{lo}}+2w_{\max}\ge\gamma_{\mathrm{unif}}^{\mathrm{lo}}>0.
+ \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Subtracting $2k_4 I$ from $K_2$ expresses the shifted two-ring operator in terms of the nonnegative operators $\widetilde K_r=K_r-k_4 I$:
+\begin{equation}\label{eq:thermo-K2-shift}
+ K_2 - 2k_4 I = \widetilde K_0 + \widetilde K_1 + t_d V_2.
+\end{equation}
+(Note on energy reference: because $k_4<0$, the positive lower bound $\mu_1^{\mathrm{lo}}$ applies to $K_2-2k_4 I$, \emph{not} to $K_2$ itself. As an immediate check, any seven-electron site-occupation configuration $\ket{\mathbf n}$ with no doubly occupied sites satisfies $\bra{\mathbf n}H_2\ket{\mathbf n}=0$—all hoppings are off-diagonal and $\sum_x n_{x\uparrow}n_{x\downarrow}\ket{\mathbf n}=0$—so $\bra{\mathbf n}K_2\ket{\mathbf n}=-\tfrac{7}{2}U$, which equals $-5.25t$ at $U/t=3/2$. From the certified Stage~1 enclosure of Table~\ref{tab:thermo-1r}, $k_4/t\in[-6.0690653022,-6.0690653021]$ at $U/t=3/2$, and directly outward-rounded $2k_4/t\in[-12.1381306044,-12.1381306043]$ (contained in $[-12.1381306044,-12.1381306042]$ obtained by doubling the rounded table endpoints), giving $\bra{\mathbf n}(K_2-2k_4 I)\ket{\mathbf n}/t\in[6.8881306043,6.8881306044]\ge 0.4486944140$ (where Table~\ref{tab:thermo-18} certifies $\mu_1^{\mathrm{lo}}/t\ge 0.4486944140$), consistent with $e_7/t\ge (2k_4+\mu_1^{\mathrm{lo}})/t\ge -11.6894361904<-5.25$.)
+
+Since $(\widetilde K_0+\widetilde K_1)\ket{\phi_0,\phi_0}=0$, we have $Q_{0,1}(\widetilde K_0+\widetilde K_1)Q_{0,1}=\widetilde K_0+\widetilde K_1$. We first lower-bound the compression $Q_{0,1}(K_2-2k_4 I)Q_{0,1}=\widetilde K_0+\widetilde K_1+Q_{0,1}(t_d V_2)Q_{0,1}$ for every $t_d\in[-t_d^*,+t_d^*]$ across all three geometries, accounting explicitly for seam multiplicity:
+\begin{itemize}
+ \item \texttt{paper-4bond}: Under the simple-graph convention at $L=2$ (parallel edges counted once), there is one seam, $V_2=V_{0,1}^{\mathrm{4b}}$, so
+ \[
+  Q_{0,1}(K_2-2k_4 I)Q_{0,1}
+  = \widetilde K_0+\widetilde K_1+Q_{0,1}\bigl(t_d V_{0,1}^{\mathrm{4b}}\bigr)Q_{0,1}
+  = 2 B_{0,1}(t_d/2).
+ \]
+ For every $t_d\in[-t_d^*,+t_d^*]$, $s=t_d/2\in[-t_d^*/2,+t_d^*/2]\subset[-t_d^*,+t_d^*]$, so~\eqref{eq:thermo-2r} (valid for both signs of $s$ via $\Pi_1=(-1)^{\widehat N_1}$ and convexity) yields
+ \[
+  Q_{0,1}(K_2-2k_4 I)Q_{0,1} = 2 B_{0,1}(t_d/2) \succeq \eta_{2\mathrm r}(q_0+q_1)+W_0+W_1 \succeq W_0+W_1.
+ \]
+ (If instead the two periodic seams $(0,1)$ and $(1,0)$ were counted as doubled parallel edges, $V_2=2V_{0,1}^{\mathrm{4b}}$, then $Q_{0,1}(K_2-2k_4 I)Q_{0,1}=2B_{0,1}(t_d)$ and~\eqref{eq:thermo-2r} at $s=t_d\in[-t_d^*,+t_d^*]$ yields the identical lower bound $W_0+W_1$.)
+ \item \texttt{sym-2bond}: There are two edge-disjoint directed seams: seam~$a$ ($0\to 1$, edges $A_0\times B_1$, operator $V_{0,1}^a$) and seam~$b$ ($1\to 0$, edges $A_1\times B_0$, operator $V_{1,0}^b$), giving $V_2=V_{0,1}^a+V_{1,0}^b$. Let $F_{01}$ be the unitary ring-swap operator on $\mathcal F_2$ defined by $F_{01}c_{x_0,\sigma}F_{01}^\dagger=c_{x_1,\sigma}$, $F_{01}c_{x_1,\sigma}F_{01}^\dagger=c_{x_0,\sigma}$, and $F_{01}\ket{\mathrm{vac}}=\ket{\mathrm{vac}}$. Because $\ket{\phi_0}$ has even electron number $4$, $F_{01}\ket{\phi_0,\phi_0}=+\ket{\phi_0,\phi_0}$, so $F_{01}$ commutes with $\widetilde K_0+\widetilde K_1$, $P_{0,1}$, $Q_{0,1}$, $q_0+q_1$, and $W_0+W_1$, and maps $V_{0,1}^a$ to $V_{1,0}^b$. Put $B_{0,1}^a(s):=\tfrac12(\widetilde K_0+\widetilde K_1)+Q_{0,1}(s V_{0,1}^a)Q_{0,1}$ and $B_{1,0}^b(s):=F_{01}B_{0,1}^a(s)F_{01}^\dagger=\tfrac12(\widetilde K_0+\widetilde K_1)+Q_{0,1}(s V_{1,0}^b)Q_{0,1}$. Inequality~\eqref{eq:thermo-2r} holds for $B_{0,1}^a(t_d)$ for every $t_d\in[-t_d^*,+t_d^*]$, and conjugating by $F_{01}$ transfers it to $B_{1,0}^b(t_d)$ with the same sign of $t_d$. Adding the two seam bounds sums the $\tfrac12$ ring weights to $1$:
+ \[
+  Q_{0,1}(K_2-2k_4 I)Q_{0,1} = B_{0,1}^a(t_d)+B_{1,0}^b(t_d)
+  \succeq \eta_{2\mathrm r}(q_0+q_1)+W_0+W_1 \succeq W_0+W_1.
+ \]
+ \item \texttt{bridge-1bond}: There are two edge-disjoint directed seams ($2_0\leftrightarrow 0_1$ and $2_1\leftrightarrow 0_0$, or $2_0\leftrightarrow 1_1$ and $2_1\leftrightarrow 1_0$), so $V_2=V_{0,1}+V_{1,0}$ with $\|V_{0,1}\|=\|V_{1,0}\|=2$. For both signs of $t_d\in[-t_d^*,+t_d^*]$, $\|t_d V_2\|\le 4|t_d|\le 4t_d^*=2v_d\le 2d_1\le\eta_{\mathrm{tot}}$ (if a single seam $V_2=V_{0,1}$ is taken, $\|t_d V_2\|\le 2|t_d|\le\eta_{\mathrm{tot}}$ is even tighter). Hence
+ \[
+  Q_{0,1}(K_2-2k_4 I)Q_{0,1}
+  = \widetilde K_0+\widetilde K_1+Q_{0,1}(t_d V_2)Q_{0,1}
+  \succeq \widetilde K_0+\widetilde K_1-\eta_{\mathrm{tot}}Q_{0,1}.
+ \]
+\end{itemize}
+
+\emph{Proof of (a).} For any $n\ne 8$ (in particular $n=7$), the $n$-electron subspace $\mathcal F_{2,n}:=\ker(\widehat N-n)$ is orthogonal to $\ket{\phi_0,\phi_0}\in\mathcal F_{2,8}$, so $Q_{0,1}|_{\mathcal F_{2,n}}=I_{\mathcal F_{2,n}}$ and $K_2-2k_4 I$ coincides with $Q_{0,1}(K_2-2k_4 I)Q_{0,1}$ on $\mathcal F_{2,n}$. Decomposing $\mathcal F_{2,n}$ into joint eigenspaces of $(\widehat N_0,\widehat N_1)$ with $n_0+n_1=n\ne 8$, at least one ring has $n_r\ne 4$. Since $W_r\succeq 0$ with $W_r|_{\widehat N_r\ne 4}\succeq\mu_1^{\mathrm{lo}}I$, we obtain $(K_2-2k_4 I)|_{\mathcal F_{2,n}}\succeq (W_0+W_1)|_{\mathcal F_{2,n}}\succeq\mu_1^{\mathrm{lo}}I$ for \texttt{paper-4bond} and \texttt{sym-2bond}. Since $\widetilde K_r\succeq 0$ with $\widetilde K_r|_{\widehat N_r\ne 4}\succeq a_1^{\mathrm{lo}}I$ (Step~1), we obtain $(K_2-2k_4 I)|_{\mathcal F_{2,n}}\succeq(a_1^{\mathrm{lo}}-\eta_{\mathrm{tot}})I=\mu_1^{\mathrm{lo}}I$ for \texttt{bridge-1bond}. Adding $2k_4 I$ gives $e_n\ge 2k_4+\mu_1^{\mathrm{lo}}$ for all $n\ne 8$, and in particular $e_7\ge 2k_4+\mu_1^{\mathrm{lo}}$.
+
+For $e_8$, the normalized vector $\ket{\phi_0,\phi_0}\in\mathcal F_{2,8}$ satisfies $(\widetilde K_0+\widetilde K_1)\ket{\phi_0,\phi_0}=0$. In all three geometries, every term in $V_2$ hops one electron between rings $0$ and $1$, shifting $(N_0,N_1)$ from $(4,4)$ to $(5,3)$ or $(3,5)$, so $\bra{\phi_0,\phi_0}V_2\ket{\phi_0,\phi_0}=0$. By Rayleigh's principle and~\eqref{eq:thermo-K2-shift},
+\[
+ e_8-2k_4 \le \bra{\phi_0,\phi_0}(K_2-2k_4 I)\ket{\phi_0,\phi_0} = 0
+ \implies e_8 \le 2k_4.
+\]
+For $e_6$, take the normalized real two-electron state $\ket{\psi_2}$ from Step~1 ($\widehat N_0\ket{\psi_2}=2\ket{\psi_2}$, $\bra{\psi_2}\widetilde K_0\ket{\psi_2}\le a_2^{\mathrm{hi}}$; on the rectangles of Table~\ref{tab:thermo-rect}, $\ket{\psi_2}=\ket{\psi_2(U_0)}$ obeys $\bra{\psi_2}(K_0(U)-k_4(U)I)\ket{\psi_2}\le a_2^{\mathrm{hi}}(U_0)+2\delta_U$ by Step~5). The product state $\ket{\psi_2,\phi_0}\in\mathcal F_{2,6}$ is normalized (both factors have even electron number), obeys $\widetilde K_1\ket{\psi_2,\phi_0}=0$, and obeys $\bra{\psi_2,\phi_0}V_2\ket{\psi_2,\phi_0}=0$ because every term in $V_2$ shifts $(N_0,N_1)$ from $(2,4)$ to $(3,3)$ or $(1,5)$. By Rayleigh's principle (for both signs of $t_d$),
+\[
+ e_6-2k_4 \le \bra{\psi_2,\phi_0}(K_2-2k_4 I)\ket{\psi_2,\phi_0} = \bra{\psi_2}\widetilde K_0\ket{\psi_2} \le a_2^{\mathrm{hi}}
+ \implies e_6 \le 2k_4+a_2^{\mathrm{hi}}.
+\]
+
+\emph{Proof of (b).} Substituting $E_n=e_n+\tfrac{U}{2}n$ and the three bounds from (a) cancels both $U$ and $2k_4$:
+\begin{align*}
+ \dd(2) = E_6+E_8-2E_7
+ &= (e_6+3U)+(e_8+4U)-2\bigl(e_7+\tfrac72 U\bigr)
+  = e_6+e_8-2e_7 \\
+ &\le (2k_4+a_2^{\mathrm{hi}})+2k_4-2(2k_4+\mu_1^{\mathrm{lo}})
+  = a_2^{\mathrm{hi}}-2\mu_1^{\mathrm{lo}} \\
+ &\le (a_2^{\mathrm{hi}}+\eta_{2\mathrm r})-2\mu_1^{\mathrm{lo}}
+  \le a_2^{\mathrm{ub}}-2\mu_1^{\mathrm{lo}}
+  \le \Delta_\infty^{\mathrm{hi}}
+  \le \Delta_{\mathrm{unif}}^{\mathrm{hi}} < 0,
+\end{align*}
+using $\eta_{2\mathrm r}\ge 0$, $w_{\max}\ge 0$, and outward upward rounding of $a_2^{\mathrm{ub}}$, $\Delta_\infty^{\mathrm{hi}}$, and $\Delta_{\mathrm{unif}}^{\mathrm{hi}}$.
+
+\emph{Proof of (c).} Let $\mathcal K:=\ket{\phi_0,\phi_0}^\perp=\operatorname{ran}(Q_{0,1})\subset\mathcal F_2$ ($\dim\mathcal K=2^{16}-1$). On every simultaneous eigenspace of $(\widehat N_0,\widehat N_1,q_0,q_1)$ contained in $\mathcal K$, either some ring has $n_r\ne 4$, or $(n_0,n_1)=(4,4)$ and some ring has $q_r=1$. For \texttt{paper-4bond} and \texttt{sym-2bond}, $W_0+W_1$ is at least $\mu_1^{\mathrm{lo}}$ in the first case and at least $\gamma_{\mathrm{gap}}^{\mathrm{lo}}$ in the second (since $P_{S=0,\mathrm{ex},r}\succeq 0$), so $Q_{0,1}(K_2-2k_4 I)Q_{0,1}|_{\mathcal K}\succeq\min(\mu_1^{\mathrm{lo}},\gamma_{\mathrm{gap}}^{\mathrm{lo}})I_{\mathcal K}=\gamma_0 I_{\mathcal K}$. For \texttt{bridge-1bond}, $\widetilde K_0+\widetilde K_1$ is at least $a_1^{\mathrm{lo}}$ in the first case and at least $g_{s1}^{\mathrm{lo}}$ in the second; since $g_{s1}^{\mathrm{lo}}<a_1^{\mathrm{lo}}$, $Q_{0,1}(K_2-2k_4 I)Q_{0,1}|_{\mathcal K}\succeq(g_{s1}^{\mathrm{lo}}-\eta_{\mathrm{tot}})I_{\mathcal K}=\gamma_0 I_{\mathcal K}$.
+
+Let $\lambda_1\le\lambda_2\le\dots\le\lambda_{2^{16}}$ be the eigenvalues of $K_2-2k_4 I$ on $\mathcal F_2$. By (a), $\lambda_1\le e_8-2k_4\le 0$. By the Courant--Fischer min-max theorem (Cauchy interlacing) applied to the codimension-$1$ subspace $\mathcal K=\ket{\phi_0,\phi_0}^\perp$,
+\[
+ \lambda_2
+ = \max_{\dim\mathcal U=1}\;\min_{\substack{\psi\in\mathcal U^\perp\\\|\psi\|=1}}
+   \bra{\psi}(K_2-2k_4 I)\ket{\psi}
+ \ge \min_{\substack{\psi\in\mathcal K\\\|\psi\|=1}}
+   \bra{\psi}Q_{0,1}(K_2-2k_4 I)Q_{0,1}\ket{\psi}
+ \ge \gamma_0.
+\]
+Hence $\mathrm{gap}(K_2(U,t_d))=\lambda_2-\lambda_1\ge\gamma_0-0=\gamma_0\ge\gamma_{\mathrm{unif}}^{\mathrm{lo}}+2w_{\max}\ge\gamma_{\mathrm{unif}}^{\mathrm{lo}}>0$, so the ground state $\Omega_2$ of $K_2$ in $\mathcal F_2$ is unique up to phase. Finally, $\widehat N$ and $\mathbf S^2$ (and $(p_{a,0},p_{b,0},p_{a,1},p_{b,1})$ on the two-ring families) commute with $K_2$. Since $\ket{\phi_0,\phi_0}$ lies in $(N=8,S=0,p_{a,r}=p_{b,r}=1)$, every other joint symmetry sector is contained in $\mathcal K$, where $\bra{\psi}(K_2-2k_4 I)\ket{\psi}\ge\gamma_0>0\ge e_8-2k_4\ge\lambda_1$. Thus $\lambda_1=e_8-2k_4$ and $\Omega_2$ lies strictly at $N=8,S=0$ (and $p_{a,r}=p_{b,r}=1$ on \texttt{paper-4bond} and \texttt{sym-2bond}).
+\end{proof}
+
+\begin{lemma}[Infinite-volume CAR automorphism from the ordered rotations $U_L$]\label{lem:thermo-aut}
+Let $\mathcal A$ be the unital infinite-chain CAR $C^*$-algebra generated by $\{c_{x_r,\sigma},c_{x_r,\sigma}^\dagger : r\in\mathbb Z,\,x\in\{0,1,2,3\},\,\sigma\in\{\uparrow,\downarrow\}\}$ with $\{c_{x_r,\sigma},c_{y_s,\tau}\}=0$ and $\{c_{x_r,\sigma},c_{y_s,\tau}^\dagger\}=\delta_{rs}\delta_{xy}\delta_{\sigma\tau}I$. For each finite $X\subset\mathbb Z$, let $\mathcal A_X\cong M_{2^{8|X|}}(\mathbb C)$ be the unital $C^*$-subalgebra generated by the $8|X|$ modes in $X$, and set $\mathcal A_{\mathrm{loc}}:=\bigcup_{X\Subset\mathbb Z}\mathcal A_X$. Let $\gamma_\theta\in\mathrm{Aut}(\mathcal A)$ ($\theta\in\mathbb R/2\pi\mathbb Z$) be the $U(1)$ gauge group defined by $\gamma_\theta(c_{x_r,\sigma})=e^{-i\theta}c_{x_r,\sigma}$ (so $\gamma_\theta(A)=e^{i\theta\widehat N_X}A e^{-i\theta\widehat N_X}$ for $A\in\mathcal A_X$, $\mathcal A^{(-h)}:=\{A\in\mathcal A:\gamma_\theta(A)=e^{-ih\theta}A\}$ holds the operators of net charge $-h$ removing $h$ electrons, and $\gamma_\pi$ is the fermion-parity grading into even and odd parts), and let $\vartheta_y\in\mathrm{Aut}(\mathcal A)$ ($y\in\mathbb Z$) be the ring translation $\vartheta_y(c_{x_r,\sigma})=c_{x_{r+y},\sigma}$.
+
+For each $L\ge 3$, embed $\mathbb Z_L$ into $\mathbb Z$ as the centered block $\Lambda_L:=\{-\lfloor(L-1)/2\rfloor,\dots,\lfloor L/2\rfloor\}$ (placing the periodic seam between $r_+(L)=\lfloor L/2\rfloor$ and $r_-(L)=-\lfloor(L-1)/2\rfloor$), identify $\mathcal B(\mathcal F_L)\cong\mathcal A_{\Lambda_L}\subset\mathcal A$ faithfully, and define $\alpha_L,\alpha_L^{-1}\in\mathrm{Aut}(\mathcal A)$ by $\alpha_L(A):=U_L A U_L^\dagger$ and $\alpha_L^{-1}(A):=U_L^\dagger A U_L$ for the ordered rotations $U_L=e^{S_L^{(L-2)}}\cdots e^{S_L^{(1)}}\in\mathcal A_{\Lambda_L}$ of Step~3. Then:
+\begin{enumerate}
+ \item[(a)] There exist unique $L$-independent, translation-covariant, gauge-invariant (hence even) operators $S_I^{(k)},D_I^{(k)}\in\mathcal A_I$ indexed by finite intervals $I=\{a,\dots,a+k\}\subset\mathbb Z$ ($k\ge 1$), agreeing identically with $S_{L,I}^{(k)},D_{L,I}^{(k)}$ whenever $L\ge k+2$ and $I\subset\Lambda_L$, together with $L$-independent constants $\{s_k,\beta_k,\kappa_k,B_k\}_{k\ge 2}$ obeying $\sum_{k=2}^{\infty}B_k\le B_*<\infty$, $\kappa_k\downarrow\kappa_\infty\ge\kappa_*>0.05$, $\sum_{k=2}^{\infty}\beta_k\le\kappa_2-\kappa_*$, $2s_1<0.5$ ($s_1=r_1$), $2ks_k\le 0.6$ ($k\ge 2$), $\|S_I^{(k)}\|\le s_k=c_s B_k e^{-\kappa_k k}\le c_s B_k e^{-\kappa_* k}$, and $\|D_I^{(k)}\|\le c_d B_k e^{-\kappa_k k}\le c_d B_k e^{-\kappa_* k}$ ($k\ge 2$; $\|D_I^{(1)}\|\le d_1$). For every $0<a<\kappa_*$ ($\delta:=\kappa_*-a$), the interaction norm is finite uniformly in $L$:
+ \begin{equation}\label{eq:thermo-S-norm}
+  \|S\|_a := \sup_{r\in\mathbb Z}\sum_{k=1}^{\infty}\sum_{\substack{I\ni r\\|I|=k+1}} e^{a(|I|-1)}\|S_I^{(k)}\|
+  \le 2e^a r_1 + c_s C_{1,\delta} B_* < \infty,
+  \qquad C_{p,\delta}:=\sup_{k\ge 2}(k+1)^p e^{-\delta k}<\infty.
+ \end{equation}
+ \item[(b)] For \emph{every} $A\in\mathcal A$—including all odd local operators such as charge-$-1$ hole operators—the norm limits $\alpha_\infty(A):=\lim_{L\to\infty}U_L A U_L^\dagger$ and $\alpha_\infty^{-1}(A):=\lim_{L\to\infty}U_L^\dagger A U_L$ exist in $\mathcal A$ and define mutually inverse $*$-automorphisms $\alpha_\infty,\alpha_\infty^{-1}\in\mathrm{Aut}(\mathcal A)$ that are ring-translation-covariant ($\vartheta_y\circ\alpha_\infty=\alpha_\infty\circ\vartheta_y$ for all $y\in\mathbb Z$) and $U(1)$ charge-preserving ($\gamma_\theta\circ\alpha_\infty=\alpha_\infty\circ\gamma_\theta$ for all $\theta\in\mathbb R/2\pi\mathbb Z$, preserving $\mathcal A^{(-h)}$ and both parity subspaces).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Parity, symmetry, and stabilization (a).} By Step~2 and~\eqref{eq:thermo-SI-def}, every $S_{L,I}^{(k)}$ ($1\le k\le L-2$, $I\subset\mathbb Z_L$ a proper arc of bond-length $k$) is anti-Hermitian and obeys $[S_{L,I}^{(k)},\widehat N_I]=0$, hence $\gamma_\theta(S_{L,I}^{(k)})=S_{L,I}^{(k)}$ for all $\theta$. Setting $\theta=\pi$, every $S_{L,I}^{(k)}$ is \emph{even} in $\mathcal A_I$ (and so are $V_{L,I}^{(k)}$, $H_{L,I,0}^{(k)}$, $D_{L,I}^{(k)}$, and $Z_{L,I}^{(k)}(t)$ by induction, because commutators of even operators are even). In a CAR algebra, any even element of $\mathcal A_I$ commutes with \emph{every} element of $\mathcal A_Y$ whenever $I\cap Y=\emptyset$, regardless of whether that element is even or odd. In particular, $U_L$ is unitary and even, so $\alpha_L(A)=U_L A U_L^\dagger$ fixes $\mathcal A_{\mathbb Z\setminus\Lambda_L}$ pointwise (including odd operators) and preserves parity.
+
+We prove stabilization by strong induction on $k\ge 1$. For $k=1$ and any nearest-neighbor interval $I=\{r,r+1\}\subset\Lambda_L$ ($L\ge 3$), $V_{L,I}^{(1)}=t_d V_{r,r+1}$ and $H_{L,I,0}^{(1)}=\widetilde K_r+\widetilde K_{r+1}$ are independent of $L$ and translation-covariant under $\vartheta_y$; uniqueness of the Banach fixed point in Step~2 (and~\eqref{eq:thermo-SI-def} with $F_r^\dagger$ even, giving $\vartheta_y(\ket{\phi_I})=\ket{\phi_{I+y}}$ with sign $+1$) gives $L$-independent, $\vartheta$-covariant $S_I^{(1)},D_I^{(1)}\in\mathcal A_I$ equal to $S_{L,I}^{(1)},D_{L,I}^{(1)}$. Suppose the claim holds for all scales $1\le m<k$, and let $I=\{a,\dots,a+k\}\subset\Lambda_L$ with $L\ge k+2$. Then $I$ is a proper contiguous arc of $\mathbb Z_L$ ($|I|=k+1\le L-1$) that does not cross the seam $(r_+(L),r_-(L))$. In the flow recursion~\eqref{eq:thermo-stopped-duhamel}--\eqref{eq:thermo-flow-id}, wrapped remainders $R_L^{(m)}$ never re-enter proper-arc coefficients, and every unwrapped nested-commutator term at scale $m<k$ whose final union equals $J\subseteq I$ is built from a growing chain of proper connected arcs $J_0\subseteq J_1\subseteq\dots\subseteq J_q=J\subseteq I\subset\Lambda_L$ (and source arcs $I',J'\subseteq J_0\subseteq I$). Thus every operator entering $V_{L,I}^{(k)}$ and $H_{L,I,0}^{(k)}$ is supported strictly inside $I\subset\Lambda_L$ at scales $m<k$, never touches the seam, and agrees identically with its $\mathbb Z$-chain counterpart by the inductive hypothesis. Since the scale-$k$ Banach contraction on $H_{L,I}^{(k)}$ has a unique fixed point, $S_{L,I}^{(k)}=S_I^{(k)}$ and $D_{L,I}^{(k)}=D_I^{(k)}$ are independent of $L$ (for all $L\ge k+2$ with $I\subset\Lambda_L$) and satisfy $\vartheta_y(S_I^{(k)})=S_{I+y}^{(k)}$, $\vartheta_y(D_I^{(k)})=D_{I+y}^{(k)}$.
+
+For every $k\ge 2$ and every $L\ge k+2$, the interval $\{-\lfloor k/2\rfloor,\dots,\lceil k/2\rceil\}$ lies inside $\Lambda_L$; by cyclic translation covariance on $\mathbb Z_L$, $v_k^{(k)}=\|V_{L,I}^{(k)}\|=\|V_{\{0,\dots,k\}}^{(k)}\|$ is strictly independent of $L$. Hence the recursive sequences $s_k=c_s v_k^{(k)}$, $\beta_k=-\ln(1-2ks_k)/k$, $\kappa_{k+1}=\kappa_k-\beta_k$, and $B_k=e^{\kappa_k k}v_k^{(k)}$ ($k\ge 2$) do not depend on $L$ (with $s_1=r_1$, $\beta_1$, $\kappa_2$ fixed by the Step~3 witness). For any integer $M\ge 2$, evaluating the Step~3 strong-induction bounds at $L=M+2$ yields $\sum_{k=2}^{M}B_k<B_*$, $\kappa_{M+1}>\kappa_*$, and $2ks_k\le 2c_s K_1^{\max}B_*\le 0.6$ for all $2\le k\le M$. Because $B_k\ge 0$ and $\beta_k\ge 0$, letting $M\to\infty$ establishes $\sum_{k=2}^{\infty}B_k\le B_*$, $\kappa_k\downarrow\kappa_\infty\ge\kappa_*>0.05$, $\sum_{k=2}^{\infty}\beta_k\le\kappa_2-\kappa_*$, and the claimed norm bounds on $S_I^{(k)}$ and $D_I^{(k)}$.
+
+To verify~\eqref{eq:thermo-S-norm}, fix any ring $r\in\mathbb Z$ and any bond-length $k\ge 1$. A contiguous interval $I=\{b,\dots,b+k\}$ of size $|I|=k+1$ contains $r$ if and only if $r-k\le b\le r$, so \emph{exactly $k+1$ intervals} of bond-length $k$ meet $r$ (the same upper bound $k+1$ holds on $\mathbb Z_L$ for $1\le k\le L-2$). Given any $0<a<\kappa_*$ and $\delta=\kappa_*-a>0$, calculus gives $C_{p,\delta}=\sup_{k\ge 2}(k+1)^p e^{-\delta k}\le e^\delta(p/(e\delta))^p<\infty$ for every $p\ge 0$. Multiplying by $e^{a(|I|-1)}=e^{ak}$ and using $e^{ak}s_k\le c_s B_k e^{-\delta k}$ for $k\ge 2$ gives~\eqref{eq:thermo-S-norm} (and $\|S_L\|_a\le\|S\|_a$ uniformly in $L\ge 3$).
+
+\emph{Remark on fermionic Lieb--Robinson bounds.}
+Let $d_L$ be graph distance on the cycle of $L$ rings. A proper arc of $k$ bonds has diameter
+$\min(k,\lfloor L/2\rfloor)$ in this metric, including when it crosses the chosen seam.
+Indeed, two of its vertices separated by $j$ bonds along the arc are at distance
+$\min(j,L-j)$ for $0\le j\le k$. At most $k+1$ such arcs contain a fixed pair $x,y$, and none do if $d_L(x,y)>k$.
+
+For $u\in[0,1]$ put $h(u)=6u(1-u)$ and extend it by zero. This nonnegative continuous pulse has integral one.
+On the time slice $[k-1,k]$, take the interaction terms
+$\Phi_L(I,t)=i h(t-k+1)S_{L,I}^{(k)}$ on arcs of $k$ bonds, setting all other terms to zero.
+Each term is even, self-adjoint and continuous at the slice boundaries. The Schr\"odinger propagator for the slice is $e^{S_L^{(k)}}$. Writing $T=L-2$, the complete propagator and the two Heisenberg maps of \cite[eqs.~(3.4)--(3.5)]{NSY2018} are
+\[
+ \begin{gathered}
+ U_L=e^{S_L^{(T)}}\cdots e^{S_L^{(1)}},\\
+ \tau_{T,0}(A)=U_L^\dagger A U_L=\alpha_L^{-1}(A),\qquad
+ \tau_{0,T}(A)=U_L A U_L^\dagger=\alpha_L(A).
+ \end{gathered}
+\]
+For $0<a<\kappa_*$ use $F_a(r)=e^{-ar}(1+r)^{-2}$. On any cycle, or on the line, at most two vertices lie at each positive distance from a fixed vertex. Hence the sum of $(1+d(x,z))^{-2}$ over $z$ is bounded by $M_F=1+2\sum_{j\ge1}(1+j)^{-2}$. For each $z$, at least one of $d(x,z),d(z,y)$ is at least $d(x,y)/2$. Splitting the convolution according to these two cases and using the triangle inequality for the exponent gives
+\[
+ \sum_z F_a(d(x,z))F_a(d(z,y))\le 8M_F F_a(d(x,y)).
+\]
+Thus $G=F_a/(8M_F)$ satisfies the normalization of \cite[Thm.~3.1]{NSY2018}. The pair count above and the unit integral of each pulse give, with $\delta=\kappa_*-a$,
+\[
+ \begin{aligned}
+ \int_0^T\|\Phi_L(t)\|_{F_a}\,\mathrm dt
+ &\le \sum_{k=1}^{L-2}(k+1)^3 e^{ak}s_k\\
+ &\le 8e^a r_1+c_s C_{3,\delta}B_*.
+ \end{aligned}
+\]
+This bound is independent of $L$, and replacing $F_a$ by $G$ multiplies it by $8M_F$. Steps~(b1)--(b3) below independently prove convergence of both maps on even and odd observables.
+
+\emph{Step (b1): Fixed-scale stabilization.} Put $\beta_L^{(k)}(B):=e^{S_L^{(k)}}B e^{-S_L^{(k)}}=e^{\mathrm{ad}_{S_L^{(k)}}}(B)$ for $1\le k\le L-2$, and for $1\le K\le L-2$ set $\alpha_L^{(K)}:=\beta_L^{(K)}\circ\cdots\circ\beta_L^{(1)}$. Fix a single scale $k\ge 1$. On $\mathcal A_{\mathrm{loc}}$ define the finite-sum $*$-derivation $\delta^{(k)}(B):=\sum_{|I|=k+1,\,I\cap X\ne\emptyset}[S_I^{(k)},B]$ for $B\in\mathcal A_X$ (even or odd; terms with $I\cap X=\emptyset$ vanish because $S_I^{(k)}$ is even). If $X=\{a_0,\dots,a_0+m_0\}$ has bond-length $m_0$, then in any $n$-fold commutator $\mathrm{ad}_{S_{I_n}^{(k)}}\cdots\mathrm{ad}_{S_{I_1}^{(k)}}(B)$ with growing connected intervals $J_0=X$, $J_j=J_{j-1}\cup I_j$ ($I_j\cap J_{j-1}\ne\emptyset$), we have $|J_{j-1}|\le m_0+1+(j-1)k$, so at most $|J_{j-1}|+k\le m_0+1+jk$ intervals $I_j$ of bond-length $k$ meet $J_{j-1}$ (the same upper bound holds on $\mathbb Z_L$ for every $L\ge k+2$, since the left endpoints modulo $L$ lie in a set of size at most $|J_{j-1}|+k$). Therefore, using $\|[S_I^{(k)},\cdot]\|\le 2s_k$,
+\begin{equation}\label{eq:thermo-single-scale}
+ \frac{1}{n!}\bigl\|(\delta^{(k)})^n(B)\bigr\|
+ \le \|B\|\frac{(2s_k)^n}{n!}\prod_{j=1}^{n}(m_0+1+jk)
+ = \|B\|(2ks_k)^n\binom{\tfrac{m_0+1}{k}+n}{n},
+\end{equation}
+and the identical bound holds for $\mathrm{ad}_{S_L^{(k)}}^n(B)/n!$. Because $0\le 2ks_k\le 0.6<1$ for \emph{every} $k\ge 1$ ($2s_1<0.5$ and $2ks_k\le 0.6$ for $k\ge 2$), the negative-binomial series $\sum_{n=0}^{\infty}(2ks_k)^n\binom{(m_0+1)/k+n}{n}=(1-2ks_k)^{-(m_0+1)/k-1}$ converges absolutely. Thus $(\beta_\infty^{(k)})^{\pm 1}(B):=\sum_{n=0}^{\infty}\frac{(\pm 1)^n}{n!}(\delta^{(k)})^n(B)$ converge in norm in $\mathcal A$ for every $B\in\mathcal A_{\mathrm{loc}}$. Put $\rho_L(X):=\min\bigl(r_+(L)-(a_0+m_0),\,a_0-r_-(L)\bigr)$ for the margin from $X$ to the chosen seam $(r_+(L),r_-(L))$. Once $L\ge k+2$ and $\rho_L(X)\ge 1$, every $n$-fold chain with $0\le n\le N_L:=\lfloor(\rho_L(X)-1)/k\rfloor$ satisfies $J_n\subset\Lambda_L$ without crossing the chosen seam (and in particular without covering the cycle $\mathbb Z_L$), so by (a) $S_{L,I_j}^{(k)}=S_{I_j}^{(k)}$ identically and the terms $0\le n\le N_L$ of $(\beta_L^{(k)})^{\pm 1}(B)$ and $(\beta_\infty^{(k)})^{\pm 1}(B)$ cancel. By~\eqref{eq:thermo-single-scale},
+\[
+ \bigl\|(\beta_L^{(k)})^{\pm 1}(B)-(\beta_\infty^{(k)})^{\pm 1}(B)\bigr\|
+ \le 2\|B\|\sum_{n=N_L+1}^{\infty}(2ks_k)^n\binom{\tfrac{m_0+1}{k}+n}{n}
+ \xrightarrow{\;L\to\infty\;} 0.
+\]
+The limits of $(\beta_L^{(k)})^{\pm1}$ are isometric $*$-homomorphisms on $\mathcal A_{\mathrm{loc}}$. Density and isometricity extend each limit and its pointwise norm convergence to all of $\mathcal A$. To see that the extensions are inverses, use the following estimate for pointwise limits $T,S$ of isometries $T_L,S_L$:
+\[
+ \|T_LS_L(A)-TS(A)\|
+ \le \|S_L(A)-S(A)\|+\|(T_L-T)(S(A))\|\longrightarrow0 .
+\]
+Apply it in both orders to $\beta_L^{(k)}$ and its inverse. Translation covariance of $\delta^{(k)}$ on the local algebra passes through the exponential series and then through the extension by continuity. Applying the same composition estimate at each of finitely many scales yields, for fixed $K\ge1$ and every $A\in\mathcal A$,
+\begin{equation}\label{eq:thermo-fixedK-conv}
+ \lim_{L\to\infty}\bigl\|\alpha_L^{(K)}(A)-\alpha_\infty^{(K)}(A)\bigr\|=0,
+ \qquad
+ \lim_{L\to\infty}\bigl\|(\alpha_L^{(K)})^{-1}(A)-(\alpha_\infty^{(K)})^{-1}(A)\bigr\|=0,
+\end{equation}
+where $\alpha_\infty^{(K)}:=\beta_\infty^{(K)}\circ\cdots\circ\beta_\infty^{(1)}\in\mathrm{Aut}(\mathcal A)$ commutes with $\vartheta_y$.
+
+\emph{Step (b2): Uniform-in-$L$ tail estimate for scales $K+1\le k\le L-2$.} Put $\delta_0:=\kappa_*/2>0.025$ and define the decreasing exponents $\tilde a_k:=\kappa_k-\delta_0$ ($k\ge 1$), so $\tilde a_k-\tilde a_{k+1}=\beta_k\ge 0$ and $\tilde a_k\ge\delta_0$ for all $k\ge 1$. Set
+\[
+ \widetilde C_k := \Bigl(2k+\frac{2}{1-e^{-\delta_0}}\Bigr)e^{\tilde a_{k+1}k}\quad(k\ge 1).
+\]
+For every $k\ge 2$, using $\beta_k\le 2\ell_0 c_s B_k e^{-\kappa_k k}$ (with $\ell_0:=-\ln(1-0.6)/0.6<1.53$) and $\tilde a_{k+1}\le\kappa_k-\delta_0$, the factor $e^{-\kappa_k k}$ leaves $e^{-\delta_0 k}$ to absorb the linear factor $2k$:
+\[
+ \beta_k\widetilde C_k
+ \le 2\ell_0 c_s\Bigl(2k+\frac{2}{1-e^{-\delta_0}}\Bigr)e^{-\delta_0 k}B_k
+ \le K_1 B_k,
+ \qquad
+ K_1 := 2\ell_0 c_s\sup_{k\ge 2}\Bigl(2k+\frac{2}{1-e^{-\delta_0}}\Bigr)e^{-\delta_0 k}<\infty.
+\]
+Hence $\widetilde P_\infty:=\exp\bigl(\sum_{k=1}^{\infty}\beta_k\widetilde C_k\bigr)\le\exp(\beta_1\widetilde C_1+K_1 B_*)<\infty$, independent of $L$.
+
+For fixed $L\ge 3$ and any norm-convergent decomposition $B=\sum_{J\subsetneq\mathbb Z_L}B_J+\sum_{m\ge L-1}B_{\mathrm{wrap},m}\in\mathcal A_{\Lambda_L}$ (with $B_J\in\mathcal A_J$ supported on proper connected arcs, even or odd), measure its majorant $\mathcal N_a(B):=\sum_J e^{a(|J|-1)}\|B_J\|+\sum_{m\ge L-1}e^{am}\|B_{\mathrm{wrap},m}\|$. Apply $\beta_L^{(k)}=e^{\mathrm{ad}_{S_L^{(k)}}}$ ($1\le k\le L-2$) to each proper-arc piece $B_J$ ($m_J=|J|-1\in\{0,\dots,L-2\}$) via the stopped-wrapping expansion~\eqref{eq:thermo-stopped-duhamel} (at $u=1$). At step $j$, given the current proper arc $J_{j-1}$ of bond-length $m_{j-1}\le m_J+(j-1)k$, bound the sum over all proper arcs $I_j$ of bond-length $k$ meeting $J_{j-1}$, weighted by $e^{\tilde a_{k+1}r_j}$:
+\begin{itemize}
+ \item If $m_{j-1}\ge k$, the exact modulo-$L$ partition of Step~3 (with $\kappa_{k+1}$ replaced by $\tilde a_{k+1}\ge\delta_0$) gives at most $m_{j-1}+2\sum_{r=1}^k e^{\tilde a_{k+1}r}\le m_{j-1}+\frac{2e^{\tilde a_{k+1}k}}{1-e^{-\delta_0}}\le m_{j-1}+\widetilde C_k$, assigning every wrapping arc a formal bond-length $m_j=m_{j-1}+r_j\ge L-1$.
+ \item If $0\le m_{j-1}<k$, at most $m_{j-1}+k+1\le 2k$ proper arcs $I_j$ of bond-length $k$ meet $J_{j-1}$. Assigning $r_j=|J_{j-1}\cup I_j|-|J_{j-1}|\in\{0,\dots,k\}$ if unwrapped and $r_j=k$ if wrapped (in which case $L=|J_{j-1}\cup I_j|\le m_{j-1}+k+1$, so formal length $m_j=m_{j-1}+k\ge L-1$), each carries weight $e^{\tilde a_{k+1}r_j}\le e^{\tilde a_{k+1}k}$, totaling at most $2k e^{\tilde a_{k+1}k}\le\widetilde C_k\le m_{j-1}+\widetilde C_k$.
+\end{itemize}
+Summing~\eqref{eq:thermo-stopped-duhamel} over $q\ge 0$ with the triangle inequality (and unitary invariance on stopped wrapping integrals, $\int_0^1\frac{s^{q-1}}{(q-1)!}\,\mathrm ds=\frac{1}{q!}$) yields a decomposition of $\beta_L^{(k)}(B_J)$ with
+\[
+ \mathcal N_{\tilde a_{k+1}}\bigl(\beta_L^{(k)}(B_J)\bigr)
+ \le \|B_J\|e^{\tilde a_{k+1}m_J}\sum_{q=0}^{\infty}\frac{(2s_k)^q}{q!}\prod_{j=0}^{q-1}(m_J+\widetilde C_k+jk)
+ = e^{\beta_k\widetilde C_k}e^{\tilde a_k m_J}\|B_J\|.
+\]
+Keeping each already-wrapped term $\beta_L^{(k)}(B_{\mathrm{wrap},m})$ in formal bucket $m$ gives $\|\beta_L^{(k)}(B_{\mathrm{wrap},m})\|=\|B_{\mathrm{wrap},m}\|$ and $e^{\tilde a_{k+1}m}\le e^{\beta_k\widetilde C_k}e^{\tilde a_k m}$. Thus $\mathcal N_{\tilde a_{k+1}}(\beta_L^{(k)}(B))\le e^{\beta_k\widetilde C_k}\mathcal N_{\tilde a_k}(B)$ for all $1\le k\le L-2$. Iterating from any $k_0\ge 1$ to $m\in\{k_0,\dots,L-2\}$ on a single local operator $A\in\mathcal A_{X_0}$ (even or odd, $X_0\subsetneq\Lambda_L$ an interval of bond-length $m_0$, zero wrapped part) produces a decomposition satisfying
+\begin{equation}\label{eq:thermo-N-stab}
+ \mathcal N_{\tilde a_{m+1}}\bigl(\beta_L^{(m)}\cdots\beta_L^{(k_0)}(A)\bigr)
+ \le \widetilde P_\infty e^{\tilde a_{k_0}m_0}\|A\|
+ \le \widetilde P_\infty e^{\kappa_1 m_0}\|A\|.
+\end{equation}
+
+Next bound $\|\beta_L^{(k)}(B)-B\|$ for any $k\in\{2,\dots,L-2\}$. On each proper-arc piece $B_J$, dropping the $q=0$ term from~\eqref{eq:thermo-stopped-duhamel} and noting $1\le e^{\tilde a_{k+1}r_j}$, $e^x-1\le x e^x$ ($x\ge 0$), $\beta_k=\tilde a_k-\tilde a_{k+1}\le\tilde a_k-\delta_0$, and $m_J e^{-\delta_0 m_J}\le(e\delta_0)^{-1}$ gives
+\begin{align*}
+ \|\beta_L^{(k)}(B_J)-B_J\|
+ &\le \|B_J\|\bigl(e^{\beta_k(m_J+\widetilde C_k)}-1\bigr)
+  \le \|B_J\|\beta_k(m_J+\widetilde C_k)e^{\beta_k\widetilde C_k}e^{(\tilde a_k-\delta_0)m_J} \\
+ &\le \widetilde P_\infty\beta_k\Bigl(\frac{1}{e\delta_0}+\widetilde C_k\Bigr)e^{\tilde a_k m_J}\|B_J\|
+  \le \widetilde P_\infty\Bigl(\frac{2\ell_0 c_s}{e\delta_0}e^{-2\kappa_*}+K_1\Bigr)B_k\,e^{\tilde a_k m_J}\|B_J\|.
+\end{align*}
+On each wrapped piece $B_{\mathrm{wrap},m}$ ($m\ge L-1$), using $\|\beta_L^{(k)}(Y)-Y\|=\|\int_0^1 e^{t\,\mathrm{ad}_{S_L^{(k)}}}([S_L^{(k)},Y])\,\mathrm dt\|\le 2\|S_L^{(k)}\|\|Y\|\le 2Ls_k\|Y\|$ and $1\le e^{-\delta_0(L-1)}e^{\tilde a_k m}$ (since $\tilde a_k\ge\delta_0$ and $m\ge L-1$) gives
+\[
+ \|\beta_L^{(k)}(B_{\mathrm{wrap},m})-B_{\mathrm{wrap},m}\|
+ \le 2c_s\Bigl(\sup_{\ell\ge 3}\ell e^{-\delta_0(\ell-1)}\Bigr)e^{-2\kappa_*}B_k\,e^{\tilde a_k m}\|B_{\mathrm{wrap},m}\|.
+\]
+Putting $K_*:=\max\bigl(\widetilde P_\infty(\tfrac{2\ell_0 c_s}{e\delta_0}e^{-2\kappa_*}+K_1),\,2c_s(\sup_{\ell\ge 3}\ell e^{-\delta_0(\ell-1)})e^{-2\kappa_*}\bigr)<\infty$ (independent of $k$ and $L$), summing over all pieces gives $\|\beta_L^{(k)}(B)-B\|\le K_* B_k\,\mathcal N_{\tilde a_k}(B)$. Telescoping with~\eqref{eq:thermo-N-stab} (at $k_0=1$) over $k=K+1,\dots,L-2$ yields, for every $K\ge 1$ and every $L\ge K+2$ with $X_0\subsetneq\Lambda_L$,
+\begin{equation}\label{eq:thermo-tail-fwd}
+ \bigl\|\alpha_L(A)-\alpha_L^{(K)}(A)\bigr\|
+ \le C_A\sum_{k=K+1}^{\infty}B_k,
+ \qquad C_A:=K_*\widetilde P_\infty e^{\kappa_1 m_0}\|A\|.
+\end{equation}
+For the inverse map, since $\alpha_L\in\mathrm{Aut}(\mathcal A)$ is isometric and $\alpha_L\circ(\alpha_L^{(K)})^{-1}=\beta_L^{(L-2)}\circ\cdots\circ\beta_L^{(K+1)}$, telescoping with~\eqref{eq:thermo-N-stab} at $k_0=K+1$ gives the identical uniform tail bound:
+\begin{equation}\label{eq:thermo-tail-inv}
+ \bigl\|\alpha_L^{-1}(A)-(\alpha_L^{(K)})^{-1}(A)\bigr\|
+ = \bigl\|A-\beta_L^{(L-2)}\cdots\beta_L^{(K+1)}(A)\bigr\|
+ \le C_A\sum_{k=K+1}^{\infty}B_k.
+\end{equation}
+
+\emph{Step (b3): Convergence, mutual inverses, and symmetries.} Fix any $A\in\mathcal A_{\mathrm{loc}}$ (even or odd), enlarge its support to a finite interval $X_0$, and fix $\varepsilon>0$. Since $\sum_{k=2}^\infty B_k\le B_*<\infty$, pick $K\ge 1$ with $C_A\sum_{k=K+1}^\infty B_k<\varepsilon/3$. By~\eqref{eq:thermo-fixedK-conv}, pick $L_0\ge K+2$ with $X_0\subsetneq\Lambda_{L_0}$ such that $\|\alpha_L^{(K)}(A)-\alpha_{L'}^{(K)}(A)\|<\varepsilon/3$ and $\|(\alpha_L^{(K)})^{-1}(A)-(\alpha_{L'}^{(K)})^{-1}(A)\|<\varepsilon/3$ for all $L,L'\ge L_0$. Combining these with~\eqref{eq:thermo-tail-fwd}--\eqref{eq:thermo-tail-inv} via the triangle inequality gives $\|\alpha_L(A)-\alpha_{L'}(A)\|<\varepsilon$ and $\|\alpha_L^{-1}(A)-\alpha_{L'}^{-1}(A)\|<\varepsilon$ for all $L,L'\ge L_0$. By completeness of $\mathcal A$, $\alpha_\infty(A):=\lim_{L\to\infty}\alpha_L(A)$ and $\tilde\alpha_\infty(A):=\lim_{L\to\infty}\alpha_L^{-1}(A)$ exist in norm for all $A\in\mathcal A_{\mathrm{loc}}$.
+
+Because every $\alpha_L,\alpha_L^{-1}$ is an isometric $*$-automorphism and $\mathcal A_{\mathrm{loc}}$ is norm-dense in $\mathcal A$, $\alpha_\infty$ and $\tilde\alpha_\infty$ extend uniquely to isometric $*$-endomorphisms of $\mathcal A$ with $\alpha_L(A)\to\alpha_\infty(A)$ and $\alpha_L^{-1}(A)\to\tilde\alpha_\infty(A)$ in norm for all $A\in\mathcal A$. For every $A\in\mathcal A$,
+\[
+ \|\alpha_\infty(\tilde\alpha_\infty(A))-A\|
+ = \lim_{L\to\infty}\|\alpha_L(\tilde\alpha_\infty(A))-\alpha_L(\alpha_L^{-1}(A))\|
+ = \lim_{L\to\infty}\|\tilde\alpha_\infty(A)-\alpha_L^{-1}(A)\|
+ = 0,
+\]
+and symmetrically $\|\tilde\alpha_\infty(\alpha_\infty(A))-A\|=0$, so $\alpha_\infty\in\mathrm{Aut}(\mathcal A)$ and $\tilde\alpha_\infty=\alpha_\infty^{-1}$. Since $\gamma_\theta(U_L)=U_L$ for every $L\ge 3$, $\gamma_\theta\circ\alpha_L=\alpha_L\circ\gamma_\theta$; letting $L\to\infty$ (with $\gamma_\theta$ isometric) gives $\gamma_\theta\circ\alpha_\infty=\alpha_\infty\circ\gamma_\theta$ (and likewise for $\alpha_\infty^{-1}$), so $\alpha_\infty(\mathcal A^{(-h)})=\mathcal A^{(-h)}$ and $\alpha_\infty$ preserves both parity subspaces. Finally, for any $y\in\mathbb Z$ and $A\in\mathcal A_{\mathrm{loc}}$, taking $L\to\infty$ in~\eqref{eq:thermo-tail-fwd} (using~\eqref{eq:thermo-fixedK-conv}) gives $\|\alpha_\infty(A)-\alpha_\infty^{(K)}(A)\|\le C_A\sum_{k=K+1}^\infty B_k\to 0$ as $K\to\infty$, and likewise for $\vartheta_y(A)$. Passing to $K\to\infty$ in $\vartheta_y(\alpha_\infty^{(K)}(A))=\alpha_\infty^{(K)}(\vartheta_y(A))$ (with $\vartheta_y$ isometric) gives $\vartheta_y(\alpha_\infty(A))=\alpha_\infty(\vartheta_y(A))$ on $\mathcal A_{\mathrm{loc}}$, hence on $\mathcal A$ by continuity (avoiding any periodic-seam wrap-around artifact).
+\end{proof}
+
+\begin{lemma}[Periodic remainder, intertwined dynamics, ground-state convergence, and uniqueness]\label{lem:thermo-dyn-gs}
+Let $\omega_0$ be the pure, translation- and gauge-invariant product state on $\mathcal A$ determined by $\omega_0(B)=\bra{\Phi_{0,X}}B\ket{\Phi_{0,X}}$ for $B\in\mathcal A_X$ ($\ket{\Phi_{0,X}}=\prod_{r\in X}F_r^\dagger\ket{\mathrm{vac}}$), and put $\omega:=\omega_0\circ\alpha_\infty$.
+\begin{enumerate}
+ \item[(a)] In~\eqref{eq:thermo-UL-conj}, the periodic remainder satisfies $\|R_L\|\le w_L:=L e^{-\kappa_*(L-1)}\Theta_\infty\le w_{\max}$ for every $L\ge 3$ (where $\Theta_\infty:=E_{\mathrm{prod}}^*\Phi_2$), so $\|R_L\|\to 0$ exponentially as $L\to\infty$.
+ \item[(b)] The finite-volume Heisenberg evolutions $\tau_{t,L}^{\mathrm{phys}}(A):=e^{it K_L}A e^{-it K_L}$ and $\tau_{t,L}^{\mathrm{diag}}(A):=e^{it D_L}A e^{-it D_L}$ converge in $C^*$-norm as $L\to\infty$, for every $A\in\mathcal A$ and every $t\in\mathbb R$, to strongly continuous, translation-covariant, $U(1)$ gauge-invariant groups $\tau_t^{\mathrm{phys}},\tau_t^{\mathrm{diag}}\in\mathrm{Aut}(\mathcal A)$ (with closed generators $\mathcal G_{\mathrm{phys}},\mathcal G_{\mathrm{diag}}$), intertwined by $\alpha_\infty$:
+ \begin{equation}\label{eq:thermo-intertwine}
+  \alpha_\infty\bigl(\tau_t^{\mathrm{phys}}(A)\bigr)=\tau_t^{\mathrm{diag}}\bigl(\alpha_\infty(A)\bigr)
+  \qquad (\forall\,A\in\mathcal A,\;t\in\mathbb R).
+ \end{equation}
+ \item[(c)] Choosing the phase of the unique ground state $\Omega_L$ of $K_L$ ($L\ge 3$) so that $\langle\Phi_{0,L},U_L\Omega_L\rangle\ge 0$, we have $|\langle\Phi_{0,L},U_L\Omega_L\rangle|^2\ge 1-2w_L/\gamma_0$ and $\|U_L\Omega_L-\Phi_{0,L}\|^2\le 4w_L/\gamma_0\to 0$. Thus the rotated ground states satisfy $\bra{U_L\Omega_L}B\ket{U_L\Omega_L}\to\omega_0(B)$ and the physical ground states satisfy $\omega_L(A)=\bra{\Omega_L}A\ket{\Omega_L}\to\omega(A)$ for every $A\in\mathcal A_{\mathrm{loc}}$ (hence weak-$*$ on $\mathcal A$ for any state extensions of $\omega_L$). Moreover, letting $(\mathcal H_0,\pi_0,\Phi_0,K_0)$ be the covariant GNS triple of $(\omega_0,\tau_t^{\mathrm{diag}})$ ($K_0\Phi_0=0$), the local subspace $\mathcal D_0:=\pi_0(\mathcal A_{\mathrm{loc}})\Phi_0$ is an operator core for $K_0$, $K_0\ge\gamma_0(I-\ket{\Phi_0}\bra{\Phi_0})\ge 0$, and $\omega$ is a pure, translation- and gauge-invariant gapped algebraic ground state of $\tau_t^{\mathrm{phys}}$ with gap at least $\gamma_0\ge\gamma_{\mathrm{unif}}^{\mathrm{lo}}+2w_{\max}>0$.
+ \item[(d)] The state $\omega$ is the \emph{unique} translation-invariant algebraic ground state of $\tau_t^{\mathrm{phys}}$ on $\mathcal A$ (i.e.\ the unique state $\varphi$ obeying $\varphi\circ\vartheta_y=\varphi$ for all $y\in\mathbb Z$ and $-i\,\varphi(A^\dagger\mathcal G_{\mathrm{phys}}(A))\ge 0$ for all $A\in\mathrm{Dom}(\mathcal G_{\mathrm{phys}})$).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Proof of (a).} In Step~3's flow from $k=1$ to $k=L-2$, $R_L^{(1)}=0$, already-wrapped remainders are preserved in norm by unitary conjugation $e^{\mathrm{ad}_{S_L^{(k)}}}$ with $e^{\kappa_{k+1}\ell}\le E_k e^{\kappa_k\ell}$, newly wrapped source commutators in~\eqref{eq:thermo-flow-id} ($I\cup J=\mathbb Z_L$, $d=k+j-(L-1)\ge 0$) satisfy the exact disjoint count $d+2\le 2(d+1)$ per left endpoint $a\in\mathbb Z_L$ and are preserved in norm by $e^{(1-t)\,\mathrm{ad}_{S_L^{(k)}}}$, and every newly wrapped chain produced by $e^{u\,\mathrm{ad}_{S_L^{(k)}}}$ from an unwrapped term is terminated at its first wrapping index $q$ by~\eqref{eq:thermo-stopped-duhamel}, indexed injectively by $(a_0\in\mathbb Z_L,m_0,\sigma)$, with formal bond-length $\ell\ge L-1$ and norm controlled by unitary invariance and~\eqref{eq:thermo-negbin} (avoiding any double-wrapping overcount). At $k=L-1$, all proper-arc off-diagonal terms ($m\le L-2$) have been removed, so $\Phi_{L-1}=\sum_{m\ge L-1}e^{\kappa_{L-1}m}\rho_m^{(L-1)}$. By the telescoping bound of Step~3, $\Phi_{L-1}\le P_{L-2}\Phi_2\le E_{\mathrm{prod}}^*\Phi_2=\Theta_\infty$ (at $L=3$, $P_1=1\le E_{\mathrm{prod}}^*$). Since $\kappa_{L-1}\ge\kappa_*>0.05$ and $\rho_m^{(L-1)}\ge 0$,
+\[
+ \|R_L\| \le L\sum_{m\ge L-1}\rho_m^{(L-1)}
+ \le L e^{-\kappa_{L-1}(L-1)}\sum_{m\ge L-1}e^{\kappa_{L-1}m}\rho_m^{(L-1)}
+ \le L e^{-\kappa_*(L-1)}\Theta_\infty = w_L \le w_{\max},
+\]
+by definition of $L_1^{\max}\ge\sup_{L\ge 3}L e^{-\kappa_*(L-1)}$, and $w_L\to 0$ exponentially as $L\to\infty$.
+
+\emph{Proof of (b).} Define the translation-covariant, gauge-invariant (hence even), Hermitian infinite-chain diagonal interaction $\Psi=\{D_J\}$ over finite intervals $J\subset\mathbb Z$ by $D_{\{r\}}:=\widetilde K_r$ ($d_0=\|\widetilde K_0\|$), $D_J:=D_J^{(1)}$ for $|J|=2$ ($\|D_J\|\le d_1$), and $D_J:=D_J^{(j)}$ for $|J|=j+1\ge 3$ ($\|D_J\|\le c_d B_j e^{-\kappa_* j}=:d_j$ by Lemma~\ref{lem:thermo-aut}(a)). Each $D_J$ obeys $D_J\ket{\phi_J}=0$. Take $\lambda:=\kappa_*/2>0$. For each interval size $s=j+1\ge 1$, exactly $s$ intervals of size $s$ contain any ring $r\in\mathbb Z$, so $\phi(s):=\sup_{r\in\mathbb Z}\sum_{J\ni r,\,|J|=s}\|D_J\|\le s d_{s-1}$ and
+\[
+ \|\Psi\|_\lambda := \sum_{s=1}^{\infty}\phi(s)e^{\lambda s}
+ \le d_0 e^{\lambda} + 2d_1 e^{2\lambda} + c_d e^{\lambda} B_* \sup_{j\ge 2}(j+1)e^{-\lambda j} < \infty.
+\]
+The same size bound $\phi_L(s)\le\phi(s)$ holds on $\mathbb Z_L$ uniformly in $L\ge 3$ (putting $D_{L,J}=0$ for $s\ge L$).
+
+For any $B\in\mathcal A_X$ ($X\Subset\mathbb Z$, even or odd) and $n\ge 0$, consider the multilinear commutator series
+\[
+ C_n(B) := \sum_{(J_1,\dots,J_n)} i^n\bigl[D_{J_n},[\cdots,[D_{J_1},B]\cdots]\bigr],
+\]
+summed over intervals $J_1,\dots,J_n\subset\mathbb Z$ with $J_r\cap J_{<r}\ne\emptyset$ ($J_{<r}:=X\cup J_1\cup\dots\cup J_{r-1}$; $C_0(B):=B$, and put $\delta_{\mathrm{diag}}(B):=C_1(B)=i\sum_{J\cap X\ne\emptyset}[D_J,B]$). Holding sizes $s_1=|J_1|,\dots,s_n=|J_n|\ge 1$ fixed and bounding $|J_{<r}|\le|X|+s_1+\dots+s_n=:S_n$, summing sequentially from $r=n$ down to $1$ gives $\sum_{J_r\cap J_{<r}\ne\emptyset,\,|J_r|=s_r}2\|D_{J_r}\|\le 2S_n\phi(s_r)$. Applying $S_n^n\le n!\,\lambda^{-n}e^{\lambda S_n}$ and summing over $s_1,\dots,s_n\ge 1$ yields the Bratteli--Robinson analytic-element estimate
+\begin{equation}\label{eq:thermo-analytic}
+ \|C_n(B)\| \le n!\,\|B\|\,e^{\lambda|X|}\Bigl(\frac{2\|\Psi\|_\lambda}{\lambda}\Bigr)^n
+ \qquad (\forall\,n\ge 0),
+\end{equation}
+and the exact same bound holds for $\delta_{\mathrm{diag},L}^n(B)$, where $\delta_{\mathrm{diag},L}(B):=i[D_L,B]$ (since every $D_{L,J}$ is even, terms with $J_r\cap J_{<r}=\emptyset$ drop even for odd $B$). For any cutoff $S\ge 1$, define the finite-range derivation $\delta_S(Y):=i\sum_{|J|\le S}[D_J,Y]$, which maps $\mathcal A_{\mathrm{loc}}$ into $\mathcal A_{\mathrm{loc}}$. In $C_n(B)-\delta_S^n(B)$ and $C_{n+1}(B)-\delta_{\mathrm{diag}}(\delta_S^n(B))$, every surviving tuple has $s_p>S$ for some $p\in\{1,\dots,n\}$; a union bound over $p$ gives
+\begin{equation}\label{eq:thermo-size-cut}
+ \begin{aligned}
+  \|C_n(B)-\delta_S^n(B)\|
+  &\le n!\,\|B\|e^{\lambda|X|}\Bigl(\frac{2}{\lambda}\Bigr)^n n\|\Psi\|_\lambda^{n-1}\sum_{s=S+1}^{\infty}\phi(s)e^{\lambda s}\xrightarrow{\;S\to\infty\;}0,\\
+  \|C_{n+1}(B)-\delta_{\mathrm{diag}}(\delta_S^n(B))\|
+  &\le (n+1)!\,\|B\|e^{\lambda|X|}\Bigl(\frac{2}{\lambda}\Bigr)^{n+1} n\|\Psi\|_\lambda^{n}\sum_{s=S+1}^{\infty}\phi(s)e^{\lambda s}\xrightarrow{\;S\to\infty\;}0.
+ \end{aligned}
+\end{equation}
+The same tail estimate bounds $\delta_{\mathrm{diag},L}^n(B)$ minus its $\max_{1\le r\le n}s_r\le S$ truncation uniformly in $L$. For fixed $S$ and $n$, once $L\ge S+2$ and $\operatorname{dist}(X,\mathbb Z\setminus\Lambda_L)>n(S-1)$ (where $X$ is enclosed in an interval), every truncated tuple stays strictly inside $\Lambda_L$ with $D_{L,J_r}=D_{J_r}$ by Lemma~\ref{lem:thermo-aut}(a), so the truncated sums coincide with $\delta_S^n(B)$. Hence $\lim_{L\to\infty}\|\delta_{\mathrm{diag},L}^n(B)-C_n(B)\|=0$ for every $n\ge 0$ and $B\in\mathcal A_{\mathrm{loc}}$.
+
+Set $t_0:=\lambda/(4\|\Psi\|_\lambda)>0$. For $|t|\le t_0$, both $\tau_{t,L}^{\mathrm{diag}}(B)=\sum_{n=0}^{\infty}\frac{t^n}{n!}\delta_{\mathrm{diag},L}^n(B)$ and $\tau_t^{\mathrm{diag}}(B):=\sum_{n=0}^{\infty}\frac{t^n}{n!}C_n(B)$ are dominated term-by-term by $\|B\|e^{\lambda|X|}2^{-n}$ via~\eqref{eq:thermo-analytic}, so by the Weierstrass $M$-test $\lim_{L\to\infty}\|\tau_{t,L}^{\mathrm{diag}}(B)-\tau_t^{\mathrm{diag}}(B)\|=0$ for all $|t|\le t_0$ and $B\in\mathcal A_{\mathrm{loc}}$, and dividing $\tau_t^{\mathrm{diag}}(B)-B$ by $t\to 0$ gives $\mathcal A_{\mathrm{loc}}\subseteq\mathrm{Dom}(\mathcal G_{\mathrm{diag}})$ with $\mathcal G_{\mathrm{diag}}(B)=C_1(B)=\delta_{\mathrm{diag}}(B)$. By isometricity and density of $\mathcal A_{\mathrm{loc}}$, convergence holds on all of $\mathcal A$ for $|t|\le t_0$, and iterating $\tau_{m\tau,L}^{\mathrm{diag}}=(\tau_{\tau,L}^{\mathrm{diag}})^m$ (picking $m\in\mathbb N$ with $|t/m|\le t_0$) extends norm convergence $\tau_{t,L}^{\mathrm{diag}}(A)\to\tau_t^{\mathrm{diag}}(A)$ to all $t\in\mathbb R$ and all $A\in\mathcal A$, defining a strongly continuous group $\tau_t^{\mathrm{diag}}\in\mathrm{Aut}(\mathcal A)$ (strong continuity follows on $\mathcal A_{\mathrm{loc}}$ from the convergent power series and extends to $\mathcal A$ by isometricity). Because every $D_J$ is translation-covariant and gauge-invariant, $\tau_t^{\mathrm{diag}}$ commutes with $\vartheta_y$ and $\gamma_\theta$. Applying the identical argument to the finite-range physical interaction ($s=1$: $\widetilde K_r$; $s=2$: $t_d V_{r,r+1}$; since $K_L=Lk_4 I+\sum\widetilde K_r+t_d V_L$ and $Lk_4 I$ commutes with all operators) gives norm convergence $\tau_{t,L}^{\mathrm{phys}}(A)\to\tau_t^{\mathrm{phys}}(A)$ for all $t\in\mathbb R$ and $A\in\mathcal A$ to a strongly continuous, $\vartheta$-covariant, $\gamma$-invariant group $\tau_t^{\mathrm{phys}}\in\mathrm{Aut}(\mathcal A)$.
+
+To prove~\eqref{eq:thermo-intertwine}, set $H'_L=D_L+R_L$. The scalar $c_L I$ drops out of~\eqref{eq:thermo-UL-conj}, giving
+\[
+ \alpha_L(\tau_{t,L}^{\mathrm{phys}}(A))=e^{itH'_L}\alpha_L(A)e^{-itH'_L}.
+\]
+Differentiate $e^{isH'_L}\tau_{t-s,L}^{\mathrm{diag}}(B)e^{-isH'_L}$ in $s$ and integrate from $0$ to $t$. This gives
+\[
+ e^{it(D_L+R_L)}B e^{-it(D_L+R_L)}-\tau_{t,L}^{\mathrm{diag}}(B)
+ = i\int_0^t e^{is(D_L+R_L)}\bigl[R_L,\tau_{t-s,L}^{\mathrm{diag}}(B)\bigr]e^{-is(D_L+R_L)}\,\mathrm ds,
+\]
+whose norm is at most $2|t|\|R_L\|\|B\|\le 2|t|w_L\|B\|$ by (a) and isometricity. Thus, for every $A\in\mathcal A$, $t\in\mathbb R$, and $L\ge 3$,
+\begin{align*}
+ &\bigl\|\alpha_\infty(\tau_t^{\mathrm{phys}}(A))-\tau_t^{\mathrm{diag}}(\alpha_\infty(A))\bigr\|\\
+ &\quad\le \|(\alpha_\infty-\alpha_L)(\tau_t^{\mathrm{phys}}(A))\|
+   +\|\tau_t^{\mathrm{phys}}(A)-\tau_{t,L}^{\mathrm{phys}}(A)\|\\
+ &\qquad +2|t|w_L\|A\|+\|\alpha_L(A)-\alpha_\infty(A)\|
+   +\|(\tau_{t,L}^{\mathrm{diag}}-\tau_t^{\mathrm{diag}})(\alpha_\infty(A))\|.
+\end{align*}
+All five terms vanish as $L\to\infty$ by Lemma~\ref{lem:thermo-aut}(b), part (a), and the convergence of $\tau_{t,L}^{\mathrm{phys}}$ and $\tau_{t,L}^{\mathrm{diag}}$, establishing~\eqref{eq:thermo-intertwine}. Differentiating~\eqref{eq:thermo-intertwine} at $t=0$ immediately yields $\alpha_\infty(\mathrm{Dom}(\mathcal G_{\mathrm{phys}}))=\mathrm{Dom}(\mathcal G_{\mathrm{diag}})$ and $\alpha_\infty\circ\mathcal G_{\mathrm{phys}}=\mathcal G_{\mathrm{diag}}\circ\alpha_\infty$.
+
+\emph{Proof of (c).} By~\eqref{eq:thermo-UL-conj}, $U_L\Omega_L$ minimizes $D_L+R_L$ over unit vectors in $\mathcal F_L$. Since $D_L\ket{\Phi_{0,L}}=0$ and $\|R_L\|\le w_L$,
+\[
+ \bra{U_L\Omega_L}(D_L+R_L)\ket{U_L\Omega_L}
+ \le \bra{\Phi_{0,L}}(D_L+R_L)\ket{\Phi_{0,L}}
+ = \bra{\Phi_{0,L}}R_L\ket{\Phi_{0,L}} \le w_L,
+\]
+so $\bra{U_L\Omega_L}D_L\ket{U_L\Omega_L}\le w_L-\bra{U_L\Omega_L}R_L\ket{U_L\Omega_L}\le 2w_L$. By the diagonal gap bound $D_L\succeq\gamma_0(I-P_{0,L})$ in~\eqref{eq:thermo-DL-bounds} (recall $2w_L<\gamma_0$ since $\gamma_0-2w_L\ge\gamma_{\mathrm{unif}}^{\mathrm{lo}}>0$),
+\[
+ \|(I-P_{0,L})U_L\Omega_L\|^2 \le \frac{2w_L}{\gamma_0},
+ \qquad
+ |\langle\Phi_{0,L},U_L\Omega_L\rangle|^2 = 1-\|(I-P_{0,L})U_L\Omega_L\|^2 \ge 1-\frac{2w_L}{\gamma_0}.
+\]
+With phase chosen so $\langle\Phi_{0,L},U_L\Omega_L\rangle=\sqrt{1-x}\ge 0$ ($x:=\|(I-P_{0,L})U_L\Omega_L\|^2\in[0,1]$), using $2(1-\sqrt{1-x})=2x/(1+\sqrt{1-x})\le 2x$ gives
+\[
+ \|U_L\Omega_L-\Phi_{0,L}\|^2 = 2\bigl(1-\langle\Phi_{0,L},U_L\Omega_L\rangle\bigr) \le \frac{4w_L}{\gamma_0} \xrightarrow{\;L\to\infty\;} 0.
+\]
+For $B\in\mathcal A_{\Lambda_L}$ write $\xi_L=U_L\Omega_L$. Since $\omega_0(B)=\bra{\Phi_{0,L}}B\ket{\Phi_{0,L}}$, the difference of the two vector expectations obeys
+\[
+ |\bra{\xi_L}B\ket{\xi_L}-\omega_0(B)|
+ \le 2\|B\|\,\|\xi_L-\Phi_{0,L}\|\le 4\|B\|\sqrt{w_L/\gamma_0}.
+\]
+Given any $A\in\mathcal A_{\mathrm{loc}}$ and $\varepsilon>0$, choose $B\in\mathcal A_{\mathrm{loc}}$ with $\|\alpha_\infty(A)-B\|<\varepsilon/4$. For all $L$ large enough that $A,B\in\mathcal A_{\Lambda_L}$, $\|\alpha_L(A)-\alpha_\infty(A)\|<\varepsilon/4$, and $4\|B\|\sqrt{w_L/\gamma_0}<\varepsilon/4$,
+\begin{align*}
+ |\omega_L(A)-\omega(A)|
+ &= \bigl|\bra{U_L\Omega_L}\alpha_L(A)\ket{U_L\Omega_L}-\omega_0(\alpha_\infty(A))\bigr| \\
+ &\le \|\alpha_L(A)-\alpha_\infty(A)\|+2\|\alpha_\infty(A)-B\|+4\|B\|\sqrt{w_L/\gamma_0}
+  < \varepsilon.
+\end{align*}
+Thus $\omega_L(A)\to\omega(A)$ for all $A\in\mathcal A_{\mathrm{loc}}$, hence weak-$*$ on $\mathcal A$ for any state extensions of $\omega_L$ (by norm density of $\mathcal A_{\mathrm{loc}}$ and $\|\omega_L\|=\|\omega\|=1$). Because $\omega_0$ is pure (it is a product of pure states on the matrix factors $\mathcal A_{\{r\}}$, with even factors so $\mathcal H_0$ is the irreducible Fock/incomplete tensor product anchored at $\ket{\phi_0}$), translation-invariant, and gauge-invariant, and $\alpha_\infty\in\mathrm{Aut}(\mathcal A)$ commutes with $\vartheta_y$ and $\gamma_\theta$, $\omega=\omega_0\circ\alpha_\infty$ is pure, translation-invariant, and gauge-invariant.
+
+Moreover, $\omega_0$ is $\tau_t^{\mathrm{diag}}$-invariant: for every $B\in\mathcal A_{\mathrm{loc}}$, $\omega_0(\tau_t^{\mathrm{diag}}(B))=\lim_{L\to\infty}\bra{\Phi_{0,L}}e^{it D_L}B e^{-it D_L}\ket{\Phi_{0,L}}=\omega_0(B)$ since $D_L\ket{\Phi_{0,L}}=0$. By Stone's theorem, the strongly continuous unitary group $U_0^{\mathrm{dyn}}(t)\pi_0(B)\Phi_0:=\pi_0(\tau_t^{\mathrm{diag}}(B))\Phi_0$ on the GNS space $\mathcal H_0$ has a unique self-adjoint generator $K_0$ with $K_0\Phi_0=0$. For every $C\in\mathrm{Dom}(\mathcal G_{\mathrm{diag}})$, $\frac{e^{it K_0}-I}{it}\pi_0(C)\Phi_0=\pi_0\bigl(\frac{\tau_t^{\mathrm{diag}}(C)-C}{it}\bigr)\Phi_0\to -i\,\pi_0(\mathcal G_{\mathrm{diag}}(C))\Phi_0$ as $t\to 0$, so $\pi_0(C)\Phi_0\in\mathrm{Dom}(K_0)$ and $K_0\pi_0(C)\Phi_0=-i\,\pi_0(\mathcal G_{\mathrm{diag}}(C))\Phi_0$. In particular, the dense subspace $\mathcal D_0:=\pi_0(\mathcal A_{\mathrm{loc}})\Phi_0$ lies in $\mathrm{Dom}(K_0)$, so $K_0|_{\mathcal D_0}$ is densely defined and symmetric; let $K_0^{\min}:=\overline{K_0|_{\mathcal D_0}}\subseteq K_0$ be its closure. For any $B\in\mathcal A_X$ and any integer $n\ge 0$, the vectors $\phi_S:=\pi_0(\delta_S^n(B))\Phi_0$ belong to $\mathcal D_0\subseteq\mathrm{Dom}(K_0^{\min})$ and, by~\eqref{eq:thermo-size-cut}, satisfy $\phi_S\to\pi_0(C_n(B))\Phi_0$ and $K_0^{\min}\phi_S=-i\,\pi_0(\delta_{\mathrm{diag}}(\delta_S^n(B)))\Phi_0\to -i\,\pi_0(C_{n+1}(B))\Phi_0$ in $\mathcal H_0$ as $S\to\infty$. Because $K_0^{\min}$ is closed, $\pi_0(C_n(B))\Phi_0\in\mathrm{Dom}(K_0^{\min})$ and $K_0^{\min}\pi_0(C_n(B))\Phi_0=-i\,\pi_0(C_{n+1}(B))\Phi_0$ for all $n\ge 0$. By induction on $n$, every $\phi=\pi_0(B)\Phi_0\in\mathcal D_0$ lies in $\bigcap_{n=1}^{\infty}\mathrm{Dom}\bigl((K_0^{\min})^n\bigr)$ with $(K_0^{\min})^n\phi=(-i)^n\pi_0(C_n(B))\Phi_0$, and by~\eqref{eq:thermo-analytic},
+\[
+ \sum_{n=0}^{\infty}\frac{t_0^n}{n!}\|(K_0^{\min})^n\phi\|
+ \le \sum_{n=0}^{\infty}\frac{t_0^n}{n!}\|C_n(B)\|
+ \le \|B\|e^{\lambda|X|}\sum_{n=0}^{\infty}2^{-n}
+ = 2\|B\|e^{\lambda|X|} < \infty.
+\]
+Since $\mathcal D_0$ is dense in $\mathcal H_0$ and consists entirely of analytic vectors for the closed symmetric operator $K_0^{\min}$, Nelson's analytic vector theorem~\cite{RS2} implies that $K_0^{\min}$ is self-adjoint. Taking adjoints in $K_0^{\min}\subseteq K_0$ yields $K_0=K_0^* \subseteq (K_0^{\min})^*=K_0^{\min}$, so $K_0=\overline{K_0|_{\mathcal D_0}}$ ($\mathcal D_0$ is an operator core for $K_0$).
+
+Now for every $\phi=\pi_0(B)\Phi_0\in\mathcal D_0$, since $\delta_{\mathrm{diag},L}(B)\to\delta_{\mathrm{diag}}(B)$ in norm, $D_L\ket{\Phi_{0,L}}=0$, and $D_L\succeq\gamma_0(I-P_{0,L})$:
+\begin{align*}
+ \langle\phi,K_0\phi\rangle
+ &=-i\,\omega_0\bigl(B^\dagger\delta_{\mathrm{diag}}(B)\bigr)
+  =\lim_{L\to\infty}\bra{B\Phi_{0,L}}D_L\ket{B\Phi_{0,L}}\\
+ &\ge\gamma_0\lim_{L\to\infty}\|(I-P_{0,L})B\Phi_{0,L}\|^2
+  =\gamma_0\bigl(\|\phi\|^2-|\langle\Phi_0,\phi\rangle|^2\bigr).
+\end{align*}
+Since $\mathcal D_0$ is an operator core for $K_0$, passing to the graph closure extends $\langle\psi,K_0\psi\rangle\ge\gamma_0(\|\psi\|^2-|\langle\Phi_0,\psi\rangle|^2)\ge 0$ to all $\psi\in\mathrm{Dom}(K_0)$. In particular, for every $A\in\mathrm{Dom}(\mathcal G_{\mathrm{phys}})$, putting $B=\alpha_\infty(A)\in\mathrm{Dom}(\mathcal G_{\mathrm{diag}})$ gives
+\[
+ -i\,\omega\bigl(A^\dagger\mathcal G_{\mathrm{phys}}(A)\bigr)
+ = -i\,\omega_0\bigl(B^\dagger\mathcal G_{\mathrm{diag}}(B)\bigr)
+ = \langle\pi_0(B)\Phi_0,K_0\pi_0(B)\Phi_0\rangle
+ \ge \gamma_0\bigl(\omega(A^\dagger A)-|\omega(A)|^2\bigr) \ge 0.
+\]
+Hence $\omega$ is a $\tau_t^{\mathrm{phys}}$-invariant gapped algebraic ground state of $\tau_t^{\mathrm{phys}}$ with spectral gap at least $\gamma_0\ge\gamma_{\mathrm{unif}}^{\mathrm{lo}}+2w_{\max}>0$.
+
+\emph{Proof of (d) (uniqueness among translation-invariant ground states).} Let $\varphi$ be any translation-invariant algebraic ground state of $\tau_t^{\mathrm{phys}}$ on $\mathcal A$, and put $\psi:=\varphi\circ\alpha_\infty^{-1}$. By Lemma~\ref{lem:thermo-aut}(b), $\psi\circ\vartheta_y=\psi$ for all $y\in\mathbb Z$. By~\eqref{eq:thermo-intertwine}, $\alpha_\infty^{-1}(\mathrm{Dom}(\mathcal G_{\mathrm{diag}}))=\mathrm{Dom}(\mathcal G_{\mathrm{phys}})$ and $\mathcal G_{\mathrm{phys}}\circ\alpha_\infty^{-1}=\alpha_\infty^{-1}\circ\mathcal G_{\mathrm{diag}}$, so for every $W\in\mathcal A_{\mathrm{loc}}\subseteq\mathrm{Dom}(\mathcal G_{\mathrm{diag}})$,
+\begin{equation}\label{eq:thermo-gs-ineq}
+ -i\,\psi\bigl(W^\dagger\delta_{\mathrm{diag}}(W)\bigr)
+ = -i\,\varphi\bigl(\alpha_\infty^{-1}(W)^\dagger\mathcal G_{\mathrm{phys}}(\alpha_\infty^{-1}(W))\bigr)
+ \ge 0.
+\end{equation}
+Fix any integer $R\ge 1$, put $\Lambda:=\{-R,\dots,R\}\subset\mathbb Z$ ($|\Lambda|=2R+1\ge 3$), and define the open-boundary local diagonal Hamiltonian
+\[
+ D_\Lambda^{\mathrm{open}} := \sum_{r\in\Lambda}\widetilde K_r + \sum_{\substack{J\subseteq\Lambda\\|J|\ge 2}} D_J \in \mathcal A_\Lambda.
+\]
+First, $D_\Lambda^{\mathrm{open}}\succeq\gamma_0\sum_{r\in\Lambda}q_r$: for \texttt{bridge-1bond}, each $r\in\Lambda$ lies in at most $2$ bonds and $j+1$ intervals of bond-length $j\ge 2$ inside $\Lambda$, so~\eqref{eq:thermo-QI-sum} gives $D_\Lambda^{\mathrm{open}}\succeq\sum_{r\in\Lambda}(\widetilde K_r-\eta_{\mathrm{tot}}q_r)\succeq(g_{s1}^{\mathrm{lo}}-\eta_{\mathrm{tot}})\sum_{r\in\Lambda}q_r=\gamma_0\sum_{r\in\Lambda}q_r$; for \texttt{paper-4bond} and \texttt{sym-2bond}, summing~\eqref{eq:thermo-2r} (at $s=t_d$) over the $2R$ interior bonds $\{r,r+1\}\subseteq\Lambda$, adding $\tfrac12\widetilde K_{-R}+\tfrac12\widetilde K_R\succeq\tfrac{\eta_{2\mathrm r}}{2}(q_{-R}+q_R)+\tfrac12(W_{-R}+W_R)$ from~\eqref{eq:thermo-1r-from-2r}, and absorbing $R_{\{r,r+1\}}^{(1)}$ and $D_J^{(j)}$ ($2\le j\le 2R$) via~\eqref{eq:thermo-QI-sum} yields $D_\Lambda^{\mathrm{open}}\succeq\sum_{r\in\Lambda}W_r\succeq\min(\mu_1^{\mathrm{lo}},\gamma_{\mathrm{gap}}^{\mathrm{lo}})\sum_{r\in\Lambda}q_r=\gamma_0\sum_{r\in\Lambda}q_r$.
+
+Next, control $\psi(D_\Lambda^{\mathrm{open}})$ by a boundary constant independent of $R$. Pick any orthonormal basis $\{\ket{\xi_\nu}\}_{\nu=1}^{d_\Lambda}$ ($d_\Lambda=2^{8|\Lambda|}$) of $\mathcal F_\Lambda$ and set $W_\nu:=\ket{\Phi_{0,\Lambda}}\bra{\xi_\nu}\in\mathcal A_\Lambda\subset\mathcal A_{\mathrm{loc}}$, so $\sum_{\nu=1}^{d_\Lambda}W_\nu^\dagger W_\nu=I$ in $\mathcal A$. For each interval $J\subset\mathbb Z$:
+\begin{itemize}
+ \item If $J\cap\Lambda=\emptyset$, evenness of $D_J$ gives $[D_J,W_\nu]=0$.
+ \item If $J\subseteq\Lambda$, then $D_J\ket{\Phi_{0,\Lambda}}=0$ gives $W_\nu^\dagger D_J W_\nu=0$ for each $\nu$. Using $\sum_\nu W_\nu^\dagger W_\nu=I$ yields $\sum_\nu W_\nu^\dagger[D_J,W_\nu]=-D_J$.
+ \item If $J$ meets both $\Lambda$ and its complement, apply the positive unital map $X\mapsto\sum_\nu W_\nu^\dagger X W_\nu$ to the inequalities $-\|D_J\|I\preceq D_J\preceq\|D_J\|I$. The image of $D_J$ has norm at most $\|D_J\|$. Subtracting $D_J$ gives
+ \[
+  \Bigl\|\sum_\nu W_\nu^\dagger[D_J,W_\nu]\Bigr\|\le 2\|D_J\|.
+ \]
+\end{itemize}
+Because $\delta_{\mathrm{diag}}(W_\nu)=i\sum_{J\cap\Lambda\ne\emptyset}[D_J,W_\nu]$ converges in norm (as $\sum_{J\cap\Lambda\ne\emptyset}\|D_J\|\le|\Lambda|\|\Psi\|_\lambda<\infty$) and $\sum_{\nu=1}^{d_\Lambda}$ is a finite sum, summing~\eqref{eq:thermo-gs-ineq} over $\nu=1,\dots,d_\Lambda$ yields (noting $(-i)i=+1$)
+\[
+ 0 \le \sum_{\nu=1}^{d_\Lambda}\bigl(-i\,\psi(W_\nu^\dagger\delta_{\mathrm{diag}}(W_\nu))\bigr)
+ = -\psi(D_\Lambda^{\mathrm{open}})
+  + \sum_{\substack{J\cap\Lambda\ne\emptyset\\J\not\subseteq\Lambda}}
+    \psi\!\Bigl(\sum_{\nu=1}^{d_\Lambda}W_\nu^\dagger[D_J,W_\nu]\Bigr)
+ \le -\psi(D_\Lambda^{\mathrm{open}})
+  + 2\sum_{\substack{J\cap\Lambda\ne\emptyset\\J\not\subseteq\Lambda}}\|D_J\|.
+\]
+Every interval $J=\{b,\dots,b+j\}$ crossing $\partial\Lambda$ has bond-length $j\ge 1$ and contains either the left boundary edge $\{-R-1,-R\}$ ($-R-j\le b\le -R-1$: $j$ choices) or the right boundary edge $\{R,R+1\}$ ($R+1-j\le b\le R$: $j$ choices), so at most $2j$ intervals of bond-length $j$ cross $\partial\Lambda$. Therefore, for every $R\ge 1$,
+\[
+ \gamma_0\sum_{r=-R}^{R}\psi(q_r)
+ \le \psi(D_\Lambda^{\mathrm{open}})
+ \le 4\sum_{j=1}^{\infty} j d_j
+ \le 4\bigl(d_1 + c_d K_1^{\max} B_*\bigr) =: C_\partial < \infty,
+\]
+with $C_\partial$ independent of $R$. By translation invariance $\psi(q_r)=\psi(\vartheta_r(q_0))=\psi(q_0)\ge 0$. Dividing by $|\Lambda|=2R+1$ and letting $R\to\infty$ bounds the excitation density by zero:
+\[
+ 0 \le \psi(q_0) \le \frac{C_\partial}{\gamma_0(2R+1)} \xrightarrow{\;R\to\infty\;} 0,
+\]
+so $\psi(q_r)=0$ for every $r\in\mathbb Z$. For any finite $X\subset\mathbb Z$, \eqref{eq:thermo-QI-sum} gives $0\le\psi(I-P_{0,X})\le\sum_{r\in X}\psi(q_r)=0$, hence $\psi(P_{0,X})=1$. Decomposing any $A\in\mathcal A_X$ as $A=\omega_0(A)P_{0,X}+(I-P_{0,X})A+P_{0,X}A(I-P_{0,X})$ and applying the Cauchy--Schwarz inequality ($|\psi((I-P_{0,X})A)|^2\le\psi(I-P_{0,X})\psi(A^\dagger A)=0$ and $|\psi(P_{0,X}A(I-P_{0,X}))|^2\le\psi(P_{0,X}AA^\dagger P_{0,X})\psi(I-P_{0,X})=0$) gives $\psi(A)=\omega_0(A)$. By norm density of $\mathcal A_{\mathrm{loc}}$, $\psi=\omega_0$, and therefore $\varphi=\psi\circ\alpha_\infty=\omega_0\circ\alpha_\infty=\omega$.
+\end{proof}
+
+\begin{lemma}[Infinite-volume charged thresholds $m_1\ge\mu_1^{\mathrm{lo}}$, $m_2\le a_2^{\mathrm{ub}}$, and strict binding]\label{lem:thermo-thresholds}
+In the covariant GNS representation $(\mathcal H_\omega,\pi_\omega,\Omega,K_\omega)$ ($K_\omega=K_\omega^\dagger\ge 0$, $K_\omega\Omega=0$) of the unique translation-invariant ground state $\omega$ of Lemma~\ref{lem:thermo-dyn-gs}, let $\mathcal H_h:=\overline{\pi_\omega(\mathcal A_{\mathrm{loc}}^{(-h)})\Omega}$ ($h\in\mathbb Z$), $\Sigma_h:=\sigma(K_\omega|_{\mathcal H_h})$, and $m_h:=\inf\Sigma_h$ as in Sec.~\ref{sec:thermothreshold}. Without assuming convergence of the finite-volume energies $a_h(L)$ to $m_h$:
+\begin{enumerate}
+ \item[(a)] $\mathcal H_1\ne\{0\}$ and $\mathcal H_2\ne\{0\}$ reduce $K_\omega$;
+ \item[(b)] $\|K_\omega^{1/2}\xi\|^2\ge\mu_1^{\mathrm{lo}}\|\xi\|^2$ for every $\xi$ in the charge-$-1$ energy form domain $\mathrm{Dom}(K_\omega^{1/2})\cap\mathcal H_1$, hence $m_1\ge\mu_1^{\mathrm{lo}}$;
+ \item[(c)] with $T_0:=\ket{\psi_2}_0\bra{\phi_0}_0\in\mathcal A_{\{0\}}^{(-2)}$ and dressed operator $A_2:=\alpha_\infty^{-1}(T_0)\in\mathcal A^{(-2)}$, the vector $\Psi_2:=\pi_\omega(A_2)\Omega$ belongs to $\mathrm{Dom}(K_\omega)\cap\mathcal H_2\subset\mathrm{Dom}(K_\omega^{1/2})\cap\mathcal H_2$, satisfies $\|\Psi_2\|=1$, and obeys $\|K_\omega^{1/2}\Psi_2\|^2=\langle\Psi_2,K_\omega\Psi_2\rangle\le a_2^{\mathrm{hi}}+\eta_{2\mathrm r}\le a_2^{\mathrm{ub}}$ (with $a_2^{\mathrm{hi}}$ replaced by $a_2^{\mathrm{hi}}(U_0)+2\delta_U$ on the rectangles of Table~\ref{tab:thermo-rect}), hence $m_2\le a_2^{\mathrm{ub}}$;
+ \item[(d)] across all 18 entries of Table~\ref{tab:thermo-18} and all four closed rectangles of Table~\ref{tab:thermo-rect}, $a_2^{\mathrm{ub}}<2\mu_1^{\mathrm{lo}}$, proving~\eqref{eq:thermo-gns}: $m_2\le a_2^{\mathrm{ub}}<2\mu_1^{\mathrm{lo}}\le 2m_1$ and $m_2-2m_1\le\Delta_\infty^{\mathrm{hi}}<0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Proof of (a) (unitary equivalence and charge projections).} Let $(\mathcal H_0,\pi_0,\Phi_0,K_0)$ be the covariant GNS triple of $(\omega_0,\tau_t^{\mathrm{diag}})$ from Lemma~\ref{lem:thermo-dyn-gs}(c). Because $\omega=\omega_0\circ\alpha_\infty$ and $\alpha_\infty\in\mathrm{Aut}(\mathcal A)$ is surjective, the map $W:\pi_\omega(A)\Omega\mapsto\pi_0(\alpha_\infty(A))\Phi_0$ is isometric ($\|\pi_0(\alpha_\infty(A))\Phi_0\|^2=\omega_0(\alpha_\infty(A^\dagger A))=\omega(A^\dagger A)=\|\pi_\omega(A)\Omega\|^2$) with dense range, so it extends uniquely to a unitary $W:\mathcal H_\omega\to\mathcal H_0$ obeying $W\Omega=\Phi_0$ and $W\pi_\omega(A)W^\dagger=\pi_0(\alpha_\infty(A))$ for all $A\in\mathcal A$. By the intertwining~\eqref{eq:thermo-intertwine}, $W e^{it K_\omega}W^\dagger=e^{it K_0}$ for all $t\in\mathbb R$ (checked on the dense set $\pi_0(B)\Phi_0=W\pi_\omega(\alpha_\infty^{-1}(B))\Omega$). By Stone's theorem and functional calculus, $W\mathrm{Dom}(K_\omega)=\mathrm{Dom}(K_0)$, $W K_\omega W^\dagger=K_0$, $W\mathrm{Dom}(K_\omega^{1/2})=\mathrm{Dom}(K_0^{1/2})$, and $\|K_\omega^{1/2}\xi\|^2=\|K_0^{1/2}W\xi\|^2$ for all $\xi\in\mathrm{Dom}(K_\omega^{1/2})$.
+
+For each $h\in\mathbb Z$, define the norm-contractive projection $P_{(-h)}:\mathcal A\to\mathcal A^{(-h)}$ by the Riemann norm integral $P_{(-h)}(A):=\frac{1}{2\pi}\int_0^{2\pi}e^{ih\theta}\gamma_\theta(A)\,\mathrm d\theta$ (noting $\theta\mapsto\gamma_\theta(A)$ is norm-continuous by density of $\mathcal A_{\mathrm{loc}}$, $\gamma_\phi(P_{(-h)}(A))=e^{-ih\phi}P_{(-h)}(A)$, $P_{(-h)}|_{\mathcal A^{(-h)}}=\mathrm{id}$, $\|P_{(-h)}(A)\|\le\|A\|$, and $P_{(-h)}(\mathcal A_X)=\mathcal A_X^{(-h)}\subset\mathcal A_{\mathrm{loc}}^{(-h)}$). Hence $\mathcal A_{\mathrm{loc}}^{(-h)}$ is norm-dense in $\mathcal A^{(-h)}$: if $B\in\mathcal A^{(-h)}$ and $B_n\in\mathcal A_{\mathrm{loc}}$ satisfy $\|B_n-B\|\to 0$, then $P_{(-h)}(B_n)\in\mathcal A_{\mathrm{loc}}^{(-h)}$ obeys $\|P_{(-h)}(B_n)-B\|=\|P_{(-h)}(B_n-B)\|\le\|B_n-B\|\to 0$. Thus $\mathcal H_h=\overline{\pi_\omega(\mathcal A^{(-h)})\Omega}$ and $\mathcal H_{0,h}:=\overline{\pi_0(\mathcal A_{\mathrm{loc}}^{(-h)})\Phi_0}=\overline{\pi_0(\mathcal A^{(-h)})\Phi_0}$. Because $\alpha_\infty$ commutes with $\gamma_\theta$ (Lemma~\ref{lem:thermo-aut}(b)), $\alpha_\infty(\mathcal A^{(-h)})=\mathcal A^{(-h)}$ bijectively, so $W\mathcal H_h=\mathcal H_{0,h}$.
+
+Since $\omega_0\circ\gamma_\theta=\omega_0$, the unitary gauge group $U_0^{\mathrm{g}}(\theta)\pi_0(B)\Phi_0:=\pi_0(\gamma_\theta(B))\Phi_0$ is strongly continuous on $\mathcal H_0$ and commutes with $e^{it K_0}$ (as $\gamma_\theta\circ\tau_t^{\mathrm{diag}}=\tau_t^{\mathrm{diag}}\circ\gamma_\theta$). Its strong integral $Q_{(-h)}:=\frac{1}{2\pi}\int_0^{2\pi}e^{ih\theta}U_0^{\mathrm{g}}(\theta)\,\mathrm d\theta$ is the orthogonal projection of $\mathcal H_0$ onto $\mathcal H_{0,h}$ (since $Q_{(-h)}\pi_0(B)\Phi_0=\pi_0(P_{(-h)}(B))\Phi_0$) and commutes with $e^{it K_0}$ for all $t\in\mathbb R$. Hence $\mathcal H_{0,h}$ reduces $K_0$: $Q_{(-h)}K_0\subseteq K_0 Q_{(-h)}$ (i.e.\ $Q_{(-h)}\phi\in\mathrm{Dom}(K_0)$ and $K_0 Q_{(-h)}\phi=Q_{(-h)}K_0\phi$ for all $\phi\in\mathrm{Dom}(K_0)$), $Q_{(-h)}\mathrm{Dom}(K_0)=\mathrm{Dom}(K_0)\cap\mathcal H_{0,h}$, and $Q_{(-h)}\mathrm{Dom}(K_0^{1/2})=\mathrm{Dom}(K_0^{1/2})\cap\mathcal H_{0,h}$. Both spaces are nonzero: $\sum_{x=0}^{3}\|\pi_0(c_{x_0,\uparrow})\Phi_0\|^2=\bra{\phi_0}\widehat N_{0,\uparrow}\ket{\phi_0}=2>0$ shows $\mathcal H_{0,1}\ne\{0\}$, and $\|\pi_0(T_0)\Phi_0\|=1$ below shows $\mathcal H_{0,2}\ne\{0\}$. Via $W$, $\mathcal H_1,\mathcal H_2\ne\{0\}$ reduce $K_\omega$, $\Sigma_h=\sigma(K_0|_{\mathcal H_{0,h}})$, and the spectral theorem gives
+\begin{equation}\label{eq:thermo-mh-var}
+\begin{aligned}
+ m_h = \inf\Sigma_h
+ &= \inf\Bigl\{\|K_\omega^{1/2}\xi\|^2 : \xi\in\mathrm{Dom}(K_\omega^{1/2})\cap\mathcal H_h,\,\|\xi\|=1\Bigr\} \\
+ &= \inf\Bigl\{\|K_0^{1/2}\phi\|^2 : \phi\in\mathrm{Dom}(K_0^{1/2})\cap\mathcal H_{0,h},\,\|\phi\|=1\Bigr\}.
+\end{aligned}
+\end{equation}
+
+\emph{Proof of (b) (one-hole lower bound and form-domain extension).} Put $\mathcal D_{0,1}:=\pi_0(\mathcal A_{\mathrm{loc}}^{(-1)})\Phi_0\subseteq\mathrm{Dom}(K_0)\cap\mathcal H_{0,1}$. Let $B\in\mathcal A_X^{(-1)}$ be any local charge-$-1$ (odd) operator ($X\Subset\mathbb Z$, $[\widehat N_X,B]=-B$). For every $L\ge 3$ with $X\subset\Lambda_L$, since $\widehat N_{\Lambda_L\setminus X}$ is even it commutes with $B$, so $\widehat N_{\Lambda_L}(B\ket{\Phi_{0,L}})=(4L-1)B\ket{\Phi_{0,L}}$. Applying the third bound in~\eqref{eq:thermo-DL-bounds} together with $D_L\ket{\Phi_{0,L}}=0$ and the norm convergence $\delta_{\mathrm{diag},L}(B)\to\delta_{\mathrm{diag}}(B)$ (Lemma~\ref{lem:thermo-dyn-gs}(b)) yields
+\begin{align}
+ \langle\pi_0(B)\Phi_0,K_0\pi_0(B)\Phi_0\rangle
+ &= -i\,\omega_0\bigl(B^\dagger\delta_{\mathrm{diag}}(B)\bigr)
+  = \lim_{L\to\infty}\bra{\Phi_{0,L}}B^\dagger[D_L,B]\ket{\Phi_{0,L}} \nonumber\\
+ &= \lim_{L\to\infty}\bra{B\Phi_{0,L}}D_L\ket{B\Phi_{0,L}}
+  \ge \mu_1^{\mathrm{lo}}\lim_{L\to\infty}\|B\Phi_{0,L}\|^2
+  = \mu_1^{\mathrm{lo}}\|\pi_0(B)\Phi_0\|^2.\label{eq:thermo-m1-core}
+\end{align}
+To extend~\eqref{eq:thermo-m1-core} to $\mathrm{Dom}(K_0)\cap\mathcal H_{0,1}$, let $\phi\in\mathrm{Dom}(K_0)\cap\mathcal H_{0,1}$. Because $\mathcal D_0=\pi_0(\mathcal A_{\mathrm{loc}})\Phi_0$ is an operator core for $K_0$ (Lemma~\ref{lem:thermo-dyn-gs}(c)), there exist $B_n\in\mathcal A_{\mathrm{loc}}$ such that $\phi_n:=\pi_0(B_n)\Phi_0\to\phi$ and $K_0\phi_n\to K_0\phi$ in $\mathcal H_0$. Put $\chi_n:=Q_{(-1)}\phi_n=\pi_0(P_{(-1)}(B_n))\Phi_0\in\mathcal D_{0,1}$. Because $Q_{(-1)}$ is bounded, fixes $\phi$, and satisfies $Q_{(-1)}K_0\subseteq K_0 Q_{(-1)}$, we have $\chi_n\to Q_{(-1)}\phi=\phi$ and $K_0\chi_n=Q_{(-1)}K_0\phi_n\to Q_{(-1)}K_0\phi=K_0\phi$ (so $\mathcal D_{0,1}$ is an operator core for the self-adjoint restriction $A:=K_0|_{\mathcal H_{0,1}}$). Passing to $n\to\infty$ in~\eqref{eq:thermo-m1-core} gives $\|A^{1/2}\phi\|^2=\langle\phi,A\phi\rangle\ge\mu_1^{\mathrm{lo}}\|\phi\|^2$ for all $\phi\in\mathrm{Dom}(A)=\mathrm{Dom}(K_0)\cap\mathcal H_{0,1}$.
+
+Finally, let $\psi\in\mathrm{Dom}(K_0^{1/2})\cap\mathcal H_{0,1}=\mathrm{Dom}(A^{1/2})$ be arbitrary, and let $E(\cdot)$ be the spectral measure of the nonnegative self-adjoint operator $A$. For each $R>0$, the spectral truncation $\psi_R:=E([0,R])\psi$ lies in $\mathrm{Dom}(A)$, and by dominated convergence $\|\psi_R-\psi\|^2=\int_{(R,\infty)}\mathrm d\|E_\lambda\psi\|^2\to 0$ and $\|A^{1/2}(\psi_R-\psi)\|^2=\int_{(R,\infty)}\lambda\,\mathrm d\|E_\lambda\psi\|^2\to 0$ as $R\to\infty$ (hence $\mathcal D_{0,1}$ is also a form core for $A$, since graph-norm convergence in $\mathrm{Dom}(A)$ dominates form-norm convergence via $\|A^{1/2}u\|^2\le\tfrac12(\|u\|^2+\|Au\|^2)$). Consequently,
+\[
+ \|K_0^{1/2}\psi\|^2
+ = \lim_{R\to\infty}\|A^{1/2}\psi_R\|^2
+ \ge \mu_1^{\mathrm{lo}}\lim_{R\to\infty}\|\psi_R\|^2
+ = \mu_1^{\mathrm{lo}}\|\psi\|^2.
+\]
+Transferring through the unitary $W$ gives $\|K_\omega^{1/2}\xi\|^2\ge\mu_1^{\mathrm{lo}}\|\xi\|^2$ for all $\xi\in\mathrm{Dom}(K_\omega^{1/2})\cap\mathcal H_1$, and~\eqref{eq:thermo-mh-var} yields $m_1=\inf\Sigma_1\ge\mu_1^{\mathrm{lo}}$.
+
+\emph{Proof of (c) (two-hole trial vector and energy upper bound).} Let $\ket{\psi_2}\in\mathcal F_1$ be the normalized real two-electron trial state of Step~1 ($\widehat N_0\ket{\psi_2}=2\ket{\psi_2}$, block $(1,1,0,0)$), and put $T_0:=\ket{\psi_2}_0\bra{\phi_0}_0\in\mathcal A_{\{0\}}\subset\mathcal A_{\mathrm{loc}}$. Since $\widehat N_0\ket{\phi_0}=4\ket{\phi_0}$ and $\widehat N_0\ket{\psi_2}=2\ket{\psi_2}$, we have $[\widehat N_0,T_0]=-2T_0$, hence $\gamma_\theta(T_0)=e^{-2i\theta}T_0$ ($T_0\in\mathcal A_{\mathrm{loc}}^{(-2)}$, even) and $T_0^\dagger T_0=\ket{\phi_0}_0\bra{\phi_0}_0$. Define the dressed operator $A_2:=\alpha_\infty^{-1}(T_0)\in\mathcal A$ and trial vector $\Psi_2:=\pi_\omega(A_2)\Omega=W^\dagger\pi_0(T_0)\Phi_0$.
+
+First, $\gamma_\theta(A_2)=\alpha_\infty^{-1}(\gamma_\theta(T_0))=e^{-2i\theta}A_2$ by Lemma~\ref{lem:thermo-aut}(b), so $A_2\in\mathcal A^{(-2)}$; choosing local approximants $X_n\in\mathcal A_{\mathrm{loc}}$ with $\|X_n-A_2\|\to 0$, the gauge-averaged local operators $P_{(-2)}(X_n)\in\mathcal A_{\mathrm{loc}}^{(-2)}$ satisfy $\|P_{(-2)}(X_n)-A_2\|\le\|X_n-A_2\|\to 0$, so $\Psi_2=\lim_n\pi_\omega(P_{(-2)}(X_n))\Omega\in\mathcal H_2$ (equivalently $W\Psi_2=\pi_0(T_0)\Phi_0\in\mathcal H_{0,2}$). Second, $\Psi_2$ is normalized:
+\[
+ \|\Psi_2\|^2 = \|\pi_0(T_0)\Phi_0\|^2 = \omega_0(T_0^\dagger T_0) = \bra{\phi_0}_0\ket{\phi_0}_0\bra{\phi_0}_0\ket{\phi_0}_0 = 1.
+\]
+Third, because $T_0\in\mathcal A_{\{0\}}\subset\mathcal A_{\mathrm{loc}}$, Lemma~\ref{lem:thermo-dyn-gs}(c) ensures $\pi_0(T_0)\Phi_0\in\mathrm{Dom}(K_0)$ with
+\[
+ K_0\pi_0(T_0)\Phi_0
+ = -i\,\pi_0\bigl(\delta_{\mathrm{diag}}(T_0)\bigr)\Phi_0
+ = \sum_{J\ni 0}\pi_0\bigl([D_J,T_0]\bigr)\Phi_0
+ = \pi_0(\widetilde K_0 T_0)\Phi_0
+  + \sum_{j=1}^{\infty}\sum_{\substack{|J|=j+1\\J\ni 0}}\pi_0\bigl(D_J^{(j)}T_0\bigr)\Phi_0,
+\]
+where $\pi_0(T_0 D_J)\Phi_0=0$ for every $J$ because $\|\pi_0(D_J)\Phi_0\|^2=\omega_0(D_J^2)=\bra{\phi_J}D_J^2\ket{\phi_J}=0$. Using $\|T_0\|=1$, $\|\pi_0(X)\Phi_0\|\le\|X\|$, and Lemma~\ref{lem:thermo-aut}(a) ($j+1$ intervals of bond-length $j$ contain ring~$0$), this vector series converges absolutely in norm in $\mathcal H_0$:
+\[
+ \|K_0\pi_0(T_0)\Phi_0\|
+ \le \|\widetilde K_0\| + 2d_1 + \sum_{j=2}^{\infty}(j+1)c_d B_j e^{-\kappa_* j}
+ \le d_0 + 2d_1 + c_d J_1^{\max}B_*
+ = d_0 + \eta_{\mathrm{tot}} < \infty.
+\]
+Since $W\mathrm{Dom}(K_\omega)=\mathrm{Dom}(K_0)$, it follows that $\Psi_2=W^\dagger\pi_0(T_0)\Phi_0\in\mathrm{Dom}(K_\omega)\cap\mathcal H_2\subset\mathrm{Dom}(K_\omega^{1/2})\cap\mathcal H_2$.
+
+Fourth, taking the inner product of the absolutely convergent series with $\pi_0(T_0)\Phi_0$ gives
+\[
+ \|K_\omega^{1/2}\Psi_2\|^2
+ = \langle\Psi_2,K_\omega\Psi_2\rangle
+ = \omega_0(T_0^\dagger\widetilde K_0 T_0)
+  + \sum_{r\in\{-1,0\}}\omega_0\bigl(T_0^\dagger D_{\{r,r+1\}}^{(1)}T_0\bigr)
+  + \sum_{j=2}^{\infty}\sum_{\substack{|J|=j+1\\J\ni 0}}\omega_0\bigl(T_0^\dagger D_J^{(j)}T_0\bigr).
+\]
+We bound the three parts for all three lattice families (and both signs of $t_d$):
+\begin{itemize}
+ \item For $j=0$, $\omega_0(T_0^\dagger\widetilde K_0 T_0)=\bra{\psi_2}_0\widetilde K_0\ket{\psi_2}_0\le a_2^{\mathrm{hi}}$ (replaced by $a_2^{\mathrm{hi}}(U_0)+2\delta_U$ on the rectangles of Table~\ref{tab:thermo-rect}).
+ \item For $j=1$, write $I=\{r,r+1\}$ for either seam meeting ring $0$, and let $\xi_I$ denote the product with $\psi_2$ on ring $0$ and $\phi_0$ on its neighbor. Since $\psi_2$ has two electrons and $\phi_0$ has four, $Q_I\xi_I=\xi_I$. Hopping changes the local particle numbers from $(2,4)$ to $(3,3)$ or $(1,5)$ in the order (ring $0$, neighbor). Thus $\langle\xi_I,V_{r,r+1}\xi_I\rangle=0$. Step~2 gives
+ \[
+  \big|\omega_0(T_0^\dagger D_I^{(1)}T_0)\big|
+  =\big|\langle\xi_I,R_I^{(1)}\xi_I\rangle\big|\le d_{1,\mathrm{rot}}.
+ \]
+ \item For $j\ge2$, the vector $\pi_0(T_0)\Phi_0$ is normalized. For each of the $j+1$ intervals $J\ni0$ of $j$ bonds,
+ \[
+  \big|\omega_0(T_0^\dagger D_J^{(j)}T_0)\big|
+  \le\|D_J^{(j)}\|\le c_d B_j e^{-\kappa_* j}.
+ \]
+ Summing over intervals and then over $j$ gives at most $c_d J_1^{\max}\sum_{j\ge2}B_j\le c_d J_1^{\max}B_*$.
+\end{itemize}
+Combining the three estimates yields
+\[
+ \|K_\omega^{1/2}\Psi_2\|^2
+ \le a_2^{\mathrm{hi}} + 2d_{1,\mathrm{rot}} + c_d J_1^{\max}B_*
+ = a_2^{\mathrm{hi}} + \eta_{2\mathrm r} \le a_2^{\mathrm{ub}},
+\]
+so~\eqref{eq:thermo-mh-var} gives $m_2=\inf\Sigma_2\le a_2^{\mathrm{ub}}$ (again using $a_2^{\mathrm{hi}}(U_0)+2\delta_U$ on the rectangles).
+
+\emph{Proof of (d) (strict separation $a_2^{\mathrm{ub}}<2\mu_1^{\mathrm{lo}}$).} In every one of the 18 entries of Table~\ref{tab:thermo-18} and all four closed rectangles of Table~\ref{tab:thermo-rect}, the prover certifies outward in strict IEEE-754 binary64 arithmetic (\texttt{Binary64ProofScope}) that $a_2^{\mathrm{ub}}-2\mu_1^{\mathrm{lo}}\le\Delta_\infty^{\mathrm{hi}}<0$, and verifies the exact decimal inequality after outward formatting of every column. Explicitly, on \texttt{paper-4bond} at $U/t=3/2$, $t_d^*/t=0.00166$, Table~\ref{tab:thermo-18} gives
+\begin{align*}
+ a_2^{\mathrm{ub}}/t &\le 0.8691652367 < 0.8973888280 = 2(0.4486944140) \le 2\mu_1^{\mathrm{lo}}/t, \\
+ (a_2^{\mathrm{ub}}-2\mu_1^{\mathrm{lo}})/t &\le \Delta_\infty^{\mathrm{hi}}/t \le -0.0282235913 = 0.8691652367 - 0.8973888280 < 0;
+\end{align*}
+even in the narrowest row (\texttt{bridge-1bond} at $U/t=4$, $t_d^*/t=0.00202$), $a_2^{\mathrm{ub}}/t\le 2.6843707722<2.6846750386=2(1.3423375193)\le 2\mu_1^{\mathrm{lo}}/t$, giving exact printed difference $2.6843707722-2.6846750386=-0.0003042664$ matching the outward bound $\Delta_\infty^{\mathrm{hi}}/t\le -0.0003042664<0$. (Because each column of Tables~\ref{tab:thermo-18} and~\ref{tab:thermo-rect} is rounded independently outward from its underlying binary64 certificate value, the difference $\bar a_2^{\mathrm{ub}}-2\bar\mu_1^{\mathrm{lo}}$ of the printed rounded columns can lie up to $3\times 10^{-10}$ above the separately rounded $\bar\Delta_\infty^{\mathrm{hi}}$ entry on intermediate rows of Table~\ref{tab:thermo-18}—and up to $2\times 10^{-8}$ above in Table~\ref{tab:thermo-rect}, e.g.\ $0.86982283-2(0.44361002)=-0.01739721$ versus $\bar\Delta_\infty^{\mathrm{hi}}/t=-0.01739722$ on row~4—while exact decimal arithmetic confirms $\bar a_2^{\mathrm{ub}}-2\bar\mu_1^{\mathrm{lo}}<0$ on all 18 rows and all four closed rectangles.) Combining (b) and (c) proves~\eqref{eq:thermo-gns}:
+\[
+ m_2 = \inf\Sigma_2 \le a_2^{\mathrm{ub}} < 2\mu_1^{\mathrm{lo}} \le 2\inf\Sigma_1 = 2m_1,
+ \qquad m_2 - 2m_1 \le a_2^{\mathrm{ub}} - 2\mu_1^{\mathrm{lo}} \le \Delta_\infty^{\mathrm{hi}} < 0,
+\]
+and neither (b) nor (c) assumes convergence of $a_h(L)$ to $m_h$.
+\end{proof}
+
+Combining Step~4 ($L\ge 3$) with Lemmas~\ref{lem:thermo-L2}, \ref{lem:thermo-aut}, \ref{lem:thermo-dyn-gs}, and~\ref{lem:thermo-thresholds} completes the proof of Theorem~\ref{th:thermo-main}. (Together with Theorem~\ref{th:double-spectrum}, $m_2<2m_1\le\inf(\Sigma_1+\Sigma_1)$ with $2m_1\in\Sigma_2$, confirming strictly bound two-hole spectrum below the separated one-hole continuum edge.)
+
+\paragraph{Step 5: Extension to closed 2D rectangles (proof of Corollary~\ref{cor:thermo-rect}).}
+Writing $n_{x,\uparrow}n_{x,\downarrow}-\tfrac12(n_{x,\uparrow}+n_{x,\downarrow})=(n_{x,\uparrow}-\tfrac12)(n_{x,\downarrow}-\tfrac12)-\tfrac14$ and $Z_r:=\sum_{x=0}^3(n_{x_r,\uparrow}-\tfrac12)(n_{x_r,\downarrow}-\tfrac12)$, we obtain $K_r(U)-K_r(U_0)=(U-U_0)(Z_r-I)$. The scalar part cancels from $\widetilde K_r(U)=K_r(U)-k_4(U)I$. The remaining perturbation $(U-U_0)Z_r$ can change the ground vector. Using the exact dyadic centers $U_0\in\{3/2,3\}$ and the minimal binary64 ceiling half-widths $\delta_{U,\mathrm{cert}}\ge p_U/10^4$ and $t_{d,\mathrm{cert}}\ge p/10^5$ of Table~\ref{tab:thermo-endpoints} (abbreviated $\delta_U,t_d^*$ below), since $\|Z_r\|=1$, every $U\in[U_0-\delta_U,U_0+\delta_U]$ obeys $|(k_4(U)+U)-(k_4(U_0)+U_0)|\le\delta_U$, moves $\widetilde K_r(U)$ in norm by at most $2\delta_U$ (lowering every single-ring gap by at most $2\delta_U$ and yielding $\bra{\psi_2(U_0)}\widetilde K_0(U)\ket{\psi_2(U_0)}\le a_2^{\mathrm{hi}}(U_0)+2\delta_U$), and rotates $\ket{\phi_0(U)}$ by at most $\varepsilon_U=\sqrt2\,\delta_U/(g_{s1}^{\mathrm{lo}}(U_0)-2\delta_U)$ (computed outward in 212-bit QDI with \texttt{qdiSqrt(2)}) via Davis--Kahan (so $\bigl\|\ket{\phi_0(U)}\bra{\phi_0(U)}-\ket{\phi_0(U_0)}\bra{\phi_0(U_0)}\bigr\|\le\varepsilon_U$). Widening $v_0^{(0)}$ by $2\|V_{0,1}\|\varepsilon_U$, setting $\gamma_{\mathrm{gap}}^{\mathrm{lo}}=\alpha_g(g_{s1}-\eta_{2\mathrm r})$, $g_g=(\alpha_g+0.04)(g_{s1}-\eta_{2\mathrm r})$, and tail target $(2\alpha_g-0.02)g_{s1}$ (with the binary64 weights labeled $0.61$ for the three primary rectangles and $0.55$ for the wider $[-0.00080,+0.00080]$ slice, verifying $2\gamma_{\mathrm{gap}}^{\mathrm{lo}},2\mu_1^{\mathrm{lo}}\ge(2\alpha_g-0.02)g_{s1}$ outward), subtracting the conservative diagonal shift $2\delta_U+2(\eta_{2\mathrm r}+2g_g)\varepsilon_U$ on all 1,072 blocks (since $P_0=P_{S=0}$ is independent of $U$ and $q_r+P_{S=0,\mathrm{ex},r}=I+P_0-2\ket{\phi_0}\bra{\phi_0}$ on $N_r=4$), and subtracting the extra projection and lift shift $8t_d^*\|V_{0,1}\|\varepsilon_U+2\varepsilon_U$ on the single $(4,4,1,1,1,1)$ block establishes $M_U(+t_d^*)+\tfrac12 P_{0,1}(U)\succ 0$—and hence~\eqref{eq:thermo-2r}, after dropping the commuting rank-$1$ lift on $\mathbb C\ket{\phi_0(U),\phi_0(U)}$—simultaneously for every $(U,t_d)\in[U_0-\delta_U,U_0+\delta_U]\times[-t_d^*,+t_d^*]$ (containing the exact closed decimal rectangle). Applying Steps~2--4 ($L\ge 3$) and Lemmas~\ref{lem:thermo-L2}--\ref{lem:thermo-thresholds} pointwise at each $(U,t_d)$ proves Corollary~\ref{cor:thermo-rect}.
+
+\subsection*{Certified numerical tables and verification}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Stage~1 single-ring spectral certificates ($M_0=4$, 256 states, 80 symmetry blocks and 85 shifted positive-definite matrices). Arrows give the direction of rounding from the certified binary64 value. The internal 212-bit interval for $k_4$ has width at most $2\times10^{-50}$. The first panel gives the energy bounds and the second panel gives the spectral gaps and remaining inputs.}\label{tab:thermo-1r}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$U/t$ & $k_4^{\mathrm{lo}}/t\!\downarrow$ & $k_4^{\mathrm{hi}}/t\!\uparrow$ & $a_1^{\mathrm{lo}}/t\!\downarrow$ & $a_2^{\mathrm{hi}}/t\!\uparrow$ & $\Delta_0^{\mathrm{hi}}/t\!\uparrow$ \\\midrule
+$3/2$ & $-6.0690653022$ & $-6.0690653021$ & $0.4491378852$ & $0.8687335739$ & $-0.0295421966$ \\
+$2$ & $-6.8284271248$ & $-6.8284271247$ & $0.6191756607$ & $1.2012141195$ & $-0.0371372020$ \\
+$5/2$ & $-7.6147128871$ & $-7.6147128870$ & $0.7950829608$ & $1.5507507109$ & $-0.0394152108$ \\
+$3$ & $-8.4244289009$ & $-8.4244289008$ & $0.9759019521$ & $1.9154728188$ & $-0.0363310854$ \\
+$7/2$ & $-9.2546203582$ & $-9.2546203581$ & $1.1611543519$ & $2.2937672015$ & $-0.0285415023$ \\
+$4$ & $-10.1027484835$ & $-10.1027484834$ & $1.3505905268$ & $2.6841977646$ & $-0.0169832891$ \\\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$U/t$ & $g_{s1}^{\mathrm{lo}}/t\!\downarrow$ & $g_{s0}^{\mathrm{lo}}/t\!\downarrow$ & $a_{1,\mathrm{sym}}^{\mathrm{lo}}/t\!\downarrow$ & $v_0^{(4\mathrm b)}\!\uparrow$ & $\varepsilon_\phi\!\uparrow$ \\\midrule
+$3/2$ & $0.0932901959$ & $4.5690653021$ & $1.8190653021$ & $0.80310341$ & $1.52\times 10^{-49}$ \\
+$2$ & $0.1425809591$ & $4.8284271247$ & $1.8284271247$ & $1.01312180$ & $9.92\times 10^{-50}$ \\
+$5/2$ & $0.1903318717$ & $5.1147128870$ & $1.8647128870$ & $1.20016207$ & $7.44\times 10^{-50}$ \\
+$3$ & $0.2329463974$ & $5.4244289008$ & $1.9244289008$ & $1.36677407$ & $6.08\times 10^{-50}$ \\
+$7/2$ & $0.2684822982$ & $5.7546203581$ & $2.0046203581$ & $1.51505743$ & $5.27\times 10^{-50}$ \\
+$4$ & $0.2963246316$ & $6.1027484834$ & $2.1027484834$ & $1.64684107$ & $4.78\times 10^{-50}$ \\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{1.85pt}
+\caption{Stage~2 certified exact decimal-rational coupling radii $t_d^*/t=p/10^5$ and machine-emitted, outward-rounded ($\downarrow$ toward $-\infty$, $\uparrow$ toward $+\infty$) two-hole binding and gap bounds valid uniformly for all $L\ge 2$, all real $t_d\in[-t_d^*,+t_d^*]$, and the $L\to\infty$ GNS limit (Theorem~\ref{th:thermo-main}). Each row is verified at its minimal IEEE-754 binary64 ceiling $t_{d,\mathrm{cert}}\ge p/10^5$ recorded in Table~\ref{tab:thermo-endpoints}.}\label{tab:thermo-18}
+\begin{tabular}{@{}llrrrrrrrrrr@{}}\toprule
+Strip & $U/t$ & $t_d^*/t$ & $\kappa_*\!\downarrow$ & $M_{\mathrm{tot}}\!\uparrow$ & $\eta/t\!\uparrow$ & $w_{\max}/t\!\uparrow$ & $\mu_1^{\mathrm{lo}}/t\!\downarrow$ & $a_2^{\mathrm{ub}}/t\!\uparrow$ & $\Delta_{\mathrm{unif}}^{\mathrm{hi}}/t\!\uparrow$ & $\Delta_\infty^{\mathrm{hi}}/t\!\uparrow$ & $\gamma_{\mathrm{unif}}^{\mathrm{lo}}/t\!\downarrow$ \\\midrule
+P & $3/2$ & $0.00166$ & $0.2387$ & $0.4856$ & $0.00043167$ & $6.60\times 10^{-5}$ & $0.4486944140$ & $0.8691652367$ & $-0.0279598169$ & $-0.0282235913$ & $0.0787189361$ \\
+P & $2$ & $0.00208$ & $0.2782$ & $0.4243$ & $0.00074987$ & $1.28\times 10^{-4}$ & $0.6184121930$ & $1.2019639866$ & $-0.0343518913$ & $-0.0348603995$ & $0.1201816177$ \\
+P & $5/2$ & $0.00240$ & $0.2977$ & $0.3825$ & $0.00109374$ & $1.98\times 10^{-4}$ & $0.7939719815$ & $1.5518444486$ & $-0.0353079800$ & $-0.0360995145$ & $0.1602957942$ \\
+P & $3$ & $0.00264$ & $0.2973$ & $0.3509$ & $0.00141420$ & $2.69\times 10^{-4}$ & $0.9744661309$ & $1.9168870164$ & $-0.0309731150$ & $-0.0320452456$ & $0.1960695022$ \\
+P & $7/2$ & $0.00281$ & $0.2971$ & $0.3290$ & $0.00167313$ & $3.28\times 10^{-4}$ & $1.1594567305$ & $2.2954403300$ & $-0.0221650878$ & $-0.0234731312$ & $0.2259069848$ \\
+P & $4$ & $0.00295$ & $0.2969$ & $0.3167$ & $0.00189850$ & $3.78\times 10^{-4}$ & $1.3486639479$ & $2.6860962549$ & $-0.0097224543$ & $-0.0112316409$ & $0.2492573646$ \\\midrule
+S & $3/2$ & $0.00186$ & $0.3171$ & $0.3222$ & $0.00060637$ & $1.19\times 10^{-4}$ & $0.4485059482$ & $0.8693399395$ & $-0.0271968834$ & $-0.0276719570$ & $0.0784649376$ \\
+S & $2$ & $0.00242$ & $0.3165$ & $0.2845$ & $0.00097883$ & $2.02\times 10^{-4}$ & $0.6181618244$ & $1.2021929407$ & $-0.0333240881$ & $-0.0341307083$ & $0.1198381454$ \\
+S & $5/2$ & $0.00290$ & $0.3160$ & $0.2625$ & $0.00134805$ & $2.86\times 10^{-4}$ & $0.7936899124$ & $1.5520987553$ & $-0.0341381955$ & $-0.0352810697$ & $0.1599041798$ \\
+S & $3$ & $0.00331$ & $0.3156$ & $0.2495$ & $0.00168143$ & $3.63\times 10^{-4}$ & $0.9741645865$ & $1.9171542414$ & $-0.0297258786$ & $-0.0311749317$ & $0.1956541268$ \\
+S & $7/2$ & $0.00366$ & $0.3154$ & $0.2424$ & $0.00196147$ & $4.27\times 10^{-4}$ & $1.1591245216$ & $2.2957286715$ & $-0.0208146999$ & $-0.0225203718$ & $0.2254633253$ \\
+S & $4$ & $0.00396$ & $0.3353$ & $0.2424$ & $0.00218961$ & $4.77\times 10^{-4}$ & $1.3483239097$ & $2.6863873715$ & $-0.0083563542$ & $-0.0102604480$ & $0.2488127094$ \\\midrule
+B & $3/2$ & $0.00219$ & $0.3142$ & $0.2009$ & $0.00951707$ & $1.74\times 10^{-4}$ & $0.4396208179$ & $0.8694906412$ & $-0.0090588246$ & $-0.0097509948$ & $0.0834270435$ \\
+B & $2$ & $0.00322$ & $0.3538$ & $0.2007$ & $0.01406813$ & $2.72\times 10^{-4}$ & $0.6051075402$ & $1.2024022400$ & $-0.0067262011$ & $-0.0078128405$ & $0.1279695190$ \\
+B & $5/2$ & $0.00416$ & $0.3138$ & $0.1889$ & $0.01816843$ & $3.55\times 10^{-4}$ & $0.7769145404$ & $1.5522791313$ & $-0.0001330248$ & $-0.0015499496$ & $0.1714549889$ \\
+B & $3$ & $0.00399$ & $0.3154$ & $0.1323$ & $0.01701769$ & $2.60\times 10^{-4}$ & $0.9588842628$ & $1.9165305081$ & $-0.0001981641$ & $-0.0012380177$ & $0.2154087814$ \\
+B & $7/2$ & $0.00327$ & $0.3169$ & $0.0843$ & $0.01363845$ & $1.44\times 10^{-4}$ & $1.1475159071$ & $2.2943256463$ & $-0.0001311170$ & $-0.0007061681$ & $0.2545563279$ \\
+B & $4$ & $0.00202$ & $0.3184$ & $0.0424$ & $0.00825301$ & $4.63\times 10^{-5}$ & $1.3423375193$ & $2.6843707722$ & $-0.0001192180$ & $-0.0003042664$ & $0.2879790998$ \\\bottomrule
+\end{tabular}
+\par\vspace{2pt}\raggedright\footnotesize
+The strip codes P, S and B denote \texttt{paper-4bond}, \texttt{sym-2bond} and \texttt{bridge-1bond}, respectively. Column $\eta/t$ lists $\eta_{2\mathrm r}/t$ for the two-ring-certified families \texttt{paper-4bond} and \texttt{sym-2bond}, and $\eta_{\mathrm{tot}}/t$ for the single-ring-certified family \texttt{bridge-1bond}. In all three families (including \texttt{bridge-1bond}), $a_2^{\mathrm{ub}}\ge a_2^{\mathrm{hi}}+\eta_{2\mathrm r}$ (Lemma~\ref{lem:thermo-thresholds}(c)). Every numerical bound is machine-emitted directly from its binary64 certificate using exact decimal expansion rounded strictly outward ($\downarrow$ toward $-\infty$, $\uparrow$ toward $+\infty$).
+\end{table}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\caption{Stage~3 certified closed two-dimensional rectangles $[U_0-\delta_U,U_0+\delta_U]\times[-t_d^*,+t_d^*]$ with exact decimal-rational endpoints (Table~\ref{tab:thermo-endpoints}), including boundaries and both signs of $t_d$, valid uniformly for all $L\ge 2$ and $L\to\infty$ (Corollary~\ref{cor:thermo-rect}). All bound columns are rounded strictly outward ($\downarrow$ toward $-\infty$, $\uparrow$ toward $+\infty$).}\label{tab:thermo-rect}
+\begin{tabular}{lllrrrrrr}\toprule
+Family & $U/t$ interval & $t_d/t$ interval & $\alpha_g$ & $\mu_1^{\mathrm{lo}}/t\!\downarrow$ & $a_2^{\mathrm{ub}}/t\!\uparrow$ & $\Delta_{\mathrm{unif}}^{\mathrm{hi}}/t\!\uparrow$ & $\Delta_\infty^{\mathrm{hi}}/t\!\uparrow$ & $\gamma_{\mathrm{unif}}^{\mathrm{lo}}/t\!\downarrow$ \\\midrule
+\texttt{paper-4bond} & $[1.4995,1.5005]$ & $[-0.00060,+0.00060]$ & $0.61^*$       & $0.44331677$ & $0.86977631$ & $-0.01681978$ & $-0.01685725$ & $0.05625222$ \\
+\texttt{paper-4bond} & $[2.9990,3.0010]$ & $[-0.00194,+0.00194]$ & $0.61^*$       & $0.96364239$ & $1.91827824$ & $-0.00838725$ & $-0.00900655$ & $0.14007634$ \\
+\texttt{sym-2bond}   & $[2.9990,3.0010]$ & $[-0.00246,+0.00246]$ & $0.61^*$       & $0.96349811$ & $1.91840228$ & $-0.00777978$ & $-0.00859396$ & $0.13990324$ \\
+\texttt{paper-4bond} & $[1.4995,1.5005]$ & $[-0.00080,+0.00080]$ & $0.55^\dagger$ & $0.44361002$ & $0.86982283$ & $-0.01733040$ & $-0.01739722$ & $0.05067710$ \\\bottomrule
+\end{tabular}
+\par\vspace{2pt}\raggedright\footnotesize
+The tuning weights $\alpha_g$ are labeled by their nearest hundredth. The value marked $^*$ is exactly \texttt{0x1.3851eb851eb85p-1} in binary64. The value marked $^\dagger$ is exactly \texttt{0x1.199999999999ap-1}. All five energy and gap columns use the directed rounding indicated in their headings. The fourth row certifies the wider slice at its exact decimal endpoints.
+\end{table}
+
+\begin{table}[htbp]
+\centering\tiny
+\setlength{\tabcolsep}{3.0pt}
+\caption{Stage~6 exact decimal-rational endpoint containment record (all 18 rows of Table~\ref{tab:thermo-18} and all four closed rectangles of Table~\ref{tab:thermo-rect}, 26 parameters total). Each center $U_0/t\in\{3/2,2,5/2,3,7/2,4\}$ is an exact dyadic binary64 number. For every non-dyadic half-width $p/q$, exact multi-precision integer cross-multiplication (\texttt{cnc::exact::BigInt}, cross-checked with \texttt{RationalBinary64::compareMagnitude}) compares both round-to-nearest binary64 and the minimal binary64 ceiling $r_{\mathrm{cert}}$ actually passed to the prover against $p/q$, verifying $r_{\mathrm{cert}}>p/q$ and $\mathrm{nextafter}(r_{\mathrm{cert}},-\infty)<p/q$ (\texttt{PASS} on 26/26). Thirteen of the 26 nearest values lie strictly below $p/q$ and are widened by $+1\,\mathrm{ulp}$.}\label{tab:thermo-endpoints}
+\begin{tabular}{lllrlrllr}\toprule
+Target & Param & Exact $p/q$ & Nearest binary64 & Rel & Verifier $r_{\mathrm{cert}}$ & IEEE-754 bits & Rel & Step \\\midrule
+\texttt{paper-4bond} $U=3/2$ & $t_d^*$ & $166/100000$ & \texttt{0x1.b328b6d86ec18p-10} & $>$ & \texttt{0x1.b328b6d86ec18p-10} & \texttt{0x3f5b328b6d86ec18} & $>$ & $0\,\mathrm{ulp}$ \\
+\texttt{paper-4bond} $U=2$   & $t_d^*$ & $208/100000$ & \texttt{0x1.10a137f38c543p-9}  & $<$ & \texttt{0x1.10a137f38c544p-9}  & \texttt{0x3f610a137f38c544} & $>$ & $+1\,\mathrm{ulp}$ \\
+\texttt{paper-4bond} $U=5/2$ & $t_d^*$ & $240/100000$ & \texttt{0x1.3a92a30553261p-9}  & $<$ & \texttt{0x1.3a92a30553262p-9}  & \texttt{0x3f63a92a30553262} & $>$ & $+1\,\mathrm{ulp}$ \\
+\texttt{paper-4bond} $U=3$   & $t_d^*$ & $264/100000$ & \texttt{0x1.5a07b352a8438p-9}  & $<$ & \texttt{0x1.5a07b352a8439p-9}  & \texttt{0x3f65a07b352a8439} & $>$ & $+1\,\mathrm{ulp}$ \\
+\texttt{paper-4bond} $U=7/2$ & $t_d^*$ & $281/100000$ & \texttt{0x1.704ff43419e30p-9}  & $<$ & \texttt{0x1.704ff43419e31p-9}  & \texttt{0x3f6704ff43419e31} & $>$ & $+1\,\mathrm{ulp}$ \\
+\texttt{paper-4bond} $U=4$   & $t_d^*$ & $295/100000$ & \texttt{0x1.82a9930be0dedp-9}  & $<$ & \texttt{0x1.82a9930be0deep-9}  & \texttt{0x3f682a9930be0dee} & $>$ & $+1\,\mathrm{ulp}$ \\\midrule
+\texttt{sym-2bond} $U=3/2$   & $t_d^*$ & $186/100000$ & \texttt{0x1.e7967caea747ep-10} & $>$ & \texttt{0x1.e7967caea747ep-10} & \texttt{0x3f5e7967caea747e} & $>$ & $0\,\mathrm{ulp}$ \\
+\texttt{sym-2bond} $U=2$     & $t_d^*$ & $242/100000$ & \texttt{0x1.3d31b9b66f933p-9}  & $<$ & \texttt{0x1.3d31b9b66f934p-9}  & \texttt{0x3f63d31b9b66f934} & $>$ & $+1\,\mathrm{ulp}$ \\
+\texttt{sym-2bond} $U=5/2$   & $t_d^*$ & $290/100000$ & \texttt{0x1.7c1bda5119ce0p-9}  & $<$ & \texttt{0x1.7c1bda5119ce1p-9}  & \texttt{0x3f67c1bda5119ce1} & $>$ & $+1\,\mathrm{ulp}$ \\
+\texttt{sym-2bond} $U=3$     & $t_d^*$ & $331/100000$ & \texttt{0x1.b1d92b7fe08afp-9}  & $>$ & \texttt{0x1.b1d92b7fe08afp-9}  & \texttt{0x3f6b1d92b7fe08af} & $>$ & $0\,\mathrm{ulp}$ \\
+\texttt{sym-2bond} $U=7/2$   & $t_d^*$ & $366/100000$ & \texttt{0x1.dfb9389b52008p-9}  & $>$ & \texttt{0x1.dfb9389b52008p-9}  & \texttt{0x3f6dfb9389b52008} & $>$ & $0\,\mathrm{ulp}$ \\
+\texttt{sym-2bond} $U=4$     & $t_d^*$ & $396/100000$ & \texttt{0x1.0385c67dfe32ap-8}  & $<$ & \texttt{0x1.0385c67dfe32bp-8}  & \texttt{0x3f70385c67dfe32b} & $>$ & $+1\,\mathrm{ulp}$ \\\midrule
+\texttt{bridge-1bond} $U=3/2$ & $t_d^*$ & $219/100000$ & \texttt{0x1.1f0c34c1a8ac6p-9} & $>$ & \texttt{0x1.1f0c34c1a8ac6p-9} & \texttt{0x3f61f0c34c1a8ac6} & $>$ & $0\,\mathrm{ulp}$ \\
+\texttt{bridge-1bond} $U=2$   & $t_d^*$ & $322/100000$ & \texttt{0x1.a60d4562e09ffp-9} & $>$ & \texttt{0x1.a60d4562e09ffp-9} & \texttt{0x3f6a60d4562e09ff} & $>$ & $0\,\mathrm{ulp}$ \\
+\texttt{bridge-1bond} $U=5/2$ & $t_d^*$ & $416/100000$ & \texttt{0x1.10a137f38c543p-8} & $<$ & \texttt{0x1.10a137f38c544p-8} & \texttt{0x3f710a137f38c544} & $>$ & $+1\,\mathrm{ulp}$ \\
+\texttt{bridge-1bond} $U=3$   & $t_d^*$ & $399/100000$ & \texttt{0x1.057d1782d3847p-8} & $<$ & \texttt{0x1.057d1782d3848p-8} & \texttt{0x3f7057d1782d3848} & $>$ & $+1\,\mathrm{ulp}$ \\
+\texttt{bridge-1bond} $U=7/2$ & $t_d^*$ & $327/100000$ & \texttt{0x1.ac9afe1da7b0bp-9} & $<$ & \texttt{0x1.ac9afe1da7b0cp-9} & \texttt{0x3f6ac9afe1da7b0c} & $>$ & $+1\,\mathrm{ulp}$ \\
+\texttt{bridge-1bond} $U=4$   & $t_d^*$ & $202/100000$ & \texttt{0x1.08c3f3e0370cep-9} & $>$ & \texttt{0x1.08c3f3e0370cep-9} & \texttt{0x3f608c3f3e0370ce} & $>$ & $0\,\mathrm{ulp}$ \\\midrule
+Rect.~1 \texttt{paper-4bond} $U_0=3/2$ & $\delta_U$ & $5/10000$   & \texttt{0x1.0624dd2f1a9fcp-11} & $>$ & \texttt{0x1.0624dd2f1a9fcp-11} & \texttt{0x3f40624dd2f1a9fc} & $>$ & $0\,\mathrm{ulp}$ \\
+Rect.~1 \texttt{paper-4bond} $U_0=3/2$ & $t_d^*$    & $60/100000$ & \texttt{0x1.3a92a30553261p-11} & $<$ & \texttt{0x1.3a92a30553262p-11} & \texttt{0x3f43a92a30553262} & $>$ & $+1\,\mathrm{ulp}$ \\
+Rect.~2 \texttt{paper-4bond} $U_0=3$   & $\delta_U$ & $10/10000$  & \texttt{0x1.0624dd2f1a9fcp-10} & $>$ & \texttt{0x1.0624dd2f1a9fcp-10} & \texttt{0x3f50624dd2f1a9fc} & $>$ & $0\,\mathrm{ulp}$ \\
+Rect.~2 \texttt{paper-4bond} $U_0=3$   & $t_d^*$    & $194/100000$& \texttt{0x1.fc8f32378ab0dp-10} & $>$ & \texttt{0x1.fc8f32378ab0dp-10} & \texttt{0x3f5fc8f32378ab0d} & $>$ & $0\,\mathrm{ulp}$ \\
+Rect.~3 \texttt{sym-2bond} $U_0=3$     & $\delta_U$ & $10/10000$  & \texttt{0x1.0624dd2f1a9fcp-10} & $>$ & \texttt{0x1.0624dd2f1a9fcp-10} & \texttt{0x3f50624dd2f1a9fc} & $>$ & $0\,\mathrm{ulp}$ \\
+Rect.~3 \texttt{sym-2bond} $U_0=3$     & $t_d^*$    & $246/100000$& \texttt{0x1.426fe718a86d7p-9}  & $<$ & \texttt{0x1.426fe718a86d8p-9}  & \texttt{0x3f6426fe718a86d8} & $>$ & $+1\,\mathrm{ulp}$ \\
+Rect.~4 \texttt{paper-4bond} $U_0=3/2$ & $\delta_U$ & $5/10000$   & \texttt{0x1.0624dd2f1a9fcp-11} & $>$ & \texttt{0x1.0624dd2f1a9fcp-11} & \texttt{0x3f40624dd2f1a9fc} & $>$ & $0\,\mathrm{ulp}$ \\
+Rect.~4 \texttt{paper-4bond} $U_0=3/2$ & $t_d^*$    & $80/100000$ & \texttt{0x1.a36e2eb1c432dp-11} & $>$ & \texttt{0x1.a36e2eb1c432dp-11} & \texttt{0x3f4a36e2eb1c432d} & $>$ & $0\,\mathrm{ulp}$ \\\bottomrule
+\end{tabular}
+\end{table}
+
+As non-rigorous \emph{approximate diagnostics} (not part of the proof), eight physical-site $L=2$ (8-site) Lanczos runs (\texttt{solveLanczosHubbardCpu}, residuals $\le 2.6\times 10^{-13}$) lie strictly inside all corresponding certified endpoints. All 11/11 fail-closed adversarial and mathematical regression checks pass: (\texttt{ADV\,1})~negative $U/t=-1$, (\texttt{ADV\,2})~single-ring $a_1^{\mathrm{lo}}+10^{-6}$, (\texttt{ADV\,3})~singlet gap $g_{s0}^{\mathrm{lo}}+10^{-6}$, (\texttt{ADV\,4})~out-of-domain $t_d/t=0.05$, (\texttt{ADV\,5})~two-ring $\mu_1^{\mathrm{lo}}+10^{-3}$, (\texttt{ADV\,6})~tampered \texttt{.csdp1} block diagonal $-100$, (\texttt{ADV\,7}--\texttt{8})~rejection of inward-rounded positive, negative, and scientific-notation decimal strings (including $0.974466130996\to\text{``}0.9744661310\text{''}$ downward and $-0.02795981698\to\text{``}-0.0279598170\text{''}$ upward), (\texttt{ADV\,9})~rejection of verifier radii below their exact decimal rational ($208/100000$ nearest \texttt{0x1.10a137f38c543p-9}, and $\mathrm{nextafter}(r_{\mathrm{cert}},-\infty)$ across all 26 parameters of the 22 targets), (\texttt{ADV\,10})~exhaustive bitmask verification of the cyclic arc partition ($b\equiv a+m-k+r$), wrapping injection, source-commutator multiplicity~$2$, and cyclic pair-containment bound for all $3\le L\le 32$ ($20{,}305$ cases), and (\texttt{ADV\,11})~direct matrix verification of the Kato commutator minus sign~\eqref{eq:thermo-comm-sign} and 2-plane rotation identity (error $5.89\times 10^{-17}$, reversed-sign residual $5.10\times 10^{-1}$, rotation error $9.65\times 10^{-16}$).
+
+We replayed five finite Mode-2 archives with the standalone ISO~C11 checker. Each archive contains a payload constant and a separate binary64 header claim. The checker verifies the payload digest and strict positive definiteness of every exported block, then computes an outward lower endpoint $\ell$ for the encoded objective. It accepts only finite values satisfying $\mathrm{claim}\le\ell$, with equality allowed. It reports both exactly in hexadecimal. For these five archives the header claim equals $\ell$ and lies one binary64 step below the payload constant. Table~\ref{tab:thermo-archive} lists the replayed bounds. Diagonal perturbations fail in all five archives. On both single-ring archives the checker also accepts a claim one step below $\ell$ and rejects a claim one step above it, NaN, and both infinities.
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Standalone C11 replay. The last column rounds the exact verified lower endpoint toward $-\infty$ in units of $t$. Each two-ring archive uses its strip's coupling ceiling from Table~\ref{tab:thermo-endpoints}.}\label{tab:thermo-archive}
+\begin{tabular}{@{}llrrl@{}}\toprule
+System & $U/t$ & Blocks & Exact $\ell/t$ (hexadecimal) & $\ell/t\downarrow$\\\midrule
+Single ring & $3/2$ & 85 & \texttt{0x1.cbeacd4226910p-2} & 0.449137885248\\
+Single ring & $3$ & 85 & \texttt{0x1.f3a96bb0bf81fp-1} & 0.975901952100\\
+\texttt{paper-4bond} & $3/2$ & 1,072 & \texttt{0x1.cb768c683edc7p-2} & 0.448694414007\\
+\texttt{paper-4bond} & $3$ & 1,072 & \texttt{0x1.f2ed39875f981p-1} & 0.974466130995\\
+\texttt{sym-2bond} & $3$ & 1,072 & \texttt{0x1.f2c5b3609adcfp-1} & 0.974164586584\\\bottomrule
+\end{tabular}
+\end{table}
+
+The standalone check covers the matrices in these five archives. The C++ prover constructs the matrices from the lattice Hamiltonian, encloses the singlet projector, certifies the Rayleigh and Davis--Kahan bounds, checks the contraction inequalities, and rounds the bounds for every row of Tables~\ref{tab:thermo-1r}--\ref{tab:thermo-rect}. It also certifies the exact rational endpoints of Table~\ref{tab:thermo-endpoints}. The passage to all finite lengths and to the infinite-chain GNS thresholds follows from Steps~1--5 and Lemmas~\ref{lem:thermo-L2}--\ref{lem:thermo-thresholds}. The accompanying README gives commands to reproduce both computations. The complete transcripts are in \path{verification/results/thermodynamic-limit-binding.txt}.

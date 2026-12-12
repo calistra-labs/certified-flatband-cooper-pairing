@@ -1,0 +1,49 @@
+Half-strength Hubbard strip, U/t=3/2, td/t=1/2, periodic and infinite weak-limit bounds
+Proof: low-energy-charge.tex, Theorem "Parity and energy bounds"
+Witnesses: tools/quantum/flatband/ReflectedStripDual.inc
+Verifier: tools/quantum/flatband/PassivityBootstrap.cpp
+
+Build calistra-hubbard-flatband-landmark with calistra_chronicle.build and replay in this order
+  calistra-ship run --on zen5 --seconds 720 --env CNC_TIMING=1 calistra-hubbard-flatband-landmark -- --passivity-bootstrap reflected-floor
+  calistra-ship run --on zen5 --seconds 720 --env CNC_TIMING=1 calistra-hubbard-flatband-landmark -- --passivity-bootstrap momentum
+
+Selected proof lines, solver disabled for all 22 archived multipliers.
+Each tamper=1 checks rejection of both a shifted endpoint and a damaged diagonal.
+L3-CHECK uses a finite numerical state only to check identities. A positive G
+for the eight-ring energy shift is allowed at L=3. Only the second shift
+is used for the size-uniform finite-strip bound. Neither comparison is a
+lower bound on the global unmarked one-hole threshold.
+
+=== REFLECTED PATTERN FLOOR: 19 increments of 4/128 on both twins ===
+  [double m=1/19 s=  4/128] k_ring< -24714/4096 (-6.033838) | cert=1 tamper=1 F=30690/65536 (0.468292) | cum_mass=0.0143086116 (720176/50331648) ms=0+348
+  [double m=2/19 s=  8/128] k_ring< -24571/4096 (-5.998947) | cert=1 tamper=1 F=30362/65536 (0.463287) | cum_mass=0.0278097788 (1399712/50331648) ms=0+346
+  [double m=3/19 s= 12/128] k_ring< -24430/4096 (-5.964397) | cert=1 tamper=1 F=30042/65536 (0.458405) | cum_mass=0.0405073166 (2038800/50331648) ms=0+347
+  [double m=4/19 s= 16/128] k_ring< -24290/4096 (-5.930189) | cert=1 tamper=1 F=29730/65536 (0.453644) | cum_mass=0.0524050395 (2637632/50331648) ms=0+346
+  [double m=5/19 s= 20/128] k_ring< -24151/4096 (-5.896324) | cert=1 tamper=1 F=29426/65536 (0.449005) | cum_mass=0.0635067622 (3196400/50331648) ms=0+347
+  [double m=6/19 s= 24/128] k_ring< -24014/4096 (-5.862806) | cert=1 tamper=1 F=29131/65536 (0.444504) | cum_mass=0.0738167763 (3715320/50331648) ms=0+328
+  [double m=7/19 s= 28/128] k_ring< -23878/4096 (-5.829636) | cert=1 tamper=1 F=28843/65536 (0.440109) | cum_mass=0.0833384196 (4194560/50331648) ms=0+329
+  [double m=8/19 s= 32/128] k_ring< -23743/4096 (-5.796816) | cert=1 tamper=1 F=28563/65536 (0.435837) | cum_mass=0.0920755068 (4634312/50331648) ms=0+329
+  [double m=9/19 s= 36/128] k_ring< -23610/4096 (-5.764347) | cert=1 tamper=1 F=28290/65536 (0.431671) | cum_mass=0.1000313759 (5034744/50331648) ms=0+330
+  [double m=10/19 s= 40/128] k_ring< -23479/4096 (-5.732230) | cert=1 tamper=1 F=28025/65536 (0.427628) | cum_mass=0.1072098414 (5396048/50331648) ms=0+329
+  [double m=11/19 s= 44/128] k_ring< -23349/4096 (-5.700468) | cert=1 tamper=1 F=27767/65536 (0.423691) | cum_mass=0.1136142413 (5718392/50331648) ms=0+330
+  [double m=12/19 s= 48/128] k_ring< -23220/4096 (-5.669062) | cert=1 tamper=1 F=27515/65536 (0.419846) | cum_mass=0.1192474365 (6001920/50331648) ms=0+333
+  [double m=13/19 s= 52/128] k_ring< -23093/4096 (-5.638011) | cert=1 tamper=1 F=27271/65536 (0.416122) | cum_mass=0.1241132418 (6246824/50331648) ms=0+331
+  [double m=14/19 s= 56/128] k_ring< -22967/4096 (-5.607318) | cert=1 tamper=1 F=27032/65536 (0.412476) | cum_mass=0.1282140414 (6453224/50331648) ms=0+332
+  [double m=15/19 s= 60/128] k_ring< -22843/4096 (-5.576982) | cert=1 tamper=1 F=26800/65536 (0.408936) | cum_mass=0.1315531731 (6621288/50331648) ms=0+331
+  [double m=16/19 s= 64/128] k_ring< -22720/4096 (-5.547005) | cert=1 tamper=1 F=26573/65536 (0.405472) | cum_mass=0.1341330210 (6751136/50331648) ms=0+330
+  [double m=17/19 s= 68/128] k_ring< -22599/4096 (-5.517387) | cert=1 tamper=1 F=26352/65536 (0.402100) | cum_mass=0.1359564463 (6842912/50331648) ms=0+328
+  [double m=18/19 s= 72/128] k_ring< -22479/4096 (-5.488128) | cert=1 tamper=1 F=26135/65536 (0.398788) | cum_mass=0.1370253563 (6896712/50331648) ms=0+327
+  [double m=19/19 s= 76/128] k_ring< -22360/4096 (-5.459228) | cert=1 tamper=1 F=25922/65536 (0.395538) | cum_mass=0.1373416583 (6912632/50331648) ms=0+326
+  os_acct: usr=15.5 s sys=114 ms (sys_pct=0.7%) ctx_vol=5528 ctx_invol=37 majflt=0 minflt=17574 maxrss=412.8 MiB scopes_cov=100.0%
+reflected_floor numerator=6912632 denominator=100663296 per_mark>=35/512 solver_iterations=0
+calistra-ship run: native PQ-QUIC zen5-2 exit 0 in 15995.23 ms (probe=3.96 ms, staged=1/1 files, zero Python, zero SSH, zero Podman)
+=== HALF-FILLED (1,1) BOOTSTRAP + 16 RING-REPLACEMENT CONES + SPIN-FLIP + 2-BRIGHT (search=0) ===
+  [L3-CHECK p=(1,1) N=(6,6)] E0=-9.3204825624 res=1.43e-14 Tr(rho)=1.000000000000 max|stat|=5.072e-16 minEig(pass)=5.025e-08 G=0.016891 D=0.434818 L/D=0.48032207
+[shift=51179/16384] blocks=43 eq=81 total_cones=39
+  [TIGHT m_1 shift=51179] k64=12 v64=1 | cert=1 tamper=1 bound=35521/65536 = 0.5420074462890625 t slack=1.398e-07 lam=0.0286 ms=0+350 it=0
+  [TIGHT m_2 shift=51179] k64=11 v64=3 | cert=1 tamper=1 bound=70641/65536 = 1.0778961181640625 t slack=1.398e-07 lam=0.0250 ms=0+348 it=0
+  [L3-CHECK p=(1,1) N=(6,6)] E0=-9.3204825624 res=1.43e-14 Tr(rho)=1.000000000000 max|stat|=5.072e-16 minEig(pass)=5.025e-08 G=-0.037980 D=0.434818 L/D=0.48032207
+[shift=50280/16384] blocks=43 eq=81 total_cones=39
+  [TIGHT m_1 shift=50280] k64=12 v64=1 | cert=1 tamper=1 bound=35761/65536 = 0.5456695556640625 t slack=1.361e-07 lam=0.0276 ms=0+351 it=0
+  os_acct: usr=2.28 s sys=30.4 ms (sys_pct=1.3%) ctx_vol=935 ctx_invol=13 majflt=0 minflt=8762 maxrss=389.7 MiB scopes_cov=100.0%
+calistra-ship run: native PQ-QUIC zen5-1 exit 0 in 3132.40 ms (probe=3.45 ms, staged=1/1 files, zero Python, zero SSH, zero Podman)

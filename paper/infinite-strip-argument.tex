@@ -1,0 +1,242 @@
+\subsection{From local matrices to the one-hole floor}\label{sec:proof-outline}
+
+We give the proof of Theorem~\ref{th:main-binding} using the bounds
+derived in \suppsec{sec:cut-pair}{12}. Set $t=1$, write
+$t_d=\lambda u$ with $u=73/1000$ and $|\lambda|\le1$, and first
+consider a product of isolated half-filled rings. Subtract the
+isolated ground energy on each ring. Let $P_I$ project on the product
+vacuum $\phi_I$ of an interval $I$, $Q_I=1-P_I$, and
+$q_i=1-P_{\{i\}}$. At successive interval lengths a rotation in the
+plane of the old vacuum and the new local ground vector removes the
+column between $P_I$ and $Q_I$. Each generator preserves particle
+number, spin and every twin parity. Subtracting the resulting vacuum
+energy leaves an interaction which annihilates the vacuum. The same
+scalar is subtracted in every charge sector and hence cancels from
+the removal energies.
+
+\paragraph{A bond with an odd charge.}
+On two rings let $G_0$ be the sum of isolated shifted energies and
+$F=uV$ the hopping of \eqref{eq:main-seam}. Write $P=P_{\{0,1\}}$,
+$Q=1-P$ and $F'=QFQ$. The calculation certifies the form inequality
+\begin{equation}\label{eq:ordinary-main}
+ \tfrac12 G_0+\lambda F'\ \ge\
+ \tfrac{\bar\eta}{2}(q_0+q_1)+\tfrac12(W_0+W_1) .
+\end{equation}
+For a neutral ring, $W_i$ charges $\gamma$ per excitation and a
+further $\gamma$ for an excited singlet. For a nonneutral ring its
+value is $\mu$, with two exceptions. Let $p_i$ project onto a ring
+with no mark and odd total electron number. On $p_i$ the value is
+$o$ for an unmarked neighbor and $\mu+\sigma$ for a marked neighbor.
+In every unmarked bond block we also have
+\begin{equation}\label{eq:square-main}
+ \tfrac12 G_0\ \ge\
+ \tfrac{\bar\eta}{2}(q_0+q_1)+\tfrac{\sigma_i}{2}(p_0+p_1)
+       +c(\lambda F')^2 .
+\end{equation}
+Here $\sigma_i$ is the internal reserve, the same on every unmarked
+interval. The values used are
+\[
+ \begin{aligned}
+ \mu&=0.436279296875,&\gamma&=0.068359375,&o&=1.5234375,\\
+ \bar\eta&=0.009033203125,&\sigma&=0.875,&
+ \sigma_i&=0.1875,\qquad c=5.625 .
+ \end{aligned}
+\]
+The verifier checks the ordinary inequality in 1,072 blocks covering
+all $65{,}536$ states, with the vacuum eigenvalue lifted for the
+positivity test. The second check uses 61 unmarked blocks and the
+actual signed hopping columns. Reflection of the charge parity on
+one ring relates the two signs of $F$. Convex interpolation gives
+\eqref{eq:ordinary-main} throughout the interval, and quadratic
+scaling gives \eqref{eq:square-main}.
+
+\paragraph{Why a cut helps.}
+Consider an interaction which flips the charge parity at one end
+of its interval. A commutator with a generator overlapping just
+that end can erase this information. But the interaction conserves
+total charge, so it also flips the product of charge parities on
+the remaining rings. The generator commutes with that product.
+Applied to the vacuum, the new commutator therefore puts odd charge
+on both sides of the cut (Fig.~\ref{fig:cut-main}).
+
+\begin{figure}[ht]
+\centering
+\input{Figure-charge-cut.tex}
+\caption{The two uses of locality. Left, the generator overlaps the
+interaction only at the right end. The parity on the left still
+changes sign. Right, the two virtual transfers in the pair trial
+alter the total ring charges, while the same two dark orbitals on
+the center ring remain marked.}\label{fig:cut-main}
+\end{figure}
+
+On the neutral singlet complement of an unmarked interval write
+$G$ for the previously rotated sum. Decompose by the total charge
+parity on the left of the cut. After reserving the costs below,
+the even block satisfies $G_e\ge g=2\gamma$. Each side of an odd cut
+contains an odd ring, so $G_o\ge h=2(o-\sigma_i)$. The crossing hop
+has no diagonal in $G_e$. Using \eqref{eq:square-main} on that bond
+bounds its contribution to $\|G_e^{-1/2}G_{eo}\|$ by $1/\sqrt c$.
+If the other crossing terms cost at most $d_*$ in operator norm,
+eliminating the even component gives
+\begin{equation}\label{eq:main-inverse}
+ \|G^{-1}P_o\|\le
+ \frac{\sqrt{1+z^2/g}}{h-z^2},\qquad
+ z=c^{-1/2}+d_*/\sqrt g .
+\end{equation}
+Indeed the odd Schur complement is at least $h-z^2$ and the
+recovered even component has norm at most $z/\sqrt g$ times the odd
+one. The verifier checks positive denominators. This estimate uses
+the charge of a column even when its full operator has lost the
+parity designation.
+
+\paragraph{Summing the errors.}
+Write $x=1025/1024$ and weight a length of $j$ bonds by
+$(j+1)x^j$. The first rotation uses the actual vacuum response
+$X=(G_0+P)^{-1}F\phi$ and the three-ring column
+$V_{12}(X_{01}\otimes\phi_2)$. Its norm is below $0.025139375$.
+This avoids replacing two successive hops by the product of two
+worst-case operator norms. At each longer length the construction
+sums generators contained within the current interval by unitary
+conjugation. Only extensions and loss of the specified end require
+new norm estimates.
+
+For clarity, let $A$ be the weighted norm sum for interactions
+which flip one designated end and vanish if another ring is marked,
+and $B$ the sum for the rest, starting at two bonds. For a compressed
+term $T$ of the first kind on $I$ the off-diagonal form bound is
+\[
+ \pm T\le\|T\|\big(\epsilon Q_I+\epsilon^{-1}\sum_{i\in I}p_i\big).
+\]
+If the end is marked, the charge of the other rings supplies the
+odd projector. Taking $\epsilon=A/\sigma$ pays for the odd term
+from the reserve. The remaining form cost is at most $A^2/\sigma$
+per excited ring. On unmarked intervals, a length-dependent split
+uses only the terms designated at a given site. If their per-translate
+norm sums are $a_j$, its cost is at most $D^2/\sigma_i$ with
+$D=\sum_{j\ge2}\sqrt{j+1}\,a_j$.
+
+The interval calculation retains lengths through 64 and bounds all
+later lengths by three simultaneous inequalities for the weighted
+norms and rotation angles. The image of the proposed tail bound is
+strictly smaller in each coordinate. With $O^-$ the possible decrease
+of the form from the other terms and the rotation errors, it gives
+\begin{equation}\label{eq:main-payment}
+ \begin{aligned}
+ A&<0.067203077,\qquad B<0.002947023,\qquad O^-<0.003836753,\\
+ O^-+\max\{A^2/\sigma,D^2/\sigma_i\}&\le0.008998186<\bar\eta .
+ \end{aligned}
+\end{equation}
+The estimate holds for every partial sum, which closes the induction
+used to obtain \eqref{eq:main-inverse}. The first rotated remainder
+is positive after scalar subtraction. Since $o-\sigma\ge\mu$,
+summing \eqref{eq:ordinary-main} now leaves at least $\mu$ whenever
+one electron is missing. This is a bound on the whole charge sector,
+including superpositions of arbitrarily many local charge patterns.
+
+\subsection{The trial giving the upper bound}\label{sec:main-trial}
+In the rotated representation take a normalized isolated two-hole
+state $p$ in the $00$ sector of ring zero, with all other rings in
+their $11$ vacuum. Write $a_2^{\rm hi}$ for its isolated energy
+ceiling. On the two-ring $00|11$ block choose a vector $z$ with
+odd total number on each ring. The resolvent equation
+$(G_0-a_2^{\rm hi})z=Vp$ restricted to that block supplies a
+proposal. Only the following Rayleigh estimates enter the proof,
+\[
+ \|z\|^2\le N<0.019647695,\qquad
+ 2\operatorname{Re}\langle z,Vp\rangle-
+ \langle z,(G_0-a_2^{\rm hi})z\rangle\ge C_2>0.092255180 .
+\]
+Use translation and fermionic reflection to place the responses
+$z_L,z_R$ on the two incident bonds. The normalized trial is
+\begin{equation}\label{eq:arms-main}
+ \widetilde\Psi_0=
+ \frac{p-\lambda u(z_L+z_R)}
+ {\sqrt{1+2\lambda^2u^2\|z\|^2}} .
+\end{equation}
+The three vectors have different ring charge parities. A single hop
+cannot change both outer parities. The free and incident hopping
+terms therefore improve the isolated energy ceiling by at least
+$\lambda^2\,2u^2 C_2/(1+2u^2 N)$, whose coefficient exceeds
+$0.00098304985$. The sign-reversed trial fails the gain test.
+
+Several other terms vanish because the marked ring never moves.
+Every generator meeting that ring vanishes in this sector. An
+incoming term touching it flips the center charge parity, and
+processing changes only its scalar there. The diagonal therefore
+pays just those scalars on intervals containing the mark. A term
+missing the center cannot connect the two arms on a line. The
+remaining diagonal and center-to-arm costs are estimated in
+\suppsec{sec:pair-arms}{12.7}. Including the gain, the excess over
+$a_2^{\rm hi}$ is at most $0.001944896902$. Each positive error
+carries at least $\lambda^2$ and the same scaled tail bounds apply,
+so the comparison includes both signs and zero hopping.
+
+\paragraph{Passing to the interacting state.}
+Exponential summability of the rotation angles makes the rotation
+and its inverse converge on local observables. The graph-norm
+argument in \suppsec{sec:thermo-proof}{11} then extends the
+one-hole form inequality to the infinite charge sector and maps
+\eqref{eq:arms-main} to a physical, normalized two-hole vector
+$\Psi_0$ of energy at most $0.870678470743$. In a cycle, terms
+stopped on first winding have combined norm at most
+$(A+B)x^{1-L}$, which tends to zero. The one-hole lower bound and
+the trial upper bound thus survive separately in the periodic
+comparison as well. Finally,
+\[
+ 0.870678470743-2(0.436279296875)=-0.001880123007 .
+\]
+This proves Theorem~\ref{th:main-binding}.
+\hfill$\square$
+
+\subsection{How much of the trial lies below the separated holes?}
+The energy bound gives a spectral statement about a specific
+physical state. Restore $t$ and set $b_*=0.872558593750$.
+For $\Psi_y$ the translate of the inverse-rotated trial
+\eqref{eq:arms-main}, write $P_{<}=\mathbf1_{[0,b_*t)}(K_\omega)$.
+
+\begin{corollary}[Subthreshold weight at a fixed marked ring]\label{cor:marked}
+Under the hypotheses of Theorem~\ref{th:main-binding}, for every
+finitely supported complex packet with $\sum_y|f_y|^2=1$,
+\begin{equation}\label{eq:marked-weight}
+ \Big\|P_{<}\sum_y f_y\Psi_y\Big\|^2
+ \ge \frac{0.001880123007}{0.872558593750}>0.00215 .
+\end{equation}
+The full energy distribution of this packet is independent of
+the coefficients. The two-hole spectral subspace below $2m_1$
+is infinite dimensional.
+\end{corollary}
+\begin{proof}
+The three components of \eqref{eq:arms-main} have the same dark
+parities. Each rotation commutes with every twin exchange. Thus
+$\Psi_y$ has even occupation parity on both dark orbitals of ring
+$y$ and odd parity elsewhere. For $z\ne y$ some parity
+distinguishes $\Psi_y$ and $\Psi_z$ and commutes with every spectral
+projection of $K_\omega$. Their cross spectral measure vanishes.
+Translation makes the diagonal measures equal. This proves the
+packet assertion, including normalization.
+
+Positivity of $K_\omega$ gives
+$b_*t\|(1-P_{<})\Psi_0\|^2\le\langle\Psi_0,K_\omega\Psi_0\rangle
+\le0.870678470743t$. Subtraction proves \eqref{eq:marked-weight}.
+Since $b_*t\le2m_1$, the nonzero mutually orthogonal vectors
+$P_{<}\Psi_y$ all lie below the separated-hole energy.
+\end{proof}
+
+The pinned quantity is the location of the parity change. Charge
+can fluctuate around that ring. The argument neither identifies an
+isolated eigenvalue at $m_2$ nor assigns this weight to a bare
+two-electron annihilator.
+
+\subsection{Where this estimate stops}\label{sec:main-limit}
+The positive sums used in \eqref{eq:main-payment} cannot reach
+$u=3/32=0.09375$ by adjusting the reserves. Isolated-ring Rayleigh
+witnesses force $\mu+\bar\eta<0.44921875$. The uniform upper
+comparison includes zero hopping and uses
+$a_2^{\rm hi}>0.8671875$, forcing $\mu>0.43359375$. Hence
+$\bar\eta<1/64$. Even after relaxing the square test, using the
+largest admissible gap bounds and dropping the entire A form cost,
+the compulsory lower estimate through eight bonds gives
+$O^->0.0163235376>1/64$ for $u\ge3/32$
+(\suppsec{sec:cut-limit}{12.8}). This contradiction applies to
+the specified positive recurrence. The physical binding range
+beyond the certified interval remains undetermined.

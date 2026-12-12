@@ -1,0 +1,10 @@
+On five rings the odd $(10,9)$ sector contains $\binom{20}{10}\binom{20}{9}=31{,}031{,}617{,}760$ site determinants. At $U/t=1$ the two negative bounds in Table~\ref{tab:twenty} follow from separate certificates for all three energies. The odd-sector calculation uses the $D,Q,G,T_1,T_2'$ reduced-density-matrix relaxation~\cite{rdm}. For each even sector a dyadic matrix-product state obtained from density-matrix renormalization~\cite{dmrg} has the required spin populations by construction. We bound its Rayleigh quotient on the rational, real-space Hamiltonian. A CPU replay regenerates each 15,807,965,000-byte dual certificate from the model and witness variables, checks its full digest, and includes a bound on the error of the momentum-space coefficients. These steps use no optimization during replay.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{rrrrr}\toprule
+$t_d/t$ & $E(10,10)/t\ \le$ & $E(9,9)/t\ \le$ & $E(10,9)/t\ \ge$ & $\dd/t\ \le$\\\midrule
+0.15 & $-16.7122117$ & $-17.1556463$ & $-16.9295532$ & $-0.0087518$\\
+0.25 & $-16.7286623$ & $-17.1700823$ & $-16.9482325$ & $-0.0022798$\\\bottomrule
+\end{tabular}
+\caption{Twenty-site, half-filled reference cluster. Each energy is rounded outward independently. The last column uses the full-precision endpoints in the replay logs.}\label{tab:twenty}
+\end{table}

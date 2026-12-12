@@ -1,0 +1,659 @@
+{
+  "schema": "calistra.flatband.binding-and-exchange.v7",
+  "paper_title": "Pair binding survives a change of orbital sector in a repulsive Hubbard strip",
+  "energy_unit": "t",
+  "native_verifier": {
+    "target": "calistra-hubbard-flatband-landmark",
+    "owners": ["Calistra::QManyBody", "Calistra::LinAlg", "Calistra::Conic", "Calistra::Proof"],
+    "matched_sizes": "--paper-matched witnesses receipts 4",
+    "controls": "--paper-controls",
+    "local_threshold_controls": "--paper-threshold-controls",
+    "numerical_sector_sweep": "--paper-sweep RINGS PARTICLES",
+    "inputs": "Archived integer trials and dual witnesses. Earlier reference files retain their original provenance."
+  },
+  "four_ring": {
+    "sites": 16,
+    "rings": 4,
+    "boundary": "periodic, zero twist",
+    "couplings": {
+      "U_over_t": "3/2",
+      "td_over_t": "1/2"
+    },
+    "definition": "E16 + E14 - 2 E15. Energies minimize over all spin and orbital symmetry sectors.",
+    "binding_t_strict": [
+      "-0.0882060",
+      "-0.0452257"
+    ],
+    "ritz_estimate_t": "-0.05976142",
+    "odd_energy_lower_t_strict": "-13.1197",
+    "protected_odd_orbitals_in_every_ground_state": {
+      "N16": 8,
+      "N15": 8,
+      "N14": 8
+    },
+    "marked_ring_ground_weight": "0",
+    "total_ring_singlet_weight_toward_all_final_states": "Strictly greater than 1/4 for the half-filled singlet at every connected finite strip length. Spin-reflection positivity.",
+    "ground_to_ground_two_hole_removal_support": "Both legs in the complementary orbitals",
+    "all_protected_leg_two_hole_threshold_above_E14_t_lower": "0.00758",
+    "protected_one_hole_threshold_above_E15_t_lower": "0.01243",
+    "marked_ring_threshold_above_E14_t_lower": "0.09272",
+    "scope": "Finite ground-state binding weakens from 8 to 12 sites, then strengthens at 16. A strictly negative limiting binding energy is open.",
+    "reference": "verification/results/infinite-thresholds.txt",
+    "previous_reference": "verification/results/four-ring/binding.txt",
+    "witness_archive": "16-site-replay.tar.zst",
+    "dual_scheme": "Unrestricted minimum |Sz|, DQGT1T2, Q = sum of protected single-occupancy projectors; q-specific floors B_lambda - lambda*q.",
+    "duals": [
+      {
+        "name": "pos1",
+        "N": 15,
+        "lambda": "1/16",
+        "full_blake3": "ec85172dd4476bd5eab4acb225090d8d058ef695bb996e7d7a2ea515c70e6e18"
+      },
+      {
+        "name": "fieldthree",
+        "N": 14,
+        "lambda": "3/64",
+        "full_blake3": "7ef6bb0dc3dc6681b784cc7f86416a8b5d8f6eaef019c733b227c859b45d6c40"
+      },
+      {
+        "name": "even0",
+        "N": 14,
+        "lambda": "0",
+        "full_blake3": "57e904e5a7bfcbcf00ca2b205878b89dbc3a728139e38388869ca5315e9c10ee"
+      },
+      {
+        "name": "half0",
+        "N": 16,
+        "lambda": "0",
+        "full_blake3": "9f5aa272098de1cdedc7db82a44abf49e1c9cb827e43c096bc9545c3114409d3"
+      }
+    ],
+    "spectral_exclusions": [
+      {
+        "N": 15,
+        "mask": 255,
+        "rank": 1932,
+        "degree": 160,
+        "excludes_E_at_or_below_t": "-13.1197"
+      },
+      {
+        "N": 15,
+        "mask": 127,
+        "rank": 1743,
+        "degree": 160,
+        "excludes_E_at_or_below_t": "-13.100"
+      },
+      {
+        "N": 14,
+        "mask": 127,
+        "rank": 1204,
+        "degree": 112,
+        "excludes_E_at_or_below_t": "-13.410"
+      },
+      {
+        "N": 14,
+        "mask": 63,
+        "rank": 1270,
+        "degree": 112,
+        "excludes_E_at_or_below_t": "-13.380"
+      }
+    ]
+  },
+  "localized_pair_poles": {
+    "observable": "Singlet removal from the two protected orbitals in one ring; Z is weight in the lowest two-hole subspace, W is total weight.",
+    "scope": "Finite periodic 4 x L strips at U/t=1.5 and td/t=0.5. The selection rule for the full spectral measure is exact at every length in stationary exchange-invariant states.",
+    "clusters": [
+      {
+        "sites": 8,
+        "binding_t": [
+          "-0.0258096968",
+          "-0.0258096967"
+        ],
+        "ground_space_dimension": 2,
+        "gap_above_ground_space_t_lower": "0.01601212",
+        "all_time_return_probability_lower": "0.918",
+        "Z": [
+          "0.91729934",
+          "0.91754279"
+        ],
+        "Z_over_W": [
+          "0.97919989",
+          "0.97953139"
+        ],
+        "missing_charge_on_marked_ring": [
+          "1.9962682",
+          "1.9968185"
+        ],
+        "reference": "verification/results/eight-pole-bounds.txt"
+      },
+      {
+        "sites": 12,
+        "binding_t": [
+          "-0.0226654780",
+          "-0.0226654677"
+        ],
+        "ground_space_dimension": 3,
+        "gap_above_ground_space_t_lower": "0.01205251",
+        "all_time_return_probability_lower": "0.888",
+        "Z": [
+          "0.90218992",
+          "0.90447703"
+        ],
+        "Z_over_W": [
+          "0.97126416",
+          "0.97523468"
+        ],
+        "missing_charge_on_marked_ring": [
+          "1.9917358",
+          "1.9953967"
+        ],
+        "reference": "verification/results/twelve-pole-bounds.txt"
+      }
+    ],
+    "verification": "Rational Hamiltonian, strictly positive integer Gram residuals, rank-one spectral isolation and exact trial moments. All 3 x 16 or 3 x 64 parity sectors are covered.",
+    "open_question": "Whether a nonzero binding energy survives in the infinite-length limit. The protected ring-singlet ground-state residue already vanishes at sixteen sites."
+  },
+  "permutation_character": {
+    "scope": "Half filling on finite connected bipartite hopping graphs in every fixed spin-projection sector",
+    "formula": "det(P) * eta(P)^N_up, where eta(P) is +1 for preserving the sublattices and -1 for exchanging them",
+    "reference": "verification/results/permutations.txt",
+    "spin_sectors_tested": 14,
+    "physical_permutation_tests": 24
+  },
+  "independent_full_sector": {
+    "log": "verification/results/small-clusters.txt",
+    "strict_upper_bounds": [
+      {
+        "sites": 8,
+        "n": 4,
+        "u": 1.5,
+        "td": 0.5,
+        "upper": -0.0254
+      },
+      {
+        "sites": 8,
+        "n": 4,
+        "u": 0.75,
+        "td": 1,
+        "upper": -0.012858
+      },
+      {
+        "sites": 8,
+        "n": 3,
+        "u": 2,
+        "td": 1,
+        "upper": -0.022974
+      },
+      {
+        "sites": 12,
+        "n": 2,
+        "u": 1.5,
+        "td": 1,
+        "upper": -0.00463
+      }
+    ]
+  },
+  "twenty_site_binding": {
+    "sites": 20,
+    "spin_orbitals": 40,
+    "n": 10,
+    "U_over_t": 1,
+    "odd_dimension": 31031617760,
+    "physical_model_guard": "2^-32 t",
+    "replay": "calistra-hubbard-flatband-landmark --verify-20-site-archive witnesses",
+    "log": "verification/results/twenty-site.txt",
+    "witness_sha256": "verification/results/witnesses.sha256",
+    "endpoints": [
+      {
+        "t_d_over_t": "3/20",
+        "E_10_10_upper": -16.712211760329858,
+        "E_9_9_upper": -17.155646335099163,
+        "E_10_9_encoded_lower": -16.929553126246,
+        "E_10_9_physical_lower": -16.929553126478833,
+        "delta_upper": -0.008751842471347969,
+        "full_csdp1_blake3": "025ed71574d74ed32d6da42ce0631d679f9c97e7eebbce043e07cbda37c84011",
+        "full_csdp1_bytes": 15807965000,
+        "compact_dual_bytes": 272736784
+      },
+      {
+        "t_d_over_t": "1/4",
+        "E_10_10_upper": -16.72866231276157,
+        "E_9_9_upper": -17.170082387767387,
+        "E_10_9_encoded_lower": -16.948232445083697,
+        "E_10_9_physical_lower": -16.94823244531653,
+        "delta_upper": -0.0022798098958887176,
+        "full_csdp1_blake3": "e79d1358ac35973f7b035959a293ed6c4e06cbb827c46aeefb81025d1ede13e8",
+        "full_csdp1_bytes": 15807965000,
+        "compact_dual_bytes": 272736784
+      }
+    ]
+  },
+  "historical_receipt_scope": "Each historical verified flag and BLAKE3 digest concerns the encoded SDP lower bound. Combined binding and finite-twist fields here use the original trial energies. The new ground-energy replays are listed in twenty_site_binding.",
+  "historical_campaigns": {
+    "core_16q_to_36q": {
+      "checks_passed": 24,
+      "checks_failed": 0,
+      "wall_seconds": 708.51,
+      "qriv1_seal": {
+        "status": "QRIV1_OK",
+        "blake3": "268ad3b2dacd4d1ab0d8bc9831869ae1520a8b91d07d323fd185121bfff00946",
+        "ed25519_pub": "5702d093a8de075f6df7cb5340d64c6c23fb306e10b9ce128354974e729b6e57",
+        "ed25519_sig": "45e53376b5fbb5d1de062f0c361f975fda37b6e34a243bc235e93d88894bc7de992a06041a158ce4420ee72b15ab30de1c1229d3ebb534cf95a8240e0ac66d0c"
+      }
+    },
+    "twenty_site_survey": {
+      "negative_computed_ceilings": 2,
+      "parameter_sets": 4,
+      "wall_seconds": 554.2,
+      "total_wall_seconds": 616.15,
+      "unitary_err": 3.55e-15
+    },
+    "flux_endpoints": {
+      "signed_finite_differences": 8,
+      "parameter_sets": 8,
+      "wall_seconds": 398.72
+    },
+    "five_angle_grid": {
+      "energy_points": 10,
+      "wall_seconds": 576,
+      "complex_dmrg_fci_max_diff": 4.23e-8,
+      "midpoint_contrast_lower_16sites": 0.0225624903,
+      "midpoint_contrast_lower_12sites": 0.0259392201
+    },
+    "local_cluster_cuts": {
+      "k33_wall_seconds": 1348,
+      "ladder_wall_seconds": 156.67,
+      "k33_12q_gap_collapse_mha": [
+        20.77,
+        48.09
+      ],
+      "k33_36q_gain_mha": 16.17,
+      "k33_24q_combined_estimate": -0.0023693166
+    }
+  },
+  "tcb_csdp1_certificates": [
+    {
+      "id": "16q_fb4x2_n3_U2.00_td1.00",
+      "kind": "pair_binding_energy",
+      "model": "8-site four-site-ring strip",
+      "qubits": 16,
+      "dim_fci_odd": 1568,
+      "U": 2,
+      "td": 1,
+      "verified_t2p_lb": -7.23688443,
+      "bytes": 72103560,
+      "replay_ms": 47.39,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "e2ab3a1ffcf7bca81738fd9e7b5ed272f03cbc036a40fd3b08ac5f897dcc59c2",
+      "reported_combined_ceiling": -0.020824412
+    },
+    {
+      "id": "16q_fb4x2_hf_U0.75_td1.00",
+      "kind": "pair_binding_energy",
+      "model": "8-site four-site-ring strip",
+      "qubits": 16,
+      "dim_fci_odd": 3920,
+      "U": 0.75,
+      "td": 1,
+      "verified_t2p_lb": -7.4790817252,
+      "bytes": 72103560,
+      "replay_ms": 49.37,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "85cedc9794010f863ec70a9af8fac0ca63deed28737bfe44bcf27f7150952fd4",
+      "reported_combined_ceiling": -0.0002517956
+    },
+    {
+      "id": "24q_fb4x3_1p_U1.25_td0.50",
+      "kind": "pair_binding_energy",
+      "model": "12-site four-site-ring strip",
+      "qubits": 24,
+      "dim_fci_odd": 108900,
+      "U": 1.25,
+      "td": 0.5,
+      "verified_t2p_lb": -10.9897516524,
+      "bytes": 770824840,
+      "replay_ms": 586.4,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "15cb2e0f71d006e0ab1eaeea62588632a9af439637e7b18300adcd2f8c2521d4",
+      "reported_combined_ceiling": -0.0079568048
+    },
+    {
+      "id": "24q_fb4x3_n2_U1.50_td1.00",
+      "kind": "pair_binding_energy",
+      "model": "12-site four-site-ring strip",
+      "qubits": 24,
+      "dim_fci_odd": 792,
+      "U": 1.5,
+      "td": 1,
+      "verified_t2p_lb": -11.7816960271,
+      "bytes": 770809928,
+      "replay_ms": 574.93,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "15b857153cce7266a3f138c3f3b31d96ffc4a39a20907bf1a47060c70b08470d",
+      "reported_combined_ceiling": -0.003060126
+    },
+    {
+      "id": "32q_fb4x4_hf_U1.00_td0.25",
+      "kind": "pair_binding_energy",
+      "model": "16-site four-site-ring strip",
+      "qubits": 32,
+      "dim_fci_odd": 147232800,
+      "U": 1,
+      "td": 0.25,
+      "verified_t2p_lb": -13.6009774566,
+      "bytes": 4210555208,
+      "replay_ms": 3590.19,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "516b980b9cd8d73538a183337a55e4608a2802377673e6c05363566c51d3816d",
+      "reported_combined_ceiling": -0.0062304375
+    },
+    {
+      "id": "32q_fb4x4_n4_U2.00_td0.50",
+      "kind": "pair_binding_energy",
+      "model": "16-site four-site-ring strip",
+      "qubits": 32,
+      "dim_fci_odd": 1019200,
+      "U": 2,
+      "td": 0.5,
+      "verified_t2p_lb": -14.8798162836,
+      "bytes": 4210555208,
+      "replay_ms": 3494.08,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "70caa78e3efe7969cb7715350b89feae3ced4dfd80cadc6715dbca3f42a8a682",
+      "reported_combined_ceiling": -0.0055488062
+    },
+    {
+      "id": "36q_z18_U4.50_ti0.004",
+      "kind": "pair_binding_energy",
+      "model": "18-site cyclic model",
+      "qubits": 36,
+      "dim_fci_odd": 2127513960,
+      "U": 4.5,
+      "td": 0.004,
+      "verified_t2p_lb": -11.8441464577,
+      "bytes": 8459915144,
+      "replay_ms": 7186.23,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "8052ecb5bea4599c6e6bfbbcfec52ae3f41374ea2458926b9d413df80684e497",
+      "reported_combined_ceiling": -0.0069708981
+    },
+    {
+      "id": "40q_fb4x5_hf_U1.00_td0.15",
+      "kind": "pair_binding_energy",
+      "model": "20-site four-site-ring strip",
+      "qubits": 40,
+      "dim_fci_odd": 31031617760,
+      "U": 1,
+      "td": 0.15,
+      "verified_t2p_lb": -16.9289209679,
+      "bytes": 15807965000,
+      "replay_ms": 13932.4,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "16f149457fb2ec7cb618d9c85c9fd6fd7ddbeb7d8b39fcc1fcb6c4c7d9c21701",
+      "reported_combined_ceiling": -0.0100160231
+    },
+    {
+      "id": "40q_fb4x5_hf_U1.00_td0.25",
+      "kind": "pair_binding_energy",
+      "model": "20-site four-site-ring strip",
+      "qubits": 40,
+      "dim_fci_odd": 31031617760,
+      "U": 1,
+      "td": 0.25,
+      "verified_t2p_lb": -16.9472862419,
+      "bytes": 15807965000,
+      "replay_ms": 13845,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "6382b782c7f547adb7abed64780bacee24864443dab2b93cfaf9480f8d08bcf8",
+      "reported_combined_ceiling": -0.0041737321
+    },
+    {
+      "id": "24q_flux_0_hf_U1.50_td0.45",
+      "kind": "finite_twist_endpoint",
+      "model": "12-site four-site-ring strip, boundary comparison",
+      "qubits": 24,
+      "dim_fci_even": 853776,
+      "U": 1.5,
+      "td": 0.45,
+      "verified_t2p_lb": -9.2975804966,
+      "bytes": 770824840,
+      "replay_ms": 577.8,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "d226cf6a402285d25dfedc3c6852d4dac1c8c4b149a8847e377ec2aadd98b75f",
+      "reported_signed_twist_difference": -0.197154685,
+      "reported_secant_magnitude": 0.1198556763
+    },
+    {
+      "id": "24q_flux_0_hf_U2.00_td0.45",
+      "kind": "finite_twist_endpoint",
+      "model": "12-site four-site-ring strip, boundary comparison",
+      "qubits": 24,
+      "dim_fci_even": 853776,
+      "U": 2,
+      "td": 0.45,
+      "verified_t2p_lb": -8.6214305555,
+      "bytes": 770824840,
+      "replay_ms": 570,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "37f46be46705d9d58f373c98ff23b2acc28c4beb88b740a9001bc5d3a091f4d2",
+      "reported_signed_twist_difference": -0.2372551385,
+      "reported_secant_magnitude": 0.1442338287
+    },
+    {
+      "id": "24q_flux_0_1p_U1.50_td0.45",
+      "kind": "finite_twist_endpoint",
+      "model": "12-site four-site-ring strip, boundary comparison",
+      "qubits": 24,
+      "dim_fci_even": 245025,
+      "U": 1.5,
+      "td": 0.45,
+      "verified_t2p_lb": -10.5394195351,
+      "bytes": 770824840,
+      "replay_ms": 571.7,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "32842b7f4d16c3b7c7a725b1aff29fa5430c2ed072d3cb4f9692bada0b4a5be9",
+      "reported_signed_twist_difference": -0.0755427893,
+      "reported_secant_magnitude": 0.045924509
+    },
+    {
+      "id": "32q_flux_pi_hf_U1.25_td0.45",
+      "kind": "finite_twist_endpoint",
+      "model": "16-site four-site-ring strip, boundary comparison",
+      "qubits": 32,
+      "dim_fci_even": 165636900,
+      "U": 1.25,
+      "td": 0.45,
+      "verified_t2p_lb": -12.9340046203,
+      "bytes": 4210555208,
+      "replay_ms": 3516.2,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "037120558ce7ccd60e5ab28e32fd6949cb240903037fa9c2734bd508583e3943",
+      "reported_signed_twist_difference": 0.0817573353,
+      "reported_secant": 0.0662699999
+    },
+    {
+      "id": "32q_flux_pi_hf_U1.00_td0.50",
+      "kind": "finite_twist_endpoint",
+      "model": "16-site four-site-ring strip, boundary comparison",
+      "qubits": 32,
+      "dim_fci_even": 165636900,
+      "U": 1,
+      "td": 0.5,
+      "verified_t2p_lb": -13.4978568225,
+      "bytes": 4210555208,
+      "replay_ms": 3463.2,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "ab8cc35edd5226b36fa91cd0db60efe5f487148e0c51ef81cb813987eced5c1a",
+      "reported_signed_twist_difference": 0.2660875805,
+      "reported_secant": 0.2156824689
+    },
+    {
+      "id": "32q_flux_pi_hf_U1.25_td0.50",
+      "kind": "finite_twist_endpoint",
+      "model": "16-site four-site-ring strip, boundary comparison",
+      "qubits": 32,
+      "dim_fci_even": 165636900,
+      "U": 1.25,
+      "td": 0.5,
+      "verified_t2p_lb": -12.9918916216,
+      "bytes": 4210555208,
+      "replay_ms": 3485.3,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "5d03fa11a89152f8bbb7b4729f6cc64a2b22fe4aa530c289ccee77d72afc7e9d",
+      "reported_signed_twist_difference": 0.2755740802,
+      "reported_secant": 0.2233719359
+    },
+    {
+      "id": "32q_flux_pi_hf_U1.50_td0.50",
+      "kind": "finite_twist_endpoint",
+      "model": "16-site four-site-ring strip, boundary comparison",
+      "qubits": 32,
+      "dim_fci_even": 165636900,
+      "U": 1.5,
+      "td": 0.5,
+      "verified_t2p_lb": -12.5213815414,
+      "bytes": 4210555208,
+      "replay_ms": 3707.9,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "8a8e8beb8d003a82475881623f1b62cb1b2f319f8177023dea0fd65291b25b65",
+      "reported_signed_twist_difference": 0.2734759472,
+      "reported_secant": 0.2216712534
+    },
+    {
+      "id": "24q_curve_phi0.00",
+      "kind": "finite_twist_grid",
+      "model": "12-site four-site-ring strip, half filling, twist 0 pi",
+      "qubits": 24,
+      "dim_fci_even": 853776,
+      "U": 2,
+      "td": 0.45,
+      "phi_over_pi": 0,
+      "verified_t2p_lb": -8.6214305563,
+      "bytes": 770824840,
+      "replay_ms": 620.3,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "4605705760a8f445faa578229a166d6c35ccb34152313d92795a38496ff48bf4"
+    },
+    {
+      "id": "24q_curve_phi0.50",
+      "kind": "finite_twist_grid",
+      "model": "12-site four-site-ring strip, half filling, twist 0.5 pi",
+      "qubits": 24,
+      "dim_fci_even": 853776,
+      "U": 2,
+      "td": 0.45,
+      "phi_over_pi": 0.5,
+      "verified_t2p_lb": -8.7113646126,
+      "bytes": 770824840,
+      "replay_ms": 599.6,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "a17e94fb6c1c32a6ba6528a723e0dd8f4b7d0ee5eb0a136e0ef1e8dce13b8807",
+      "reported_midpoint_contrast_lower": 0.0259392201
+    },
+    {
+      "id": "32q_curve_phi0.25",
+      "kind": "finite_twist_grid",
+      "model": "16-site four-site-ring strip, half filling, twist 0.25 pi",
+      "qubits": 32,
+      "dim_fci_even": 165636900,
+      "U": 1.25,
+      "td": 0.5,
+      "phi_over_pi": 0.25,
+      "verified_t2p_lb": -13.2285088557,
+      "bytes": 4210555208,
+      "replay_ms": 3645.2,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "b96f52ac3ce5a2c690ca965ad970ea5e8bf41a1800727b87badd5cc176a7da14",
+      "reported_secant": 0.5069872911
+    },
+    {
+      "id": "32q_curve_phi0.50",
+      "kind": "finite_twist_grid",
+      "model": "16-site four-site-ring strip, half filling, twist 0.5 pi",
+      "qubits": 32,
+      "dim_fci_even": 165636900,
+      "U": 1.25,
+      "td": 0.5,
+      "phi_over_pi": 0.5,
+      "verified_t2p_lb": -13.1024680003,
+      "bytes": 4210555208,
+      "replay_ms": 3592.3,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "be67cf8383c3b639d914e0f411e5d2d00b1ebd5e4c09bf5560880d6e06b011da",
+      "reported_secant": 0.5354063,
+      "reported_midpoint_contrast_lower": 0.0225624903
+    },
+    {
+      "id": "32q_curve_phi0.75",
+      "kind": "finite_twist_grid",
+      "model": "16-site four-site-ring strip, half filling, twist 0.75 pi",
+      "qubits": 32,
+      "dim_fci_even": 165636900,
+      "U": 1.25,
+      "td": 0.5,
+      "phi_over_pi": 0.75,
+      "verified_t2p_lb": -13.0154501122,
+      "bytes": 4210555208,
+      "replay_ms": 3619.7,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "c80eac494f3aa0a6cc5546f74f4b0af9d8917c384336b252503317d10e955566",
+      "reported_secant": 0.3633522103
+    },
+    {
+      "id": "32q_curve_phi1.00",
+      "kind": "finite_twist_grid",
+      "model": "16-site four-site-ring strip, half filling, twist 1 pi",
+      "qubits": 32,
+      "dim_fci_even": 165636900,
+      "U": 1.25,
+      "td": 0.5,
+      "phi_over_pi": 1,
+      "verified_t2p_lb": -12.9918916221,
+      "bytes": 4210555208,
+      "replay_ms": 3584.9,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "438ec02680763658019200f49efa0890b6f6c46b44518873dc167778f0af8e48",
+      "reported_secant": 0.2234814111
+    },
+    {
+      "id": "24q_k33_U2.0_td0.05_T2pC6",
+      "kind": "cluster_cut_energy",
+      "model": "Two coupled K3,3 clusters",
+      "qubits": 24,
+      "dim_fci_odd": 731808,
+      "U": 2,
+      "td": 0.05,
+      "delta_pair_plain_t2p": 0.0350756296,
+      "qdi_cluster_sectors": 42,
+      "verified_t2p_lb": -9.5279277609,
+      "bytes": 770824840,
+      "replay_ms": 674.9,
+      "verified": true,
+      "tamper_1b_rejected": true,
+      "blake3": "09a138329778c9b2dd7ffe04bbb46d2653a8c696eaed9b496677a334111caee1",
+      "reported_combined_ceiling": -0.0023693166
+    }
+  ]
+}

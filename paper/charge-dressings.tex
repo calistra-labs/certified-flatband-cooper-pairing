@@ -1,0 +1,326 @@
+\section{Restricted removal energies at half-strength hopping}
+\label{sec:removal-costs}
+
+Return to $U/t=3/2$, $t_d/t=1/2$ and zero flux. As in
+Sec.~\ref{sec:lowcharge}, $H_*$ denotes the nonnegative centered
+excitation Hamiltonian in units of $t$ and $\Omega$ the neutral ground
+vector. A twin consists of two opposite sites of a ring. Its symmetric
+orbital is bright and its antisymmetric orbital dark. Label the two
+sublattices of twins $A,B$. In the unmarked sector each dark orbital
+carries a spin. An individual removal may involve matrices on these
+spins as well as the bright fermions.
+
+\begin{theorem}[Linear and fixed-range removals]\label{th:removal-cost}
+For any physical linear annihilator $c(v)$, allowing arbitrary
+complex amplitudes on both sublattices and both spins, one has
+\begin{equation}\label{eq:all-linear}
+ \langle c(v)\Omega,H_*c(v)\Omega\rangle
+ \ge 2^{-56}\|v\|_2^2\ge 2^{-56}\|c(v)\Omega\|^2 .
+\end{equation}
+This holds for periodic $L\ge12$ and in every periodic weak limit.
+
+In the unmarked sector let $X$ be a sum of charge-minus-one matrices
+on one copy, each supported within $R$ consecutive twins. Their
+intervals may overlap and their union may cover the chain.
+For the linear order reversal $\theta$ defined below, take any of
+\[
+ F=X_A,\qquad F=\theta(X)_B,\qquad F=X_A+\theta(X)_B .
+\]
+For periodic $L\ge4R+8$ and in the weak limits,
+\begin{equation}\label{eq:fixed-removal}
+ \langle F\Omega,H_*F\Omega\rangle\ge c_R\|F\Omega\|^2,
+ \qquad c_R\ge e^{-C_0 R}>0
+\end{equation}
+for some finite $C_0$ independent of length and coefficients.
+\end{theorem}
+
+The constant in \eqref{eq:all-linear} is uniform in the orbital.
+In \eqref{eq:fixed-removal} the relevant length is the support of
+each term, even for a wave packet extending over arbitrarily many rings.
+
+\subsection{Reflection and two histories of hops}
+
+We give the argument including the local inputs from the companion
+note \texttt{Reflected-removal.tex} in the public verification
+repository. Set $s=3/4$. Order the $A$ modes
+first, transform $B$ particles to holes and conjugate on $A$ by
+$(-1)^{N_A(N_A-1)/2}$. Identify the resulting vectors with matrices
+in real occupation bases. If $P=(-1)^N$ on one copy, physical bright
+annihilators act by $W\mapsto PbW$ and $W\mapsto PWb$.
+The map $\theta$ denotes the corresponding linear reversal of
+products for the right action, so that $X_A$ and $\theta(X)_B$
+give $PXW$ and $PWX$. In particular $\theta$ reverses the sign of
+an interaction commutator.
+
+Write $a_{i\sigma}=b_{i\sigma}+b_{i+1,\sigma}$ and let
+$\mathcal U$ contain these jumps and their adjoints. The kinetic
+kernel $2I+\tau+\tau^\dagger$ for the cyclic shift $\tau$ factors
+as $(I+\tau)(I+\tau^\dagger)$. Thus the matrix Hamiltonian and
+one-copy interaction are
+\[
+ \mathcal K W=VW+WV-\sum_{u\in\mathcal U}uWu^\dagger,\qquad
+ V=\sum_i V_i,\qquad
+ V_i/s=n_\uparrow n_\downarrow-n/2-1-2\mathbf S_b\cdot\mathbf S_{\rm dark}
+\]
+with the occupations and spins on twin $i$. The ground matrix $S$
+may be taken positive with $\operatorname{tr}S^2=1$. Indeed one can
+take a Hermitian ground matrix in the balanced sector, and taking its
+absolute value preserves the number blocks and interaction energy
+while decreasing or preserving the energy of each hop.
+Write $\mathcal K S=k_0 S$, $H_*=\mathcal K-k_0$ in this representation
+and $\|Y\|_S^2=\operatorname{tr}(S Y^\dagger S Y)$.
+
+A history $\alpha$ records jumps $u_j$ at times
+$0<r_1<\cdots<r_m<T$. Define its matrix by
+\[
+ K_\alpha=\left(\prod_{j=1}^m e^{-r_jV}u_j e^{r_jV}\right)e^{-TV}.
+\]
+Summing over all words, including the empty word, and integrating
+over their time simplexes gives the Duhamel identities
+\[
+ S=e^{Tk_0}\int K_\alpha S K_\alpha^\dagger\,d\alpha,\qquad
+ \iint\|e^{Tk_0}K_\alpha^\dagger YK_\beta\|_S^2\,d\alpha\,d\beta
+ =\|Y\|_S^2 .
+\]
+The second identity uses the first twice. The simplex volumes ensure
+absolute convergence at finite length. Stationarity also gives the
+cross energy for an odd field,
+\begin{equation}\label{eq:cross-cost}
+ D(X)=2\operatorname{Re}\langle PXS,H_*(PSX)\rangle
+ =\sum_{u\in\mathcal U}\|\{u,X\}\|_S^2\le2e_A(X)e_B(X),
+\end{equation}
+where $e_A,e_B$ are the energy seminorms $\|H_*^{1/2}\cdot\|$
+of the two vectors. Expand the squares, use $[u,PX]=-P\{u,X\}$
+and $[P,S]=0$, and replace $\sum_u u^\dagger S u$ by
+$VS+SV-k_0 S$. The mixed terms give precisely the hops.
+
+\subsection{A local estimate independent of the total volume}
+
+Let $\|\cdot\|_\tau$ now denote the Hilbert--Schmidt norm for the
+normalized trace on one copy. For $Y$ on $n$ consecutive twins,
+\begin{equation}\label{eq:history-local}
+ \|Y\|_S^2\ge\nu_n\|Y\|_\tau^2,\qquad
+ \nu_n=e^{-8(n+3)}8^{-6n}K^{-4n}
+\end{equation}
+with one finite constant $K\ge1$. To see this, enlarge the interval
+by one twin at either end to a box $J$ and use time $T=1$.
+Set $L_V=[V/s,\,\cdot\,]$. The on-site energies in units of $s$
+are $-1$ at zero and double bright occupation and $-2,0$ in the
+singly occupied triplet and singlet. Hence $L_V^2u=u$. In any
+open time bin, weights for the two independent exponentials
+$e^{\pm sr}$ synthesize $u$ or $L_Vu$. Three jumps and the dark
+spin identity give
+\[
+ b_{i,\bar\sigma}=-[\{L_Va_{i\sigma}^\dagger,a_{i-1,\sigma}\},
+                  a_{i,\bar\sigma}],\qquad
+ \{L_V b_\uparrow^\dagger,b_\downarrow\}
+ =-b_\uparrow^\dagger b_\downarrow-S^+_{\rm dark}.
+\]
+These identities and their adjoints generate every matrix unit
+on the middle twin.
+
+Color consecutive centers modulo three and assign three ordered
+open time windows, one per color. Let $K$ bound the $L^2$ costs of
+synthesizing the finitely many one-twin units on a triple within
+their respective windows. Choose parity-homogeneous units.
+Triples of a given color are disjoint. Sorting their records with
+the fermion permutation sign merges them without a factorial cost,
+since interleavings partition the product of the time simplexes.
+The windows order different colors. Each matrix unit on the
+interval is a product of local units up to a fixed sign in the
+occupation basis. Its weight norm is therefore at most $K^n$,
+with a single terminal factor $e^{-V_J}$.
+
+For unit vectors $v,w$ and an orthonormal basis $(e_j)$ on the
+interval, the two histories implement
+$\Lambda(Y)=\sum_j\ket{e_j}\bra v Y\ket w\bra{e_j}$ between
+the two terminal factors. Expanding the vectors in dimension $8^n$
+costs at most $8^{3n}K^{2n}$ in weight norm. Choose
+$\langle v,Yw\rangle=\|Y\|$, so $\Lambda(Y)=\|Y\|1$.
+Keep all exterior jumps and delete those meeting $J$ outside the
+prescribed records. Cauchy--Schwarz on the internal records leaves
+the squared Hilbert--Schmidt norm of
+$S_c=e^{-(\mathcal K_{\rm cut}-k_0)}S$, where the cut deletes jumps
+meeting $J$. Jensen's inequality gives $\|S_c\|_{\rm HS}^2\ge
+e^{-8(n+3)}$ since at most $n+3$ bonds were deleted, each costing
+at most four. This proves \eqref{eq:history-local} using
+$\|Y\|\ge\|Y\|_\tau$.
+
+\subsection{Separating the single bright orbital}
+
+Project in normalized trace onto the bright annihilators of both
+spins, writing $X=b(f)+Z$. Then
+\begin{equation}\label{eq:dress-gradient}
+ D(X)\ge \lambda_R\|Z\|_\tau^2,\qquad
+ \lambda_R=2\nu_{2R+2}/(2R+1)^2 .
+\end{equation}
+Use the orthonormal strings of distinct bright Majoranas times
+dark Pauli matrices. For each Majorana label $a$, taking
+$\{\gamma_{i,a},X\}$ deletes a matching Majorana from an odd
+string with coefficient of modulus two, giving zero otherwise.
+For a fixed nonidentity output string call its coefficient $z_i$.
+The index $i$ must lie within distance $R-1$ of any fixed site
+of the output. Telescoping with alternating signs from a zero
+just outside this arc gives
+\[
+ \sum_i|z_i|^2\le(2R+1)^2\sum_i |z_i+z_{i+1}|^2 .
+\]
+Each deletion label and output has at most one input. Every string
+in $Z$ has a bright factor and every deletion leaves a nonidentity
+string. Summing the left sides therefore gives at least
+$4\|Z\|_\tau^2$. Conversion to annihilation and creation divides
+the sum of squares by two. Each bond anticommutator is supported
+on at most $2R+2$ twins by graded locality, so
+\eqref{eq:history-local} proves \eqref{eq:dress-gradient}.
+The omitted identity output is exactly where an alternating
+linear orbital could escape this estimate.
+
+\subsection{A uniform bound for each fixed range}
+
+Group the strings of a range-$R$ field $Y$ by one chosen initial
+site of a supporting interval. For each group the operator norm
+is at most $8^{R/2}$ times its normalized Hilbert--Schmidt norm
+$\|\cdot\|_\tau$, also after reversal. For odd groups $Y_i$
+on intervals of length $l$ at these sites, disjoint intervals have
+zero anticommutator with the adjoint, whence
+\[
+ \Big\|\sum_iY_i\Big\|^2
+ \le\Big\|\Big\{\sum_iY_i,\sum_jY_j^\dagger\Big\}\Big\|
+ \le2(2l-1)\sum_i\|Y_i\|^2 .
+\]
+Apply this to the physical fields before reflection. The interaction
+per ring has norm at most three, the internal bright hopping at most
+four and each seam at most four. Commuting with the Hamiltonian
+costs at most $32(l+1)$ and adds at most one ring on each side.
+Since $H_*\Omega=0$, for $p=0,1,2$ both
+$\|H_*^pY_A\Omega\|$ and $\|H_*^p\theta(Y)_B\Omega\|$ are at most
+$M_{R,p}\|Y\|_\tau$, with
+\[
+ M_{R,p}=\sqrt{2(2R+4p-1)}\,8^{R/2}\prod_{j=0}^{p-1}32(R+2j+1),
+ \qquad M=\sqrt{M_{R,0}M_{R,1}} .
+\]
+In particular either energy seminorm is at most $M\|Y\|_\tau$.
+
+For one spin and a unit orbital put $B=b_A(f)\Omega$,
+$d=[V/s,b]$, $D_A=d_A(f)\Omega$ and $J=2I+\tau+\tau^\dagger$
+with $\tau$ the cyclic shift. The hopping equation is
+$H_*B=b_B(Jf)\Omega+sD_A$. Particle-hole symmetry and reality
+make the two terms orthogonal and give
+$\|H_*B\|^2=(\|Jf\|^2+s^2)/2$. For the kinetic term $T_{\rm hop}$,
+$\|[T_{\rm hop},d(f)]\|\le12$ also for a unit orbital on both legs.
+Indeed in physical sites the dressed annihilator has factor
+$1-2n_{\bar\sigma}$. Hopping of its own spin costs at most four.
+For the other spin, the currents on each matching are commuting
+normal contractions, costing at most twice the matching strength.
+There are two matchings of strength one and four of strength
+$1/2$. Consequently $\|H_*D_A\|\le12+s$ and
+$\|H_*^2 B\|\le4(4+s)+s(12+s)$. Moment Cauchy--Schwarz gives
+\[
+ \langle B,H_* B\rangle\ge
+ \frac{(s^2/2)^2}{(4+s)[4(4+s)+s(12+s)]}>2^{-11}.
+\]
+The same estimate holds on the other sublattice and adds over
+orthogonal spins.
+
+Normalize $\|X\|_\tau=1$ and put $d_0=2^{-5}$ and
+$\rho=\min\{1/2,d_0/(4M)\}$. Since
+$\|b(f)\|_\tau=\|f\|_2/\sqrt2$, for $\|Z\|_\tau\le\rho$ the two
+seminorms are at least $d_0\sqrt{1-\rho^2}-M\rho\ge d_0/2$.
+Otherwise \eqref{eq:cross-cost} and \eqref{eq:dress-gradient}
+bound each below by $\lambda_R\rho^2/(2M)$. For the reflected
+sum the squared seminorm is $e_A^2+e_B^2+D(X)$. The vector norm
+is at most $2M_{R,0}$, so one common choice in
+\eqref{eq:fixed-removal} is
+\[
+ c_R=\frac{\min\{d_0/2,\lambda_R\rho^2/(2M)\}^2}{4M_{R,0}^2}.
+\]
+The displayed constants grow or decay at most exponentially in $R$.
+Thus Rayleigh quotients $\epsilon\downarrow0$ in these classes
+require individual ranges at least $C_0^{-1}\log(1/\epsilon)$.
+
+\subsection{Independent linear fields on both sublattices}
+
+Resolve a bright field into unit momentum and spin orbitals. For
+each of them set $B_\pm=(b_A\pm b_B)\Omega/\sqrt2$ and
+$D_\pm=(d_A\pm d_B)\Omega/\sqrt2$, using the common orbital.
+The plus combination of bright fields has energy at least $2^{-11}$
+by \eqref{eq:cross-cost}. For the minus combination use order
+reversal of the interaction commutator, which sends $d$ to $-d$.
+The reflected \emph{sum} for $d$ is therefore the physical
+\emph{difference}. We need the local estimate
+\begin{equation}\label{eq:twojump}
+ \mathcal I(f)=\sum_{u\in\mathcal U}\|\{u,d(f)\}\|_S^2
+ \ \ge\ \gamma_*\|f\|_2^2,\qquad \gamma_*=3\cdot2^{-21}.
+\end{equation}
+
+For completeness, on bond $i,i+1$ a summand uses the operator
+$f_i O_i+f_{i+1}O_{i+1}$ with even endpoint matrices.
+Label up annihilation, up creation, down annihilation and down
+creation by $0,1,2,3$ in that order. Two jumps $u_1,u_2$ on
+$i-1,i$ give $\{u_2,[u_1,O_i]\}=\pm1$ and remove the other
+endpoint. The local identities give the following triples
+$(\text{bond label},u_1,u_2)$ with the sign indicated.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Spin of $d$ & First channel & Second channel & Third channel\\
+\midrule
+Up   & $-(1,2,3)$ & $+(2,1,3)$ & $-(3,1,2)$\\
+Down & $+(0,1,3)$ & $-(1,0,3)$ & $-(3,0,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+On $[0,w]$ and $[w,2w]$, $w=3/64$, synthesize an undifferentiated
+jump in each bin. For the Gram matrices $G$ of $e^{\pm sr}$ the
+interval checks give $M'G-\mathbf1\mathbf1^{\mathsf T}\succ0$
+for $M'=86$ and $600$, respectively. The four placements in
+the two histories implement the two brackets. With three incident
+bonds, each channel contributes at least
+$e^{-48w}|f_i|^2/(4\cdot86\cdot600)\ge 2^{-21}|f_i|^2$.
+Summing proves \eqref{eq:twojump}. The local identities, interval
+comparisons and sign and Gram controls are recorded in
+\texttt{verification/results/reflected-removal.txt}.
+
+It follows from \eqref{eq:cross-cost} that
+\[
+ \langle D_-,H_*D_-\rangle
+ =\tfrac12\big(e_A(d)^2+e_B(d)^2+\mathcal I(f)\big)\ge\gamma_* .
+\]
+Indeed the two squares sum to at least $\mathcal I(f)$.
+The exact hopping equation $sD_-=(H_*+j)B_-$,
+$j=2+2\cos k\in[0,4]$, now yields
+\[
+ s\gamma_*\le\|H_*^{1/2}B_-\|
+   \big(\|H_*^{3/2}D_-\|+4\|H_*^{1/2}D_-\|\big).
+\]
+This step also holds at the node $j=0$. Conjugating by
+$\exp(i\pi V/(2s))$ sends each $b$ to $i d$, so $\|D_-\|\le1$.
+The matching estimate gives $\|H_*D_-\|<13$.
+For a removal on one ring the first commutator is odd on three
+rings and the second costs a further factor at most
+$2(3\cdot3+3\cdot4+4\cdot4)=74$. The five-ring anticommutator
+estimate with the normalized Fourier coefficients gives
+$\|H_*^2 D_-\|\le\sqrt{18}\cdot74\cdot13<4810$.
+Thus the parenthesis is at most
+$\sqrt{13\cdot4810}+4\sqrt{13}<288$.
+Since $s\gamma_*/288=2^{-28}$, the energy of the minus channel
+is at least $2^{-56}$.
+
+Translation, spin and sublattice exchange give orthogonality in
+both norm and energy. Dark removals create one mark, with distinct
+marks in orthogonal reducing sectors. Single occupation and spin
+symmetry give squared norm $1/2$ per unit dark spinor, so
+Theorem~\ref{th:reflected-cost} contributes at least $35/1024$
+per squared dark coefficient. Unitary change of orbital basis
+and $\|c(v)\|\le\|v\|_2$ prove \eqref{eq:all-linear}.
+At fixed finite support both norms and energy forms pass to weak
+limits, the latter by a single commutator. The upper estimates
+extend the inequalities by continuity to the corresponding form
+closures. This completes the proof of Theorem~\ref{th:removal-cost}.
+\hfill$\square$
+
+These Rayleigh inequalities allow spectral weight below the
+displayed floors. For general dressed differences the cross energy
+changes sign. Products involving both copies and dressings of
+unbounded range also fall outside the uniform argument. In particular
+the unrestricted question $m_1>0$ at half-strength hopping is open.

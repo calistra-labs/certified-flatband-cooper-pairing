@@ -1,0 +1,15 @@
+\begin{tikzpicture}
+\begin{axis}[width=0.81\linewidth,height=1.95in,xmin=-.39,xmax=.55,ymin=-.032,ymax=.004,
+ axis lines=left,xlabel={Longitudinal momentum $q/(2\pi)$},
+ ylabel={Relative pole energy$/t$},
+ xtick={-.3333333333,0,.3333333333,.5},xticklabels={$-1/3$,$0$,$1/3$,$1/2$},
+ ytick={-.03,-.02,-.01,0},yticklabel style={/pgf/number format/fixed},
+ tick label style={font=\footnotesize},label style={font=\small},
+ legend style={draw=none,font=\footnotesize,at={(.03,.86)},anchor=north west,legend columns=2},
+ grid=major,grid style={black!9},clip=false]
+\addplot[only marks,mark=*,mark size=2.4pt,color=link] coordinates {(0,-.02580969675)(.5,-.02580969675)};
+\addlegendentry{8 sites}
+\addplot[only marks,mark=square*,mark size=2.3pt,color=orange] coordinates {(-.3333333333,-.0226654728)(0,-.0226654728)(.3333333333,-.0226654728)};
+\addlegendentry{12 sites}
+\end{axis}
+\end{tikzpicture}

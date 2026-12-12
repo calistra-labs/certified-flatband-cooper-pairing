@@ -1,0 +1,354 @@
+% !TeX program = pdflatex
+\input{paper-style.tex}
+\usepackage{pgfplots}\pgfplotsset{compat=1.17}
+\geometry{left=0.89in,right=0.89in,top=0.85in,bottom=0.85in,headheight=14pt,headsep=16pt}
+\hypersetup{
+ pdftitle={Certified two-hole binding on an infinite repulsive Hubbard strip},
+ pdfauthor={Chance Kremer},
+ pdfsubject={Interacting removal thresholds, local exchange parity and finite-size spectroscopy},
+ bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}Two-hole binding on an infinite Hubbard strip}
+\newcommand{\suppsec}[2]{\ifdefined\FullEdition\hyperref[#1]{Supplement, Sec.~#2}\else Supplement, Sec.~#2\fi}
+\newcommand{\suppth}[2]{\ifdefined\FullEdition\hyperref[#1]{Supplement, Theorem~#2}\else Supplement, Theorem~#2\fi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Certified two-hole binding on an infinite\\[3pt] repulsive Hubbard strip\par}
+\vspace{7pt}
+{\large Chance Kremer\par}
+\vspace{2pt}
+{\small Calistra Labs \quad (\href{mailto:contact@calistra.org}{\texttt{contact@calistra.org}})\par}
+\vspace{2pt}
+{\small 12 December 2026\par}
+\end{center}
+
+\begin{abstract}
+At $U/t=3/2$ we prove strict two-hole binding on an infinite chain of
+four-site Hubbard rings for $|t_d|/t\le 73/1000$. Removing the second
+electron costs at least $0.001880123007t$ less than removing the first.
+The same bound holds for the limit superior of the binding
+differences on periodic strips. We track the charge parity across cuts in overlapping
+intervals, bound all lengths beyond 64 bonds by summable estimates
+and allow virtual hopping on either side of a localized pair.
+Interval certificates control the local matrices. The resulting
+dressed trial has positive spectral weight below the energy of two
+separated holes. Local orbital parities distinguish its translates.
+At the larger hopping $t_d/t=1/2$, periodic strips of eight, twelve
+and sixteen sites all bind. Over 97\% of the spectral weight
+of a local singlet removal lies in the two-hole ground manifold on
+the shorter strips. On sixteen sites that fraction is exactly zero. At this larger hopping we
+prove positive energy bounds for specified removals. Infinite-strip
+binding there remains open.
+\end{abstract}
+
+\section{Two holes in a repulsive system}\label{sec:intro}
+A square of four sites can bind two holes in the presence of a
+repulsive on-site interaction~\cite{white,checker}. On a chain of
+such squares the holes can also lower their energy by moving apart.
+The energy of a localized pair therefore answers only half of the
+binding question. One must bound from below the energy of a single
+hole allowed to rearrange the entire interacting background.
+
+We compare these two costs on a strip of fixed circumference. The
+main result gives a strict inequality between the charged spectral
+thresholds in the infinite system. Its proof uses a local distinction
+between an odd number of electrons on a ring and an odd occupation
+of one of its orbitals. A hop changes the former and preserves the
+latter. The two parities play different roles in the energy estimate
+and in determining which states a local probe can reach.
+
+There is a separate reason to work directly at infinite length.
+Even in the ordinary one-dimensional Hubbard chain, finite-size
+binding can first increase with size and then vanish in the
+thermodynamic limit~\cite{fye}. On our strip at half-strength
+hopping a change of orbital sector occurs between three and four
+rings. The measured line of a particular pair operator can disappear
+while the energy advantage of pairing grows.
+
+\section{The strip and the two removal thresholds}\label{sec:model}
+Let $G=(A\cup B,E)$ be a bipartite graph with real hopping and one
+spinful orbital per site. Count each edge once and write
+\begin{equation}\label{eq:H}
+ H=-\sum_{\{i,j\}\in E,\sigma}t_{ij}
+ (c^\dagger_{i\sigma}c_{j\sigma}+c^\dagger_{j\sigma}c_{i\sigma})
+ +U\sum_i n_{i\uparrow}n_{i\downarrow},\qquad
+ K=H-\tfrac{U}{2}\widehat N ,
+\end{equation}
+where $U>0$. On the strip, a site is $(x,y)$ with $x$ modulo four
+and $y$ the ring index. Within a ring $x$ connects to $x+1$ with
+hopping $t>0$. Across a seam it connects to $x\pm1$ on the next
+ring with hopping $t_d$. For a cycle of $L=2$ rings the two rings
+share a single seam. The parity of $x$ specifies the sublattice.
+We use zero magnetic flux unless a twist is explicitly indicated.
+
+\subsection{Two orbitals which cannot hop}
+Opposite sites on each ring have identical neighbors and amplitudes.
+We call such a pair of sites \emph{twins}. Suppress the spin index
+and write the two antisymmetric orbitals and their symmetric partners as
+\[
+ a_y=(c_{0y}-c_{2y})/\sqrt2,\qquad b_y=(c_{1y}-c_{3y})/\sqrt2,
+ \qquad b_{A,y}=(c_{0y}+c_{2y})/\sqrt2,\quad
+ b_{B,y}=(c_{1y}+c_{3y})/\sqrt2 .
+\]
+The antisymmetric orbitals are dark to the hopping. The eight physical
+edges across a seam reduce to two bright hopping terms per spin,
+\begin{equation}\label{eq:main-seam}
+ t_d V_{y,y+1}=-2t_d\sum_\sigma
+ \big(b^\dagger_{A,y,\sigma} b_{B,y+1,\sigma}
+     +b^\dagger_{B,y,\sigma} b_{A,y+1,\sigma}+\mathrm{h.c.}\big).
+\end{equation}
+This is the geometry called \texttt{paper-4bond} in the verifier.
+The bright bands have energies $\pm(2t+4t_d\cos k)$ on the line.
+For every dark orbital $d$, the twin interchange is $(-1)^{n_d}$
+and commutes with the interacting Hamiltonian. Odd occupation means
+exactly one electron. A \emph{mark} denotes a change from odd to
+even occupation. We label the two parity bits of a ring by $11$
+when unmarked and $00$ when both orbitals are marked.
+
+\begin{figure}[ht]
+\centering
+\input{Figure-flatband-mechanism.tex}
+\caption{Opposite amplitudes cancel at every neighbor of a twin.
+The interaction preserves the two exchange parities independently
+even when the bright bands touch the dark orbitals.}\label{fig:twins}
+\end{figure}
+
+\subsection{Energy conventions}
+For $M=4L$ let $E_N(L)$ be the lowest eigenvalue of $H$ at particle
+number $N$, with no orbital-sector restriction. The centered cost of
+removing $h$ electrons and the periodic binding difference are
+\begin{align}
+ a_h(L)&=E_{M-h}(L)-E_M(L)+hU/2,\label{eq:main-cost}\\
+ \dd(L)&=a_2(L)-2a_1(L)=E_{M-2}(L)+E_M(L)-2E_{M-1}(L).
+ \label{eq:main-binding}
+\end{align}
+The chemical potential cancels. Negative $\dd$ favors placing both
+holes on one strip over placing one hole on each of two independent
+copies. On this bipartite graph the half-filled state minimizes $K$
+over all charges by spin reflection. Charge rotation also identifies
+$a_2(L)$ with the lowest neutral excitation of charge pseudospin
+at least one (\suppsec{sec:thermothreshold}{9}).
+
+For the line take a local weak limit $\omega$ of the neutral periodic
+ground states. In its ground-state representation the excitation
+Hamiltonian $K_\omega$ is nonnegative and $K_\omega\Omega=0$.
+Let $\mathcal H_h$ be the closed span of $A\Omega$ for local
+operators $A$ which lower particle number by $h$. Define
+\[
+ \Sigma_h=\operatorname{spec}(K_\omega|_{\mathcal H_h}),\qquad
+ m_h=\inf\Sigma_h .
+\]
+The sectors contain dressings of arbitrary extent. No assumption that
+a particular orbital reaches $m_1$ enters the definition.
+
+Two widely separated copies of a one-hole excitation give
+$2m_1\in\Sigma_2$. In brief, take an energy window of width
+$2\varepsilon$ about $m_1$ and a charge-minus-one operator $A$
+with transfer in this window and $A\Omega\ne0$. Smooth time averaging
+of a local operator gives such a quasi-local $A$. The product
+$A\tau_y(A)$ has transfer in the sum of the windows. For
+$B=A^\dagger A$, graded locality and the translation mean ergodic
+theorem give
+\[
+ \lim_{n\to\infty}\frac1n\sum_{y=1}^n
+ \|A\tau_y(A)\Omega\|^2
+ =\|P_{\rm inv} B\Omega\|^2\ge\omega(B)^2>0 ,
+\]
+where $P_{\rm inv}$ projects onto translation-invariant vectors.
+Taking $\varepsilon$ to zero proves the assertion. The proof in
+\suppsec{sec:thermothreshold}{9} uses only translation invariance,
+locality and charge conservation at this step. The issue is whether
+any two-hole spectral weight lies strictly below this energy.
+
+\section{Strict binding at infinite length}\label{sec:main-infinite}
+\begin{theorem}[Two holes on the infinite strip]\label{th:main-binding}
+For the strip \eqref{eq:main-seam} at $U/t=3/2$ and
+$|t_d|/t\le 73/1000=0.073$, the interacting thresholds satisfy
+\begin{equation}\label{eq:main-masses}
+ \frac{m_1}{t}\ge 0.436279296875,\qquad
+ \frac{m_2}{t}\le 0.870678470743 .
+\end{equation}
+In particular, with $\delta_*=0.001880123007$,
+\begin{equation}\label{eq:main-gain}
+ 2m_1-m_2\ge\delta_*t,\qquad
+ \limsup_{L\to\infty}\frac{\dd(L)}{t}\le-\delta_* .
+\end{equation}
+\end{theorem}
+
+The first inequality says that the incremental cost $m_2-m_1$
+is below $m_1$ by a fixed amount. The second implies the same
+periodic comparison with any smaller positive margin for all
+sufficiently large $L$, including both even and odd lengths.
+The two assertions are proved separately. Local convergence of
+ground states alone supplies no lower bound on the limiting cost
+of the best delocalized one-hole trial.
+
+\begin{table}[ht]
+\centering\small
+\caption{Certified domains at $U/t=3/2$ on the same strip. For each
+entry the entire closed interval in $|t_d|/t$ is covered. The last
+three rows compare the infinite-volume thresholds. The bounds need
+not improve monotonically when the interval widens.}\label{tab:main-radii}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Estimate & Lengths & Endpoint & Ceiling on $(m_2-2m_1)/t$\\
+\midrule
+Uniform rotation & All $L\ge2$ and infinite & $0.00166$ & $-0.0282235913$\\
+End charge & Infinite & $37/2000$ & $-0.001752959169$\\
+Vacuum response & Infinite & $3/80$ & $-0.004304001888$\\
+Charge at a cut & Infinite & $73/1000$ & $-0.001880123007$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The endpoint for the infinite-strip comparison increases by a
+factor $0.073/0.00166=3650/83\simeq43.98$, about $44$-fold.
+The guarantee for \emph{every} periodic length remains at
+$0.00166$. The uniform calculation covers 18 choices of geometry
+and interaction and four closed parameter rectangles
+(\suppsec{sec:thermo-proof}{11}). Each endpoint is a sufficient
+condition for binding. None is a measured phase boundary.
+
+\input{infinite-strip-argument.tex}
+
+\section{Which orbitals can a pair probe see?}\label{sec:locking}
+
+The preceding trial uses a dressed state constructed from a marked
+ring. To analyze a physical removal experiment we first identify
+the exact parities of the half-filled state. For the next two
+theorems let $G$ in \eqref{eq:H} be any finite connected bipartite
+graph with real hopping and uniform $U>0$. Its sublattices can
+have different sizes. Choose a family of disjoint pairs of twins.
+Let $\D$ be the span, including spin, of the specified antisymmetric
+orbitals and $\B$ its orthogonal complement. The definition of
+$\D$ is unchanged by a degeneracy with other zero-energy orbitals.
+\begin{theorem}[Site-permutation character at half filling]\label{th:char}
+Fix $N_\uparrow=k$ and $N_\downarrow=|G|-k$. Let $P$ preserve the hopping matrix and let $\eta(P)=+1$ if it preserves the two sublattices and $-1$ if it exchanges them. The unique lowest state in this spin sector transforms by
+\[
+ \chi_k(P)=(\det P)\,\eta(P)^k .
+\]
+Here the physical particle vacuum is invariant. For every twin pair, $n_d\ket{\Psi}=\ket{\Psi}$ with $n_d=n_{d\uparrow}+n_{d\downarrow}$.
+\end{theorem}
+\begin{proof}
+Introduce down-hole creators $h_i^\dagger=\epsilon_i c_{i\downarrow}$ with $\epsilon_A=1$, $\epsilon_B=-1$. The new vacuum has every down-spin orbital filled. Up particles and down holes have the same real hopping and their interaction is attractive, up to the sector constant $Uk$. Both species now number $k$. In identical real determinant bases, Lieb's spin-reflection positivity gives a unique lowest state whose coefficient matrix $W$ is positive definite~\cite{lieb,boretsky}. In particular $\operatorname{tr} W>0$.
+
+Connectedness makes $\epsilon_{P i}/\epsilon_i=\eta(P)$ independent of $i$. The up determinants transform by the real orthogonal matrix $R=\wedge^k P$, the hole determinants by $\eta(P)^kR$, and the filled-down vacuum by $\det P$. Uniqueness gives $\chi_k(P) W=(\det P)\,\eta(P)^k R W R^{\mathsf T}$. Taking traces proves the formula. A twin transposition preserves the sublattices and has determinant $-1$. In the symmetric and antisymmetric orbital basis it acts by $(-1)^{n_d}$, whose odd sector has $n_d=1$.
+\end{proof}
+
+On a four-site ring a quarter-turn gives $\chi_k=-(-1)^k$, including the familiar odd half-filled singlet~\cite{fragile}. A uniform Zeeman field shifts energies by a constant within each spin sector. All sectors share the same twin character, so the occupation constraint survives at field-driven crossings and in superpositions of degenerate ground states.
+
+In an ordered orthonormal spin-orbital basis, define $\Gamma_{pq,rs}=\ex{c_p^\dagger c_q^\dagger c_s c_r}$ for $p<q$ and $r<s$. This convention gives $\operatorname{tr}\Gamma=\binom{N}{2}$. Yang condensation requires an eigenvalue growing proportionally to system size at fixed density~\cite{yang}.
+
+\begin{theorem}[Exclusion of protected orbitals]\label{th:rdm}
+For each half-filled spin-sector minimum and for every absolute ground state at half filling, $\wedge^2\B$ reduces $\Gamma$. The spectrum of $\Gamma$ on its orthogonal complement lies in $[0,1]$. Consequently any pair eigenvector with eigenvalue greater than one has both particles in $\B$.
+\end{theorem}
+\begin{proof}
+$\Gamma$ is the Gram matrix of the states obtained by removing two fermions. Each protected orbital starts with occupation one. Removing a particle from it produces a hole labelled by that orbital. States with different sets of holes are orthogonal. A pair acting on the same protected spatial orbital gives zero. For two distinct protected orbitals $i,j$, the four spin choices give a positive block with trace $\ex{n_i n_j}=1$.
+
+For one protected hole $i$, any normalized pair annihilator has the form $\sum_{\sigma}b(f_\sigma)d_{i\sigma}$, with $f_\sigma\in\B$ and $\sum_\sigma\|f_\sigma\|^2=1$. The fermionic annihilator has operator norm $\|b(f)\|=\|f\|$. The triangle and Cauchy--Schwarz inequalities bound the norm of the pair-removed state by
+\[
+ \sum_\sigma\|f_\sigma\|\,\|d_{i\sigma}\Psi\|
+ \leq \bigl(\textstyle\sum_\sigma\|d_{i\sigma}\Psi\|^2\bigr)^{1/2}
+ =\ex{n_i}^{1/2}=1 .
+\]
+The zero-hole block is precisely $\wedge^2\B$. This proves the bound in every other block.
+\end{proof}
+
+Away from half filling, a state's density matrix may still be invariant under the twin exchanges. In that case every pair eigenvector with eigenvalue above one lies in the span of complementary-orbital pairs and doubly occupied protected orbitals. Pairs with a single protected leg, or one leg on each of two different protected orbitals, obey the unit bound at every filling and temperature in such states. The Supplement proves this statement and gives an exact example in the allowed subspace using Yang's $\eta$-pairing states~\cite{etayang}.
+
+\subsection{A local singlet on the strip}\label{sec:ring-probe}
+Return to the strip of Sec.~\ref{sec:model}.
+In the unique half-filled ground state the two electrons in these orbitals form local spin degrees of freedom. For the normalized singlet annihilator $\Delta_y=(b_{y\downarrow}a_{y\uparrow}-b_{y\uparrow}a_{y\downarrow})/\sqrt2$ the theorem gives
+\begin{equation}
+ \ex{\Delta_y^\dagger\Delta_z}=
+ \begin{cases}\frac14-\ex{\mathbf S_{a_y}\cdot\mathbf S_{b_y}},&y=z,\\
+ 0,&y\ne z .
+ \end{cases} \label{eq:singlet}
+\end{equation}
+The diagonal is a local singlet probability. It is strictly larger than $1/4$ in the half-filled ground state of each finite strip, as shown in the Supplement using the transverse spin sign~\cite{lieb,shen}. For any length, the selection rule persists in time. Each twin interchange commutes with $H$, changes the sign of $\Delta_y$ on its ring and preserves $\Delta_z$ on other rings. Hence $\langle\Delta_y^\dagger(s)\Delta_z(0)\rangle=0$ for $y\ne z$ at every time $s$ in any stationary, parity-invariant state. For $\Delta_q=L^{-1/2}\sum_y e^{-iqy}\Delta_y$, the removal spectral measure therefore satisfies
+\begin{equation}
+ A_-(q,\omega)=L^{-1}\sum_y A_{-,y}(\omega)
+ \label{eq:spectral}
+\end{equation}
+at every allowed $q$ and every filling. This specifies an entire frequency-dependent response. Whether the lowest two-hole state actually appears in it requires a nonzero matrix element, which we determine separately for each size.
+
+\section{Binding on finite periodic strips}\label{sec:finite}
+Let $E(a,b)$ be the ground energy with $a$ up and $b$ down particles. Write
+\[
+ \dd=E(n,n)+E(n-1,n-1)-2E(n,n-1).
+\]
+At half filling $2n=4L$. A negative $\dd$ means that two identical isolated clusters have lower energy with both holes on one cluster. Each sector used here has minimum $|S_z|$ at its total particle number and thus captures the absolute ground energy at that number by spin rotation symmetry.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{rrrrrl}\toprule
+Sites & $n$ & $U/t$ & $t_d/t$ & Upper bound on $\dd/t$ & Reference state\\\midrule
+8 & 4 & 1.50 & 0.50 & $-0.0254$ & half filled\\
+8 & 4 & 0.75 & 1.00 & $-0.012858$ & half filled\\
+8 & 3 & 2.00 & 1.00 & $-0.022974$ & six particles\\
+12 & 2 & 1.50 & 1.00 & $-0.004630$ & four particles\\\bottomrule
+\end{tabular}
+\caption{Full-sector binding bounds on the rational site Hamiltonian. Each displayed endpoint is rounded upward. The last two rows concern doped reference states. At equal hopping these particular sizes realize complete bipartite graphs.}\label{tab:small}
+\end{table}
+
+For Table~\ref{tab:small} integer trial vectors give exact Rayleigh upper bounds in the even sectors. In the odd sector an integer Gram factor and a strictly diagonally dominant rational residual prove a lower bound for the full Hamiltonian. Floating-point eigensolvers only propose the witness. At the first point the independently calculated lowest vector in the $(4,4)$ sector also satisfies all four signed exchange relations with maximum residual $6.6\times10^{-15}$. Theorem~\ref{th:char} supplies the exact statement.
+
+The anisotropic example extends beyond a single point. Writing $u=U/t$, $v=t_d/t$, the variational principle and the one-body inter-ring spectrum give
+\begin{equation}
+ \dd(u,v)/t\le -0.0258096967 +7|u-1.5|+32|v-0.5|.
+ \label{eq:open}
+\end{equation}
+Its strictly negative interior provides an open set of finite clusters exhibiting pair binding and the selection rule simultaneously. The Supplement gives the operator bounds and the integer replay procedure.
+
+\input{bound-pair-results.tex}
+
+\input{four-ring-results.tex}
+
+\section{Binding on twenty sites at two other couplings}
+\input{twenty-site-results.tex}
+
+\input{half-strength-and-discussion.tex}
+
+\begingroup
+\small
+\begin{thebibliography}{20}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{lieb} E. H. Lieb, Two theorems on the Hubbard model, \href{https://doi.org/10.1103/PhysRevLett.62.1201}{Phys. Rev. Lett. \textbf{62}, 1201 (1989)}.
+\bibitem{shen} S.-Q. Shen, Applications of reflection positivity in strongly correlated electron systems, \href{https://doi.org/10.1103/PhysRevB.54.4397}{Phys. Rev. B \textbf{54}, 4397 (1996)}.
+\bibitem{boretsky} J. Z. Boretsky, J. R. Cohn and J. K. Freericks, Spin and pseudospin towers of the Hubbard model on a bipartite lattice, \href{https://arxiv.org/abs/1712.02694}{arXiv:1712.02694}.
+\bibitem{yang} C. N. Yang, Concept of off-diagonal long-range order and the quantum phases of liquid He and of superconductors, \href{https://doi.org/10.1103/RevModPhys.34.694}{Rev. Mod. Phys. \textbf{34}, 694 (1962)}.
+\bibitem{etayang} C. N. Yang, $\eta$ pairing and off-diagonal long-range order in a Hubbard model, \href{https://doi.org/10.1103/PhysRevLett.63.2144}{Phys. Rev. Lett. \textbf{63}, 2144 (1989)}.
+\bibitem{white} S. R. White, S. Chakravarty, M. P. Gelfand and S. A. Kivelson, Pair binding in small Hubbard-model molecules, \href{https://doi.org/10.1103/PhysRevB.45.5062}{Phys. Rev. B \textbf{45}, 5062 (1992)}.
+\bibitem{ab2} R. R. Montenegro-Filho and M. D. Coutinho-Filho, Doped $AB_2$ Hubbard chain, \href{https://doi.org/10.1103/PhysRevB.74.125117}{Phys. Rev. B \textbf{74}, 125117 (2006)}.
+\bibitem{janani} C. Janani, J. Merino, I. P. McCulloch and B. J. Powell, Low-energy effective theories of the two-thirds filled Hubbard model on the triangular necklace lattice, \href{https://doi.org/10.1103/PhysRevB.90.035120}{Phys. Rev. B \textbf{90}, 035120 (2014)}.
+\bibitem{tov} M. Tovmasyan, S. Peotta, L. Liang, P. T\"orm\"a and S. D. Huber, Preformed pairs in flat Bloch bands, \href{https://doi.org/10.1103/PhysRevB.98.134513}{Phys. Rev. B \textbf{98}, 134513 (2018)}.
+\bibitem{cini} G. Stefanucci and M. Cini, Antiferromagnetism in the exact ground state of the half-filled Hubbard model on the complete bipartite graph, \href{https://arxiv.org/abs/cond-mat/0202216}{arXiv:cond-mat/0202216 (2002)}.
+\bibitem{werner} P. Werner and S. A. A. Ghorashi, Hidden Kondo lattice physics in single-orbital Hubbard models, \href{https://doi.org/10.1103/PhysRevB.111.045138}{Phys. Rev. B \textbf{111}, 045138 (2025)}.
+\bibitem{fragile} H. Yao and S. A. Kivelson, Fragile Mott insulators, \href{https://doi.org/10.1103/PhysRevLett.105.166402}{Phys. Rev. Lett. \textbf{105}, 166402 (2010)}.
+\bibitem{rdm} Z. Zhao, B. J. Braams, M. Fukuda, M. L. Overton and J. K. Percus, The reduced density matrix method for electronic structure calculations and the role of three-index representability conditions, \href{https://doi.org/10.1063/1.1636721}{J. Chem. Phys. \textbf{120}, 2095 (2004)}.
+\bibitem{dmrg} S. R. White, Density matrix formulation for quantum renormalization groups, \href{https://doi.org/10.1103/PhysRevLett.69.2863}{Phys. Rev. Lett. \textbf{69}, 2863 (1992)}.
+\bibitem{checker} H. Yao, W.-F. Tsai and S. A. Kivelson, Myriad phases of the checkerboard Hubbard model, \href{https://doi.org/10.1103/PhysRevB.76.161104}{Phys. Rev. B \textbf{76}, 161104(R) (2007)}.
+\bibitem{fye} R. M. Fye, M. J. Martins and R. T. Scalettar, Binding of holes in one-dimensional Hubbard chains, \href{https://doi.org/10.1103/PhysRevB.42.6809}{Phys. Rev. B \textbf{42}, 6809(R) (1990)}.
+\bibitem{checkerladder} G. Karakonstantakis, E. Berg, S. R. White and S. A. Kivelson, Enhanced pairing in the checkerboard Hubbard ladder, \href{https://doi.org/10.1103/PhysRevB.83.054508}{Phys. Rev. B \textbf{83}, 054508 (2011)}.
+\bibitem{yarotsky} D. A. Yarotsky, Quasi-particles in weak perturbations of non-interacting quantum lattice systems, \href{https://arxiv.org/abs/math-ph/0411042}{arXiv:math-ph/0411042 (2004)}.
+\bibitem{NSY2018} B. Nachtergaele, R. Sims and A. Young, Lieb--Robinson bounds, the spectral flow, and stability of the spectral gap for lattice fermion systems, in \emph{Mathematical Problems in Quantum Physics}, Contemp.\ Math.\ \textbf{717}, Amer.\ Math.\ Soc., Providence, RI (2018), pp.~93--115, \href{https://arxiv.org/abs/1705.08553}{arXiv:1705.08553}; see also Quasi-locality bounds for quantum lattice systems.\ I.\ Lieb--Robinson bounds, quasi-local maps, and spectral flow automorphisms, J.\ Math.\ Phys.\ \textbf{60}, 061101 (2019).
+\bibitem{RS2} M. Reed and B. Simon, \emph{Methods of Modern Mathematical Physics.\ II:\ Fourier Analysis, Self-Adjointness}, Academic Press (1975), Theorem~X.39.
+\end{thebibliography}
+\endgroup
+\ifdefined\FullEdition
+  \clearpage
+  \newgeometry{left=0.84in,right=0.84in,top=0.77in,bottom=0.77in,headheight=14pt,headsep=15pt}
+  \setcounter{section}{0}
+  \setcounter{equation}{0}
+  \setcounter{theorem}{0}
+  \setcounter{figure}{0}
+  \setcounter{table}{0}
+  \renewcommand{\theHsection}{supp.\arabic{section}}
+  \renewcommand{\theHequation}{supp.\arabic{equation}}
+  \renewcommand{\theHtable}{supp.\arabic{table}}
+  \renewcommand{\theHfigure}{supp.\arabic{figure}}
+  \providecommand{\theHtheorem}{}
+  \renewcommand{\theHtheorem}{supp.\arabic{theorem}}
+  \renewcommand{\thepage}{S\arabic{page}}
+  \setcounter{page}{1}
+  \input{Supplement.tex}
+\fi
+\end{document}

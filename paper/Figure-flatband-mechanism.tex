@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.8pt,font=\small]
+\foreach \xshift/\label/\col in {0/a_y/link,4.5/b_y/orange}{
+ \begin{scope}[shift={(\xshift,0)}]
+ \coordinate (s0) at (0,.78); \coordinate (s1) at (.83,0);
+ \coordinate (s2) at (0,-.78); \coordinate (s3) at (-.83,0);
+ \draw[muted] (s0)--(s1)--(s2)--(s3)--cycle;
+ \foreach \i in {0,1,2,3}{\fill[white,draw=muted] (s\i) circle (.115);}
+ \ifdim\xshift pt=0pt
+  \node[draw=\col,fill=\col,text=white,circle,inner sep=1pt] at (s0) {$+$};
+  \node[draw=\col,fill=\col,text=white,circle,inner sep=1pt] at (s2) {$-$};
+ \else
+  \node[draw=\col,fill=\col,text=white,circle,inner sep=1pt] at (s1) {$+$};
+  \node[draw=\col,fill=\col,text=white,circle,inner sep=1pt] at (s3) {$-$};
+ \fi
+ \node[anchor=west,text=\col] at (1.15,0) {$\label$};
+ \end{scope}
+}
+\end{tikzpicture}

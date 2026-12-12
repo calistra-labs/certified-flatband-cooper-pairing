@@ -1,0 +1,36 @@
+\section{The bound pair in the removal spectrum}\label{sec:pole}
+At $u=1.5$, $v=0.5$ the two-hole ground manifold has dimension $L$ on both the two- and three-ring strips. In a localized basis its state $\ket{f_y}$ has even exchange parity at both protected orbitals on ring $y$ and odd parity at every other protected orbital. The one-hole ground states have a single even orbital. A translation moves the markers to a different symmetry sector. Since the Hamiltonian preserves every marker, the translated states are orthogonal and degenerate. Their Fourier combinations exhaust the allowed momenta with zero bandwidth.
+
+Let $\ket{h}$ be the half-filled ground state and $P_{\rm g}$ the projector onto the two-hole ground space. The local pole weight is $Z=\|P_{\rm g}\Delta_y\ket h\|^2$ and the total removal weight is $W=\|\Delta_y\ket h\|^2$. Both are independent of $y$. The operator $\Delta_y$ reaches only the sector marked at $y$. Its nonzero overlap from a singlet establishes that $\ket{f_y}$ has spin zero. The analogous one-electron overlaps identify the one-hole multiplets as spin doublets. Table~\ref{tab:pole} also gives the actual missing charge $h_y=4-\langle f_y|N_y|f_y\rangle$ on the marked ring, with $N_y$ the physical ring occupation.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{rcccc}\toprule
+Sites & $Z$ & $Z/W$ & $h_y$ & Gap above pair manifold$/t$\\\midrule
+8  & $[0.91729,0.91755]$ & $[0.97919,0.97954]$ & $[1.99626,1.99683]$ & $\ge0.0160121$\\
+12 & $[0.90218,0.90448]$ & $[0.97126,0.97524]$ & $[1.99173,1.99540]$ & $\ge0.0120525$\\\bottomrule
+\end{tabular}
+\caption{Outward enclosures at $U/t=1.5$ and $t_d/t=0.5$. A missing-charge value of two would put both holes entirely on one ring. The gap bounds apply to the full two-hole sector.}\label{tab:pole}
+\end{table}
+
+The certified binding intervals are
+\[
+ \dd/t\in
+ \begin{cases}
+ [-0.0258096968,-0.0258096967],&8\text{ sites},\\
+ [-0.0226654780,-0.0226654677],&12\text{ sites}.
+ \end{cases}
+\]
+For the larger system we verify 39 symmetry representatives covering all 192 local-parity blocks across the three particle numbers. Integer Gram residuals give spectral gaps, and integer trial moments bound the eigenenergies and overlaps. A calculation directly in the eight-site physical basis gives $Z=0.91742106$ and $h_y=1.99654331$. The Supplement gives the certificate and a neighborhood where the pair remains bound with $Z>0.70$.
+
+\begin{figure}[ht]\centering
+\input{Figure-bound-pair.tex}
+\caption{Lowest singlet-removal line at each allowed longitudinal momentum. The energy origin is twice the one-hole removal cost on independent copies of the strip. Point sizes exceed the certified interval widths.}\label{fig:pole}
+\end{figure}
+
+\paragraph{Return after local pair removal.}
+Prepare the normalized state $\ket{\psi_y}=\Delta_y\ket h/\sqrt W$ and evolve with the two-hole Hamiltonian. Its ground-space component has weight $f=Z/W$ and acquires a single phase. The excited component contributes at most $1-f$ in magnitude to the return amplitude. The reverse triangle inequality therefore gives, for every real time $\tau$,
+\[
+ \big|\langle\psi_y|e^{-iH\tau/\hbar}|\psi_y\rangle\big|^2 \ge (2f-1)^2
+ \qquad (f\ge\tfrac12).
+\]
+The return probability exceeds $0.918$ on eight sites and $0.888$ on twelve. The amplitude for overlap with $\ket{\psi_z}$ on any other ring is exactly zero by the local exchange symmetry. This prediction concerns the normalized many-body state prepared by the specified removal.

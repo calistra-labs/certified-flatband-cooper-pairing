@@ -1,0 +1,55 @@
+\section{Absolute energy and orbital-sector certificates on sixteen sites}
+Set $t=1$ in this section. The spin populations are $(8,8)$, $(8,7)$ and $(7,7)$. Spin rotation symmetry puts a member of every physical spin multiplet in the sector used at its particle number. Each of the eight protected orbitals has a conserved sign $(-1)^{n_d}$. A parity pattern is an eight-bit mask whose set bits mark singly occupied protected orbitals. In ring order the two bits on each ring refer to its two pairs of opposite sites. At a given $N$, the all-odd mask is 255. All one-defect patterns are equivalent to 127 by ring translation and interchange of the two twin pairs. The marked ring reached by $\Delta_y$ has representative 63.
+
+The site calculation contracts the directed physical hopping terms and the squared norms of on-site pair annihilations against all three integer vectors. It agrees exactly with the following separately calculated moments. Each row bounds $E_N$ above by $M/(4D)$.
+\begin{center}\small
+\begin{tabular}{rrr}\toprule
+$N$ & $D=\langle v,v\rangle$ & $M=\langle v,4Hv\rangle$\\\midrule
+16 & 1125900146230238 & $-57699676981871104$\\
+15 & 1125899950904680 & $-59053146984931000$\\
+14 & 1125899927478280 & $-60675767268707568$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Excluding parity sectors.}
+Define $Q=\sum_d(n_{d\uparrow}+n_{d\downarrow}-2n_{d\uparrow}n_{d\downarrow})$. Its eigenvalue in a sector with $q$ odd orbitals is $q$. A physical lower bound $B_\lambda$ for $H+\lambda Q$ gives $E_N(q)\ge B_\lambda-\lambda q$. We reconstruct the unrestricted-spin-projection dual certificates from the physical model as in the twenty-site calculation below. At four rings all one- and two-body Fourier coefficients are dyadic. An independent site-to-momentum transform sums fourth roots of unity and checks all 256 one-body and 65\,536 opposite-spin two-body entries for both $H$ and $Q$. Another site transform tests the local parity-basis Hamiltonian. Compact duals expand to 4\,210\,555\,208 bytes each. Downward-rounded results give $B_{1/16}>-12.72216508$ at $N=15$ and $B_{3/64}>-13.18389575$ at $N=14$. Thus for $q\le6$ one has $E_{15}(q)>-13.09716508$ and $E_{14}(q)>-13.46514575$.
+
+\paragraph{Integer spectral exclusion.}
+The remaining blocks can be tested without an eigensolver. Write $H=K+V$, with $V=U\sum_i n_{i\uparrow}n_{i\downarrow}\succeq0$. A real normalized $8\times8$ Hadamard matrix diagonalizes the hopping on the complementary orbitals, with eigenvalues $-4,4,0,0,-2,2,-2,2$. The protected orbitals have zero hopping. Let $P$ project onto all Slater determinants in the block with kinetic energy below $-12$. The minimum kinetic energy is $-16$. Hence $H\succeq K\succeq-12I-4P$. A normalized eigenvector $\psi$ with energy $E\le\ell<-12$ would satisfy $\|P\psi\|^2\ge\beta=(-12-\ell)/4$.
+
+Hadamard minors give a complete frame $V_0$ with $V_0V_0^\mathsf T=c^2P$. Here $c=1$ for even $N-q$ and $c=\sqrt8$ for odd $N-q$. In both cases $S V_0$ has integer entries with $S=2^{28}$. For $H_4=4H$ put $X=(sI-12H_4)/1024$, with $s=397$ at $N=15$ and $s=385$ at $N=14$. Starting from $V_0$, round $XV_0$ to the nearest multiple of $1/S$. Subsequently round $2XV_j-V_{j-1}$ on the same grid. The code checks coefficient, accumulator and panel bounds. For a block of dimension $d$ and a frame of rank $r$, the Frobenius norm of each rounding error is at most $\sqrt{dr}/(2S)$. Define $J=\sum_{ab}\lceil |(SV_m)_{ab}|/2^{16}\rceil^2$ for the last panel collection. Each entry contributes an upward integer bound.
+
+Let $x_\ell=(s-48\ell)/1024>1$. Project the three-term recurrence on the putative eigenvector. The initial term is multiplied by $T_m(x)$ and the accumulated errors by $U_k(x)$, where $x=(s-48E)/1024\ge x_\ell$. This would require
+\[
+ c\sqrt\beta\ \le\
+ \frac{2^{16}\lceil\sqrt J\rceil}{S T_m(x_\ell)}+
+ \frac{\lceil\sqrt{dr}\rceil}{2S}
+ \frac{\sum_{k=0}^{m-1}U_k(x_\ell)}{T_m(x_\ell)} .
+\]
+Indeed $1/T_m(x)$ and every $U_k(x)/T_m(x)$, $k<m$, decrease for $x>1$. With $x=\cosh z$ the latter is a sum of positive multiples of $\cosh(jz)/\cosh(mz)$ with $j<m$. A strict reverse inequality rules out the eigenvector. This argument requires neither a known many-body gap nor overlap with a chosen starting vector.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}\toprule
+$N$ & Mask & $d$ & $r$ & Degree $m$ & Excluded $E\le\ell$\\\midrule
+15 & 255 & 633768 & 1932 & 160 & $-13.1197$\\
+15 & 127 & 601869 & 1743 & 160 & $-13.100$\\
+14 & 127 & 477472 & 1204 & 112 & $-13.410$\\
+14 & 63  & 485480 & 1270 & 112 & $-13.380$\\\bottomrule
+\end{tabular}
+\end{center}
+Every row uses the full kinetic frame and an exact rational comparison after squaring. For the first row the same integer panels exclude $E\le-131197/10000$. They do not establish the next cutoff, $-131196/10000$, on that decimal grid. Combining the rows with the tilted bounds covers every pattern at $N=15$ and excludes every pattern other than 255 as a ground sector at both dopings. Zero-field duals give $E_{16}>-12.824357940$ and $E_{14}>-13.488712359$. Combining these lower bounds with the odd trial quotient supplies the lower endpoint $-0.0882060$ for $\dd$. The marked sector is at least $0.09272$ above the $N=14$ ground energy. Its onset bounds the spectral support for any translated ring-singlet probe. A single protected-electron removal reaches $q=7$ and hence lies more than $0.01243$ above the one-hole ground energy. A two-electron removal with any protected leg either annihilates the half-filled state or reaches $q=6$ or $7$. The two-hole ground separation from all such sectors exceeds $0.00758$, and the stronger marked-ring bound applies to $\Delta_y$.
+
+\paragraph{The total removal weight stays positive at every length.}
+Consider the half-filled ground state of a balanced finite strip and the two real protected orbitals $a,b$ of one ring. They lie on opposite sublattices. Write $C>0$ for the normalized coefficient matrix in the particle--hole proof of Theorem~1 of the main text. Set $X=a^\dagger b$ on the fixed-number determinant space of one species. Under the down-spin particle--hole transformation the transverse correlator becomes
+\[
+ \langle S_a^+ S_b^-\rangle=-\operatorname{tr}(C X C X^\mathsf{T})
+ =-\|C^{1/2} X C^{1/2}\|_F^2<0 .
+\]
+The minus sign is the product of the two sublattice signs. The up-particle and down-hole operators have the same real matrix $X$, which is nonzero at this filling. This is the spin-reflection sign argument for real orbitals supported on opposite sublattices (for related spin-correlation results see Shen, Phys. Rev. B \textbf{54}, 4397). Spin rotation invariance of the half-filled singlet gives $\langle\mathbf S_a\cdot\mathbf S_b\rangle=\tfrac32\langle S_a^+S_b^-\rangle<0$. Since both orbital occupations are exactly one, the total local singlet weight is $W=1/4-\langle\mathbf S_a\cdot\mathbf S_b\rangle>1/4$. At sixteen sites all of this positive weight goes to excited states.
+
+\paragraph{Stability to coupling changes.}
+The interaction derivative has norm at most eight in all three sectors. The derivative of the hopping with respect to $v=t_d/t$ has two positive and two negative one-body eigenvalues of magnitude four per spin; its many-body norm is at most sixteen. Applying the variational principle to the three energies gives
+\[
+ \dd(u,v)/t < -0.0452257+32|u-1.5|+64|v-0.5|.
+\]
+Thus the certified sign also holds on an explicit open neighborhood at four rings.
