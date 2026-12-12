@@ -1,6 +1,6 @@
 Command:
   calistra-ship run --on zen5 --env CNC_TIMING=1 calistra-hubbard-flatband-landmark -- --passivity-bootstrap verify
-Host: zen5-1 (16 Zen 5 cores, native PQ-QUIC, zero Python, zero SSH)
+Host: CPU-A (16 Zen 5 cores, native PQ-QUIC, zero Python, zero SSH)
 Exit: 0 (12.8 s process wall, 13.82 s end-to-end incl. PQ-QUIC ship/probe; 100.0% CNC_TIMING=1 scope coverage)
 
 === CALISTRA 6-MODE GROUND-STATE PASSIVITY BOOTSTRAP (U/t=3/2, td/t=1/2, mode=verify) ===
@@ -36,7 +36,7 @@ Exit: 0 (12.8 s process wall, 13.82 s end-to-end incl. PQ-QUIC ship/probe; 100.0
   [CERT obs] p=(0,1) bare G_0 | cert=1 tamper_rejected=1 mu_lo=-29467/65536 = -0.4496307373 t minSlack=6.466e-02 solve=1128.4ms cert=288.4ms it=25
   [CERT obs] p=(0,0) bare G_0 | cert=1 tamper_rejected=1 mu_lo=-27692/65536 = -0.4225463867 t minSlack=5.398e-01 solve=3251.1ms cert=329.7ms it=55
 
---- CNC_TIMING=1 SUMMARY (zen5-1) ---
+--- CNC_TIMING=1 SUMMARY (CPU-A) ---
   window 12.8 s - 8 threads - 35178 scopes - scopes_cov=100.0%
   os_acct: usr=16.3 s sys=116 ms (sys_pct=0.7%) maxrss=664.6 MiB
   flatband/passivity_bootstrap_total     12.8 s (self 1.03 s)
@@ -47,8 +47,8 @@ Exit: 0 (12.8 s process wall, 13.82 s end-to-end incl. PQ-QUIC ship/probe; 100.0
 TIGHTENED 31-CONE HALF-FILLED CEILINGS (16 ring-replacement + spin-flip + 2-bright)
 ================================================================================
 Command:
-  calistra-ship run --on zen5-2 --env CNC_TIMING=1 calistra-hubbard-flatband-landmark -- --passivity-bootstrap tight-ceilings
-Host: zen5-2 (16 Zen 5 cores, native PQ-QUIC)
+  calistra-ship run --on CPU-B --env CNC_TIMING=1 calistra-hubbard-flatband-landmark -- --passivity-bootstrap tight-ceilings
+Host: CPU-B (16 Zen 5 cores, native PQ-QUIC)
 Exit: 0 (8.66 s process wall, 9.75 s end-to-end; 100.0% CNC_TIMING=1 scope coverage)
 
   [L3-CHECK p=(1,1) N=(6,6)] E0=-9.3204825624 res=1.43e-14 Tr(rho)=1.000000000000 max|stat|=5.072e-16 minEig(pass)=5.025e-08 G=0.016891 D=0.434818 L/D=0.48032207
@@ -62,8 +62,8 @@ Exit: 0 (8.66 s process wall, 9.75 s end-to-end; 100.0% CNC_TIMING=1 scope cover
 HOMOTOPY VARIATIONAL-INTEGRAL MARKED-RING FLOOR (lam1=7/16, lam2=9/16, M=8)
 ================================================================================
 Command:
-  calistra-ship run --on zen5-1 --env CNC_TIMING=1 calistra-hubbard-flatband-landmark -- --passivity-bootstrap polar-integral
-Host: zen5-1 (16 Zen 5 cores, native PQ-QUIC)
+  calistra-ship run --on CPU-A --env CNC_TIMING=1 calistra-hubbard-flatband-landmark -- --passivity-bootstrap polar-integral
+Host: CPU-A (16 Zen 5 cores, native PQ-QUIC)
 Exit: 0 (56.3 s process wall, 57.17 s end-to-end; 100.0% CNC_TIMING=1 scope coverage)
 
   [single m=1/8 s=  7/128] k_ring< -24732/4096 (-6.038223) | cert=1 tamper=1 F=10646/65536 (0.162445) | cum_mass=0.0083852609 (422044/50331648)

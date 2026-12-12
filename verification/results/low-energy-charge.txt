@@ -36,7 +36,7 @@ lower bound on the global unmarked one-hole threshold.
   [double m=19/19 s= 76/128] k_ring< -22360/4096 (-5.459228) | cert=1 tamper=1 F=25922/65536 (0.395538) | cum_mass=0.1373416583 (6912632/50331648) ms=0+326
   os_acct: usr=15.5 s sys=114 ms (sys_pct=0.7%) ctx_vol=5528 ctx_invol=37 majflt=0 minflt=17574 maxrss=412.8 MiB scopes_cov=100.0%
 reflected_floor numerator=6912632 denominator=100663296 per_mark>=35/512 solver_iterations=0
-calistra-ship run: native PQ-QUIC zen5-2 exit 0 in 15995.23 ms (probe=3.96 ms, staged=1/1 files, zero Python, zero SSH, zero Podman)
+calistra-ship run: native PQ-QUIC CPU-B exit 0 in 15995.23 ms (probe=3.96 ms, staged=1/1 files, zero Python, zero SSH, zero Podman)
 === HALF-FILLED (1,1) BOOTSTRAP + 16 RING-REPLACEMENT CONES + SPIN-FLIP + 2-BRIGHT (search=0) ===
   [L3-CHECK p=(1,1) N=(6,6)] E0=-9.3204825624 res=1.43e-14 Tr(rho)=1.000000000000 max|stat|=5.072e-16 minEig(pass)=5.025e-08 G=0.016891 D=0.434818 L/D=0.48032207
 [shift=51179/16384] blocks=43 eq=81 total_cones=39
@@ -46,4 +46,4 @@ calistra-ship run: native PQ-QUIC zen5-2 exit 0 in 15995.23 ms (probe=3.96 ms, s
 [shift=50280/16384] blocks=43 eq=81 total_cones=39
   [TIGHT m_1 shift=50280] k64=12 v64=1 | cert=1 tamper=1 bound=35761/65536 = 0.5456695556640625 t slack=1.361e-07 lam=0.0276 ms=0+351 it=0
   os_acct: usr=2.28 s sys=30.4 ms (sys_pct=1.3%) ctx_vol=935 ctx_invol=13 majflt=0 minflt=8762 maxrss=389.7 MiB scopes_cov=100.0%
-calistra-ship run: native PQ-QUIC zen5-1 exit 0 in 3132.40 ms (probe=3.45 ms, staged=1/1 files, zero Python, zero SSH, zero Podman)
+calistra-ship run: native PQ-QUIC CPU-A exit 0 in 3132.40 ms (probe=3.45 ms, staged=1/1 files, zero Python, zero SSH, zero Podman)

@@ -18,14 +18,14 @@ filter N=14 mask=63 dimension=485480 rank=1270 degree=112 cut=-669/50 exact_excl
 sites=16 eta_neutral/t=[0.82318689729758865,0.85163141511197993] particle_hole/t=[0.88439851137877989,0.92385152238203394]
 sites=16 certified_binding/t=[-0.088205940888631332,-0.045225780462612157] marked_gap_lower/t=0.092726524773228278 protected_ground_residue=0
 certified matched ordering: Delta(16) < Delta(8) < Delta(12) < 0
-calistra-ship run: native PQ-QUIC b200-8x-1 exit 0 in 369508.04 ms (probe=254.73 ms, staged=8/8 files, zero Python, zero SSH, zero Podman)
+calistra-ship run: native PQ-QUIC B200x8-A exit 0 in 369508.04 ms (probe=254.73 ms, staged=8/8 files, zero Python, zero SSH, zero Podman)
 
 Independent contractions in the eight-site physical basis
 These floating-point residuals check the operator formulas. The length-independent claims are proved analytically in thermodynamic-binding.tex.
 
 physical_threshold_controls sites=8 eta_raised_norm2=2 eta_residual/t=1.111e-14 twin_spin_channels=8 weight_error=2.609e-14 second_moment_error/t^2=1.321e-14
 physical_pair_moments sites=8 distinct_twin_pairs=6 spin_combinations=4 weight_error=1.243e-14 centroid_additivity_error/t=7.994e-15
-calistra-ship run: native PQ-QUIC b200-8x-2 exit 0 in 2629.12 ms (probe=249.65 ms, staged=1/1 files, zero Python, zero SSH, zero Podman)
+calistra-ship run: native PQ-QUIC B200x8-B exit 0 in 2629.12 ms (probe=249.65 ms, staged=1/1 files, zero Python, zero SSH, zero Podman)
 
 Adjacent rational cutoffs with the identical archived degree-160 panels
 --check-strip-panels 15 255 -131197 10000 panels-15-255.txt   native exit 0

@@ -26,8 +26,8 @@ perl replay_continuous_strip.pl mid.out large.out
 The small and full regression commands use actual two-sweep restarts. Both check all eight lanes, recompute the physical expectation, bound upward objective excursions by \(10^{-4}t\) and require normalized disagreement below \(10^{-8}\) between independently contracted \(\langle v_1,Hv_0\rangle\) and \(\langle v_0,Hv_1\rangle\) at full rank. The denominator is the maximum of one and the two absolute values. This check never reads the symmetrized Krylov matrix. The small test uses five and six rings with four sweeps at 512. The 20-ring test uses ten sweeps at 512. Its second quartet retains the environments on the fifth 1024 sweep. Both quartets re-enter the solver with its normal first-sweep tolerance.
 
 ```sh
-calistra-ship run --on b200-8x --exec-bin "$bin" --seconds 600 --env CNC_TIMING=1 -- --parity-obc-eight smoke 1024 6 0 4 --gpu-count 8 --sweep-block 2
-calistra-ship run --on b200-8x --exec-bin "$bin" --seconds 1800 --env CNC_TIMING=1 -- --parity-obc-eight restart 1024 6 0 4 --gpu-count 8 --sweep-block 2
+calistra-ship run --on "$EIGHT_GPU_WORKER" --exec-bin "$bin" --seconds 600 --env CNC_TIMING=1 -- --parity-obc-eight smoke 1024 6 0 4 --gpu-count 8 --sweep-block 2
+calistra-ship run --on "$EIGHT_GPU_WORKER" --exec-bin "$bin" --seconds 1800 --env CNC_TIMING=1 -- --parity-obc-eight restart 1024 6 0 4 --gpu-count 8 --sweep-block 2
 ```
 
 ### GPU regression commands
@@ -35,7 +35,7 @@ calistra-ship run --on b200-8x --exec-bin "$bin" --seconds 1800 --env CNC_TIMING
 The standalone test uses the existing `ozaki_unified_gpu_verify` executable. It distributes eight different inner dimensions across eight devices and repeats the same sparse 12288 case on each. With $M=N=1024$ it tests $K$ equal to 4095, 4096, 4097, 6144, 8192, 12288, 16384 and 17408. Each input is a multiple of $2^{-12}$ with absolute value at most one. A product has at most 25 numerator bits and every partial sum fits within 40 bits. The reference computation uses native FP64 and an independent scalar dot product on a selected entry per slice. All output elements must match. Each test alternates identical requests with a different product to check for history dependence. The four-slice case has zero stride for $B$.
 
 ```sh
-calistra-ship run --on b200-8x --exec-bin "$verify" --seconds 240 --env CNC_TIMING=1 -- --fp64-long-k --gpu-count 8
+calistra-ship run --on "$EIGHT_GPU_WORKER" --exec-bin "$verify" --seconds 240 --env CNC_TIMING=1 -- --fp64-long-k --gpu-count 8
 ```
 
 For the failing physical path, the small regression above is the reproducer. With the former dispatch it failed all eight lanes even though **none** had a rising sweep objective. Retaining only the energy test would miss this case. The isolated single and batched GEMM tests passed on the unguarded backend with 416 modular products. Thus $K>4096$ by itself was insufficient to reproduce the failure in either entry point.
@@ -48,9 +48,9 @@ Build `calistra-hubbard-flatband-landmark` in Chronicle. In the commands below, 
 
 ```sh
 calistra-ship run --on zen5 --exec-bin "$bin" --seconds 300 --env CNC_TIMING=1 -- --check-parity-obc > controls.log 2>&1
-calistra-ship run --on b200-8x --exec-bin "$bin" --seconds 1800 --env CNC_TIMING=1 -- --parity-obc-eight audit 512 10 0 4 --gpu-count 8 > audit.log 2>&1
-calistra-ship run --on b200-8x --exec-bin "$bin" --seconds 1800 --env CNC_TIMING=1 -- --parity-obc-eight short 1024 10 0 4 --gpu-count 8 --sweep-block 2 > short.log 2>&1
-calistra-ship run --on b200-8x --exec-bin "$bin" --seconds 1800 --env CNC_TIMING=1 -- --parity-obc-eight long 1024 6 0 4 --gpu-count 8 --sweep-block 2 > long.log 2>&1
+calistra-ship run --on "$EIGHT_GPU_WORKER" --exec-bin "$bin" --seconds 1800 --env CNC_TIMING=1 -- --parity-obc-eight audit 512 10 0 4 --gpu-count 8 > audit.log 2>&1
+calistra-ship run --on "$EIGHT_GPU_WORKER" --exec-bin "$bin" --seconds 1800 --env CNC_TIMING=1 -- --parity-obc-eight short 1024 10 0 4 --gpu-count 8 --sweep-block 2 > short.log 2>&1
+calistra-ship run --on "$EIGHT_GPU_WORKER" --exec-bin "$bin" --seconds 1800 --env CNC_TIMING=1 -- --parity-obc-eight long 1024 6 0 4 --gpu-count 8 --sweep-block 2 > long.log 2>&1
 ```
 
 The eight-device operations use two lengths per host. The pairs are 3 and 4, 20 and 32, or 48 and 64. A four-device operation takes `--parity-obc-four L CHI SWEEPS EDGE_MILLIT SEED --gpu-count 4` for one length on a worker granted four GPUs. All operations require a distinct physical CUDA device per lane. Each quartet optimizes the neutral, one-hole, and two independent two-hole states. Seed 4 starts the holes on the central ring and seed 5 starts them at opposite quarter points. The second two-hole lane increments the supplied seed. Seed 6 shifts the first start, and seed 14 uses the rotated bright orbitals. A spin-preserving number rotation across adjacent rings prepares nonzero Schmidt ranks before optimization.
@@ -72,7 +72,7 @@ perl analyze_open_strip.pl --raw-fits --pass=3 --partial threeshort.log threelon
 A separate eight-GPU operation runs each of the two charged sectors at all four lengths, with no end potential. It reuses the neutral energies from the preceding protocol only in the analysis. The arguments after `--parity-obc-wave` give the final bond limit, sweep counts for short and long chains, seed 8, and zero edge cost. In the grouped 1024 run, the 20-ring extended start receives up to 16 sweeps to follow the relaxation of the packet on the shortest chain. Record common passes before comparing final states.
 
 ```sh
-calistra-ship run --on b200-8x --exec-bin "$bin" --seconds 1800 --env CNC_TIMING=1 -- --parity-obc-wave 1024 10 6 8 0 --gpu-count 8 --sweep-block 2 > wave.log 2>&1
+calistra-ship run --on "$EIGHT_GPU_WORKER" --exec-bin "$bin" --seconds 1800 --env CNC_TIMING=1 -- --parity-obc-wave 1024 10 6 8 0 --gpu-count 8 --sweep-block 2 > wave.log 2>&1
 perl analyze_open_strip.pl --sectors --history --partial short.log long.log wave.log
 perl analyze_open_strip.pl --summary --pass=2 --partial short.log long.log wave.log
 perl analyze_open_strip.pl --localization --pass=2 --partial short.log long.log wave.log

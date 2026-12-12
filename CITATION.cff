@@ -1,23 +1,32 @@
 cff-version: 1.2.0
-message: "If you use this paper, verification transcripts, or standalone C11 verifier, please cite it as below."
-title: "Certified two-hole binding on an infinite repulsive Hubbard strip"
-type: article
+message: "Please cite the preprint when using the results or verification materials."
+title: "Verification materials for Certified two-hole binding on an infinite repulsive Hubbard strip"
+type: software
 authors:
-  - family-names: "Kremer"
-    given-names: "Chance"
-    affiliation: "Calistra Labs"
-    email: "contact@calistra.org"
-date-released: "2026-12-12"
+  - family-names: Kremer
+    given-names: Chance
+    affiliation: Calistra Labs
+    email: contact@calistra.org
 version: "1.0.0"
-license: "MIT"
+date-released: "2026-12-12"
+license: MIT
 repository-code: "https://github.com/calistra-labs/certified-flatband-cooper-pairing"
-url: "https://github.com/calistra-labs/certified-flatband-cooper-pairing"
+preferred-citation:
+  type: unpublished
+  title: "Certified two-hole binding on an infinite repulsive Hubbard strip"
+  authors:
+    - family-names: Kremer
+      given-names: Chance
+      affiliation: Calistra Labs
+  year: 2026
+  month: 12
+  notes: "Preprint, version 1.0.0"
+  url: "https://github.com/calistra-labs/certified-flatband-cooper-pairing/releases/tag/v1.0.0"
 keywords:
   - Hubbard model
   - Cooper pairing
-  - flat band
-  - repulsive interaction
-  - rigorous bounds
+  - flat bands
   - thermodynamic limit
   - computer-assisted proof
   - interval arithmetic
+  - DMRG

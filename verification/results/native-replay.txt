@@ -71,6 +71,6 @@ filter N=14 mask=127 dimension=477472 rank=1204 degree=112 cut=-1341/100 exact_e
 filter N=14 mask=63 dimension=485480 rank=1270 degree=112 cut=-669/50 exact_exclusion=1
 sites=16 certified_binding/t=[-0.088205940888631332,-0.044625780462613555] marked_gap_lower/t=0.092726524773228278 protected_ground_residue=0
 certified matched ordering: Delta(16) < Delta(8) < Delta(12) < 0
-Both combined fleet replays reproduced these endpoints. The runs used 4 workers on b200-8x-1 and 16 workers on h100-2x-2. All four-ring arithmetic ran on the host CPUs.
+Both combined fleet replays reproduced these endpoints. The runs used 4 workers on B200x8-A and 16 workers on H100x2-B. All four-ring arithmetic ran on the host CPUs.
 Reviewer executable SHA-256: 7a7c795e94f15730e6ccc97d421a0f055d03b97aedb0c43c7dd48ebfc5217784
 ELF DT_NEEDED: libc.so.6, libstdc++.so.6, libgcc_s.so.1, libm.so.6

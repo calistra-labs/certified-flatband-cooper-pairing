@@ -287,7 +287,7 @@ build on an available Zen 5 worker. The code checks the least binary64
 ceiling of the exact rational $3/80$ against the spelling $0.0375$.
 It requires outward containment and strict inequalities, with admissible
 equality on the two form allowances. There are no fit parameters taken
-from finite-size simulations. The 2026-12-12 run on `zen5-1` exited zero.
+from finite-size simulations. The 2026-12-12 run on `CPU-A` exited zero.
 Here $\gamma=0.08203125$, $o=1.625$, $\mu=0.4375$, $\sigma=0.0625$,
 $\bar\eta=0.0068359375$ and $c=22$. The new tests are in addition
 to all 1,072 original lifted blocks. The two reported test margins are

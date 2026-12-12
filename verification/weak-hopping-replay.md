@@ -1,46 +1,50 @@
-# Weak-hopping Hubbard strip verification
+# Verification guide for the Hubbard strip preprint
 
-The main paper and supplement are at the top level of this archive. The weak-hopping theorem is Theorem 2 and Corollary 3 in Section 10 of the supplement. It treats periodic lengths of at least two rings and strict two-hole threshold separation on the infinite chain. The finite-cluster point with inter-ring hopping one half of the intra-ring hopping remains open at infinite length.
+## Checks that use only this release
 
-## Check the delivered files
-
-From the extracted weak-hopping-replay directory, run the following on a compatible x86-64 Linux system. The five archives require about 1 GB after decompression.
+Run the following commands from the root of the GitHub checkout or the extracted companion pack. Perl uses the core Math::BigInt and Math::BigRat modules.
 
 ```sh
-sha256sum -c SHA256SUMS
-mkdir -p packs
-tar xzf certificates.tar.gz -C packs
-(cd packs && sha256sum -c ../certificate-SHA256SUMS)
+paper=paper
+if [ -f Full-Paper.tex ]; then paper=.; fi
+perl verification/check-weak-hopping-tables.pl \
+  verification/results/thermodynamic-limit-binding.txt \
+  "$paper/thermodynamic-limit-theorem.tex"
 ```
 
-## Replay the finite matrix archives
+A successful run confirms all 26 dyadic ceilings, the 18 fixed-coupling rows, the four closed rectangles and the five finite matrix endpoints in Tables 1–5 of Supplement §11. It checks exact rational containment, including the predecessor of each chosen binary64 endpoint. The script also compares the printed cells with the original output. It does not regenerate the output.
 
-The standalone C11 program reports the verified lower endpoint and the header claim in exact hexadecimal. Expected negative tests print rejection messages. Its process exits successfully only if the original archive passes and all requested negative tests behave as specified.
+To check the deposited companion pack, run `sha256sum -c SHA256SUMS` from its root. The separate `SHA256SUMS.txt` beside the downloaded files checks the outer files.
+
+## Checks that require matrix archives
+
+Build the standalone matrix verifier from the supplied C source with an ISO C11 compiler and the standard math library.
+
+Use the flags `-O2 -std=c11 -fno-fast-math -ffp-contract=off`, link `-lm` and name the executable `csdp1_c11_verifier`.
+
+For a new matrix replay, supply the five original binary inputs under `packs/`. These files are outside the public package. When they are available, use the following commands in the same shell as the table comparison.
 
 ```sh
 set -e
 for f in ring_u15 ring_u30 2r_u15 2r_u30 2r_sym2b; do
   extra=
   case "$f" in ring_*) extra=--claim-test ;; esac
-  bin/hubbard-thermo-csdp1-c11-verifier "packs/$f.csdp1" --tamper-test $extra
+  ./csdp1_c11_verifier "packs/$f.csdp1" --tamper-test $extra
 done
+perl verification/check-weak-hopping-tables.pl \
+  verification/results/thermodynamic-limit-binding.txt \
+  "$paper/thermodynamic-limit-theorem.tex" packs
 ```
 
-The bin directory also contains the C++ programs used on the farm. For a second replay, run `bin/calistra-bootstrap verify packs/ring_u15.csdp1`, substituting any archive name. To run the full weak-hopping prover on a compatible host, execute `bin/calistra-hubbard-thermo-binding`. Its complete farm output is in `verification.txt`. The publication README in the source directory gives the five export options and the Calistra build targets. These checks cover different steps. The standalone checker verifies finite matrices. The construction from the Hubbard Hamiltonian and the bound on each infinite-chain threshold are given in the supplement.
+The negative tests require the verifier to reject a corrupted diagonal. On the two ring inputs, the claim test also checks the adjacent binary64 values and rejects nonfinite claims. This verifier covers the supplied finite matrices. The Hamiltonian construction, the projector estimates, the additional checks for the 0.073 endpoint in §12 and the passage to infinite length involve other steps.
 
-## Reproduce the table comparison
+## Open-strip data and raw logs
+
+Read [the open-strip results](OPEN_STRIP_RESULTS.md) for the continuous runs in §14. The CSV files provide diagnostics from the earlier runs. Full raw trajectories are outside this package. With the two original continuous-run logs, the commands are
 
 ```sh
-pub=source/docs/publications/certified-flatband-cooper-pairing
-perl "$pub/verification/check-weak-hopping-tables.pl" verification.txt "$pub/thermodynamic-limit-theorem.tex" packs
+perl verification/replay_continuous_strip.pl middle.out long.out
+perl verification/analyze_open_strip.pl --summary middle.out long.out
 ```
 
-The optional comparison uses the Perl Math::BigRat and Math::BigInt modules. Outside a Calistra checkout, a reviewer can rebuild the standalone checker with an independent C11 compiler on Linux.
-
-```sh
-cc -O2 -std=c11 -Wall -Wextra -Werror -fno-fast-math -ffp-contract=off \
-  source/tools/math-discovery/bootstrap-sdp/csdp1_c11_verifier.c -lm -o checker
-./checker packs/ring_u15.csdp1 --tamper-test --claim-test
-```
-
-The release preserves the LaTeX sources, the C11 checker, and the source files used for the C++ prover and replay command. Rebuilding the C++ targets requires the full Calistra checkout. This bundle covers the weak-hopping theorem. The separate finite-cluster witnesses are described in the publication README.
+The first command checks the compact end-of-batch measurements. The second reads the OBC_Q records in the full logs. A finite-size variational difference has no certified sign for its error.

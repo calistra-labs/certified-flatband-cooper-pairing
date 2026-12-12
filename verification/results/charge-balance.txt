@@ -15,7 +15,7 @@ by comparing every coefficient with its image under signed ring translation.
 The remaining weights and transfer energies are floating-point diagnostics.
 These calculations do not certify infinite-chain thresholds.
 
-calistra-ship run --on zen5-1 --seconds 480 --env CNC_TIMING=1 calistra-hubbard-flatband-landmark -- --parity-charge-balance 2 1
+calistra-ship run --on CPU-A --seconds 480 --env CNC_TIMING=1 calistra-hubbard-flatband-landmark -- --parity-charge-balance 2 1
 singlet_repair_source rings=2 even=1 E1=-6.477261992073 residual=1.57e-14 Splus_norm2=6.65e-30 etaminus_norm2=1.99e-30 twice_spin=1 twice_eta=1
 CHARGE_WEIGHTS L=2 even=1 probe=1 singlet=0.489769704349 triplet=0.48205420678 pair=0.964108413561 error=5e-16
 CHARGE_BALANCE L=2 even=1 probe=1 degree=0 fill_t=-0.421169590178 remove_t=0.476632791288 sum_t=0.0554632011093
@@ -25,9 +25,9 @@ CHARGE_BALANCE L=2 even=1 probe=1 degree=64 fill_t=-0.454831691704 remove_t=0.42
 CHARGE_BALANCE L=2 even=1 probe=1 degree=128 fill_t=-0.454832562502 remove_t=0.42902330686 sum_t=-0.0258092556422
 CHARGE_INTEGER L=2 degree=256 N0=4675915833357016 J0=-115627822557381672 N2=4344026366755006 J2=-118126912384439144 E1_floor_1e4=-64773 delta_ceiling_1e4=-250 strict=1
 CHARGE_BALANCE L=2 even=1 probe=1 degree=256 fill_t=-0.454832953505 remove_t=0.429023306848 sum_t=-0.0258096466569
-calistra-ship run: native PQ-QUIC zen5-1 exit 0 in 1133.61 ms (probe=2.91 ms, staged=1/1 files, zero Python, zero SSH, zero Podman)
+calistra-ship run: native PQ-QUIC CPU-A exit 0 in 1133.61 ms (probe=2.91 ms, staged=1/1 files, zero Python, zero SSH, zero Podman)
 
-calistra-ship run --on zen5-1 --seconds 480 --env CNC_TIMING=1 calistra-hubbard-flatband-landmark -- --parity-charge-balance 3 1
+calistra-ship run --on CPU-A --seconds 480 --env CNC_TIMING=1 calistra-hubbard-flatband-landmark -- --parity-charge-balance 3 1
 singlet_repair_source rings=3 even=1 E1=-9.612942614337 residual=1.25e-14 Splus_norm2=8.54e-28 etaminus_norm2=1.47e-30 twice_spin=1 twice_eta=1
 CHARGE_WEIGHTS L=3 even=1 probe=1 singlet=0.486745556193 triplet=0.479132433469 pair=0.958264866938 error=4.83e-15
 CHARGE_BALANCE L=3 even=1 probe=1 degree=0 fill_t=-0.421781289545 remove_t=0.486268927078 sum_t=0.0644876375328
@@ -37,9 +37,9 @@ CHARGE_BALANCE L=3 even=1 probe=1 degree=64 fill_t=-0.457531942132 remove_t=0.43
 CHARGE_BALANCE L=3 even=1 probe=1 degree=128 fill_t=-0.457537269941 remove_t=0.43487626163 sum_t=-0.022661008311
 CHARGE_INTEGER L=3 degree=256 N0=1169237770514284 J0=-43591439569867164 N2=1085467440875780 J2=-43106378024617596 E1_floor_1e4=-96130 delta_ceiling_1e4=-220 strict=1
 CHARGE_BALANCE L=3 even=1 probe=1 degree=256 fill_t=-0.457539641122 remove_t=0.434874668344 sum_t=-0.0226649727776
-calistra-ship run: native PQ-QUIC zen5-1 exit 0 in 744.25 ms (probe=3.80 ms, staged=1/1 files, zero Python, zero SSH, zero Podman)
+calistra-ship run: native PQ-QUIC CPU-A exit 0 in 744.25 ms (probe=3.80 ms, staged=1/1 files, zero Python, zero SSH, zero Podman)
 
-calistra-ship run --on zen5-2 --seconds 480 --env CNC_TIMING=1 calistra-hubbard-flatband-landmark -- --parity-charge-balance 4 0
+calistra-ship run --on CPU-B --seconds 480 --env CNC_TIMING=1 calistra-hubbard-flatband-landmark -- --parity-charge-balance 4 0
 singlet_repair_source rings=4 even=0 E1=-13.112432179483 residual=6.48e-13 Splus_norm2=1.95e-23 etaminus_norm2=3.17e-27 twice_spin=1 twice_eta=1
 CHARGE_WEIGHTS L=4 even=0 probe=-1 singlet=0.80793732376 triplet=0.320851392707 pair=0.641702785414 error=1.38e-13
 CHARGE_BALANCE L=4 even=0 probe=-1 degree=0 fill_t=-0.127316338677 remove_t=0.465288679621 sum_t=0.337972340944
@@ -50,4 +50,4 @@ CHARGE_BALANCE L=4 even=0 probe=-1 degree=128 fill_t=-0.448044109168 remove_t=0.
 CHARGE_INTEGER L=4 degree=256 N0=1168459611483654 J0=-59880431819725680 N2=1088128415628704 J2=-58569548705551248 E1_floor_1e4=-131197 delta_ceiling_1e4=-280 strict=1
 CHARGE_PAIR_SHIFT L=4 coefficients=464576 momentum=0 exact=1
 CHARGE_BALANCE L=4 even=0 probe=-1 degree=256 fill_t=-0.449399576211 remove_t=0.405943989454 sum_t=-0.0434555867566
-calistra-ship run: native PQ-QUIC zen5-2 exit 0 in 13652.14 ms (probe=3.03 ms, staged=1/1 files, zero Python, zero SSH, zero Podman)
+calistra-ship run: native PQ-QUIC CPU-B exit 0 in 13652.14 ms (probe=3.03 ms, staged=1/1 files, zero Python, zero SSH, zero Podman)

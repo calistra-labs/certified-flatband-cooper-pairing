@@ -253,7 +253,7 @@ corresponding form closures.
 ## Replay of local inputs
 
 On 2026-12-12 the native `calistra-hubbard-flatband-landmark` run on
-`zen5-1` with `--passivity-bootstrap reflected-charge` exited zero.
+`CPU-A` with `--passivity-bootstrap reflected-charge` exited zero.
 It verified 1,024 local columns for the interior algebra and the two
 dark-spin ladders. The outward endpoint result was
 $5.1065515776097\times10^{-7}>2^{-21}$ on each of three bond channels.

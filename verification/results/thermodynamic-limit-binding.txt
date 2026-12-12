@@ -1,5 +1,5 @@
 # Verification of the exact weak-hopping two-hole binding domains
-# 2026-12-11. Chronicle overlay based on 5007a85e7de3. Fleet worker h100-2x-2.
+# 2026-12-11. Chronicle overlay based on 5007a85e7de3. Fleet worker H100x2-B.
 #
 # The C++ prover constructs the finite matrices from the Hamiltonian, encloses spectral
 # and projector data, and validates the contraction and binding inequalities. Its
@@ -31,7 +31,7 @@
 # 425af01319c324d3d0c3fe8c9374ca6b514c123942a1f7ab1d7f14685bae61ca  thermodynamic-limit-theorem.tex
 #
 # Part 1. Full final prover transcript and five archive exports.
-calistra-ship run: Calistra::Build calistra-hubbard-thermo-binding in 0.59 ms (graph=0.01ms dirty=0.06ms compile=0.00ms link=0.00ms | hit=690 compiled=0 patched=0) -> /build/calistra-build-state/fix-the-remaining-weak-hopping-hubbard-t-584f536c/bin/calistra-hubbard-thermo-binding
+calistra-ship run: Calistra::Build calistra-hubbard-thermo-binding in 0.59 ms (graph=0.01ms dirty=0.06ms compile=0.00ms link=0.00ms | hit=690 compiled=0 patched=0) -> bin/calistra-hubbard-thermo-binding
 ========================================================================================================
 Calistra Certified Thermodynamic-Limit (L -> inf) Repulsive Hubbard Cooper-Pair Binding Theorem Prover
 Arithmetic: Outward 212-bit QDI (QuadDouble.h + QdSdpBridge.h + QdSdpCertifier.h + Calistra::Proof)
@@ -42,29 +42,29 @@ Two-ring symmetry decomposition: 1072 disjoint blocks, 65536 total states (expec
 --- Stage 1: Single-Plaquette Exact 212-Bit QDI Spectral Certification (256 states/ring, 80 blocks, 85 PD matrices) ---
 U/t   k4_lo(DN)      k4_hi(UP)      a1_lo(DN)     a2_hi(UP)     Delta0_hi(UP)  g_s1_lo(DN)   g_s0_lo(DN)   a1_sym_lo(DN) v0_4b(UP)   eps_phi(UP) site_err(UP)
 3/2  -6.0690653022  -6.0690653021  0.4491378852  0.8687335739  -0.0295421966  0.0932901959  4.5690653021  1.8190653021  0.80310341  1.52e-49    5.65e-58
-  -> exported single-ring .csdp1 (U/t=3/2, 85 blocks, a1_lo_hex=0x1.cbeacd4226911p-2, a1_lo_12dn=0.449137885248): /tmp/calistra_htpub_final584f_ring_u15.csdp1
+  -> exported single-ring .csdp1 (U/t=3/2, 85 blocks, a1_lo_hex=0x1.cbeacd4226911p-2, a1_lo_12dn=0.449137885248): scratch/run-htpub_final584f_ring_u15.csdp1
 4/2  -6.8284271248  -6.8284271247  0.6191756607  1.2012141195  -0.0371372020  0.1425809591  4.8284271247  1.8284271247  1.01312180  9.92e-50    7.53e-58
 5/2  -7.6147128871  -7.6147128870  0.7950829608  1.5507507109  -0.0394152108  0.1903318717  5.1147128870  1.8647128870  1.20016207  7.44e-50    9.41e-58
 6/2  -8.4244289009  -8.4244289008  0.9759019521  1.9154728188  -0.0363310854  0.2329463974  5.4244289008  1.9244289008  1.36677407  6.08e-50    1.13e-57
-  -> exported single-ring .csdp1 (U/t=3,   85 blocks, a1_lo_hex=0x1.f3a96bb0bf820p-1, a1_lo_12dn=0.975901952100): /tmp/calistra_htpub_final584f_ring_u30.csdp1
+  -> exported single-ring .csdp1 (U/t=3,   85 blocks, a1_lo_hex=0x1.f3a96bb0bf820p-1, a1_lo_12dn=0.975901952100): scratch/run-htpub_final584f_ring_u30.csdp1
 7/2  -9.2546203582  -9.2546203581  1.1611543519  2.2937672015  -0.0285415023  0.2684822982  5.7546203581  2.0046203581  1.51505743  5.27e-50    1.32e-57
 8/2  -10.1027484835  -10.1027484834  1.3505905268  2.6841977646  -0.0169832891  0.2963246316  6.1027484834  2.1027484834  1.64684107  4.78e-50    1.51e-57
 
 --- Stage 2: Exact Decimal-Rational Endpoint Certification (ALL L >= 2 and L -> inf, outward-rounded output) ---
 Family        U/t  Method      td_req   k_*(DN) M_tot(UP) eta(UP)     w_max(UP)   mu1_lo(DN)    a2_ub(UP)     Delta_unif(UP)  Delta_inf(UP)   gap_unif(DN)  min_psd(DN)
 paper-4bond   3/2  2ring-QDI   0.00166  0.2387  0.4856    0.00043167  6.60e-05    0.4486944140  0.8691652367  -0.0279598169  -0.0282235913  0.0787189361  6.62e-01  [dec a2-2mu1=-0.0282235913]
-  -> exported full 65,536-state 2-ring .csdp1 (1072 blocks, max_ord=346, v0_346(UP)=0.80310341, mu1_lo_hex=0x1.cb768c683edc8p-2, mu1_lo_12dn=0.448694414007, td_cert_hex=0x1.b328b6d86ec18p-10): /tmp/calistra_htpub_final584f_2r_u15.csdp1
+  -> exported full 65,536-state 2-ring .csdp1 (1072 blocks, max_ord=346, v0_346(UP)=0.80310341, mu1_lo_hex=0x1.cb768c683edc8p-2, mu1_lo_12dn=0.448694414007, td_cert_hex=0x1.b328b6d86ec18p-10): scratch/run-htpub_final584f_2r_u15.csdp1
 paper-4bond   4/2  2ring-QDI   0.00208  0.2782  0.4243    0.00074987  1.28e-04    0.6184121930  1.2019639866  -0.0343518913  -0.0348603995  0.1201816177  5.48e-01  [dec a2-2mu1=-0.0348603994]
 paper-4bond   5/2  2ring-QDI   0.00240  0.2977  0.3825    0.00109374  1.98e-04    0.7939719815  1.5518444486  -0.0353079800  -0.0360995145  0.1602957942  5.10e-01  [dec a2-2mu1=-0.0360995144]
 paper-4bond   6/2  2ring-QDI   0.00264  0.2973  0.3509    0.00141420  2.69e-04    0.9744661309  1.9168870164  -0.0309731150  -0.0320452456  0.1960695022  5.16e-01  [dec a2-2mu1=-0.0320452454]
-  -> exported full 65,536-state 2-ring .csdp1 (1072 blocks, max_ord=346, v0_346(UP)=1.36677407, mu1_lo_hex=0x1.f2ed39875f982p-1, mu1_lo_12dn=0.974466130995, td_cert_hex=0x1.5a07b352a8439p-9): /tmp/calistra_htpub_final584f_2r_u30.csdp1
+  -> exported full 65,536-state 2-ring .csdp1 (1072 blocks, max_ord=346, v0_346(UP)=1.36677407, mu1_lo_hex=0x1.f2ed39875f982p-1, mu1_lo_12dn=0.974466130995, td_cert_hex=0x1.5a07b352a8439p-9): scratch/run-htpub_final584f_2r_u30.csdp1
 paper-4bond   7/2  2ring-QDI   0.00281  0.2971  0.3290    0.00167313  3.28e-04    1.1594567305  2.2954403300  -0.0221650878  -0.0234731312  0.2259069848  4.44e-01  [dec a2-2mu1=-0.0234731310]
 paper-4bond   8/2  2ring-QDI   0.00295  0.2969  0.3167    0.00189850  3.78e-04    1.3486639479  2.6860962549  -0.0097224543  -0.0112316409  0.2492573646  4.14e-01  [dec a2-2mu1=-0.0112316409]
 sym-2bond     3/2  2ring-QDI   0.00186  0.3171  0.3222    0.00060637  1.19e-04    0.4485059482  0.8693399395  -0.0271968834  -0.0276719570  0.0784649376  5.88e-01  [dec a2-2mu1=-0.0276719569]
 sym-2bond     4/2  2ring-QDI   0.00242  0.3165  0.2845    0.00097883  2.02e-04    0.6181618244  1.2021929407  -0.0333240881  -0.0341307083  0.1198381454  5.48e-01  [dec a2-2mu1=-0.0341307081]
 sym-2bond     5/2  2ring-QDI   0.00290  0.3160  0.2625    0.00134805  2.86e-04    0.7936899124  1.5520987553  -0.0341381955  -0.0352810697  0.1599041798  5.11e-01  [dec a2-2mu1=-0.0352810695]
 sym-2bond     6/2  2ring-QDI   0.00331  0.3156  0.2495    0.00168143  3.63e-04    0.9741645865  1.9171542414  -0.0297258786  -0.0311749317  0.1956541268  5.16e-01  [dec a2-2mu1=-0.0311749316]
-  -> exported full 65,536-state 2-ring .csdp1 (1072 blocks, max_ord=346, v0_346(UP)=2.00000001, mu1_lo_hex=0x1.f2c5b3609add0p-1, mu1_lo_12dn=0.974164586584, td_cert_hex=0x1.b1d92b7fe08afp-9): /tmp/calistra_htpub_final584f_2r_sym2b.csdp1
+  -> exported full 65,536-state 2-ring .csdp1 (1072 blocks, max_ord=346, v0_346(UP)=2.00000001, mu1_lo_hex=0x1.f2c5b3609add0p-1, mu1_lo_12dn=0.974164586584, td_cert_hex=0x1.b1d92b7fe08afp-9): scratch/run-htpub_final584f_2r_sym2b.csdp1
 sym-2bond     7/2  2ring-QDI   0.00366  0.3154  0.2424    0.00196147  4.27e-04    1.1591245216  2.2957286715  -0.0208146999  -0.0225203718  0.2254633253  4.44e-01  [dec a2-2mu1=-0.0225203717]
 sym-2bond     8/2  2ring-QDI   0.00396  0.3353  0.2424    0.00218961  4.77e-04    1.3483239097  2.6863873715  -0.0083563542  -0.0102604480  0.2488127094  4.14e-01  [dec a2-2mu1=-0.0102604479]
 bridge-1bond  3/2  1ring-QDI   0.00219  0.3142  0.2009    0.00951707  1.74e-04    0.4396208179  0.8694906412  -0.0090588246  -0.0097509948  0.0834270435  5.01e-13  [dec a2-2mu1=-0.0097509946]
@@ -174,13 +174,13 @@ TEX_TABLE_3_END
 
 ALL 18 EXACT-ENDPOINT THEOREM ROWS + 4 EXACT-ENDPOINT CLOSED 2D RECTANGLES + 11/11 ADVERSARIAL/REGRESSION CHECKS CERTIFIED!
 [kronos-gpu-telemetry] gpus=1 samples=75 sm_avg_pct=0.6 sm_max_pct=3.0 mem_avg_pct=0.0 mem_max_pct=0.0 power_avg_w=113.8 power_max_w=115.8 wall_ms=75112.0
-calistra-ship run: native PQ-QUIC h100-2x-2 exit 0 in 76363.76 ms (probe=137.58 ms, staged=1/1 files, zero Python, zero SSH, zero Podman)
+calistra-ship run: native PQ-QUIC H100x2-B exit 0 in 76363.76 ms (probe=137.58 ms, staged=1/1 files, zero Python, zero SSH, zero Podman)
 
 # Part 2. Full standalone C11 replay transcript and expected rejection tests.
 # The first export run is named 584f and the final run is named final584f.
 # The matching SHA-256 digests in Part 4 identify the same bytes in both runs.
 === ring_u15 ===
-calistra-ship run: Calistra::Build hubbard-thermo-csdp1-c11-verifier in 0.66 ms (graph=0.01ms dirty=0.05ms compile=0.00ms link=0.00ms | hit=1 compiled=0 patched=0) -> /build/calistra-build-state/fix-the-remaining-weak-hopping-hubbard-t-584f536c/bin/hubbard-thermo-csdp1-c11-verifier
+calistra-ship run: Calistra::Build hubbard-thermo-csdp1-c11-verifier in 0.66 ms (graph=0.01ms dirty=0.05ms compile=0.00ms link=0.00ms | hit=1 compiled=0 patched=0) -> bin/hubbard-thermo-csdp1-c11-verifier
 FAIL: Mode-2 lower bound (verifiedLo=0x1.cbeacd422691p-2 claimed=0x1.cbeacd4226911p-2)
 FAIL: corrupt CSDP1 header
 FAIL: corrupt CSDP1 header
@@ -191,9 +191,9 @@ PASS [C11 CSDP1-2RDM]: M=4 N=3 verifiedLo=0x1.cbeacd422691p-2 claimed=0x1.cbeacd
 PASS [C11 CSDP1-2RDM]: M=4 N=3 verifiedLo=0x1.cbeacd422691p-2 claimed=0x1.cbeacd422690fp-2 (aux=0x1.cbeacd4226911p-2, minMargin=0x1.57a3ad6146244p-162, time=3808.9 us)
 PASS [C11 CLAIM-TEST]: equality, adjacent binary64 claims and nonfinite claims checked
 PASS [C11 TAMPER-TEST]: perturbed diagonal entry cleanly REJECTED
-calistra-ship run: native PQ-QUIC h100-2x-2 exit 0 in 786.12 ms (probe=137.75 ms, staged=1/1 files, zero Python, zero SSH, zero Podman)
+calistra-ship run: native PQ-QUIC H100x2-B exit 0 in 786.12 ms (probe=137.75 ms, staged=1/1 files, zero Python, zero SSH, zero Podman)
 === ring_u30 ===
-calistra-ship run: Calistra::Build hubbard-thermo-csdp1-c11-verifier in 0.59 ms (graph=0.01ms dirty=0.06ms compile=0.00ms link=0.00ms | hit=1 compiled=0 patched=0) -> /build/calistra-build-state/fix-the-remaining-weak-hopping-hubbard-t-584f536c/bin/hubbard-thermo-csdp1-c11-verifier
+calistra-ship run: Calistra::Build hubbard-thermo-csdp1-c11-verifier in 0.59 ms (graph=0.01ms dirty=0.06ms compile=0.00ms link=0.00ms | hit=1 compiled=0 patched=0) -> bin/hubbard-thermo-csdp1-c11-verifier
 FAIL: Mode-2 lower bound (verifiedLo=0x1.f3a96bb0bf81fp-1 claimed=0x1.f3a96bb0bf82p-1)
 FAIL: corrupt CSDP1 header
 FAIL: corrupt CSDP1 header
@@ -204,42 +204,42 @@ PASS [C11 CSDP1-2RDM]: M=4 N=6 verifiedLo=0x1.f3a96bb0bf81fp-1 claimed=0x1.f3a96
 PASS [C11 CSDP1-2RDM]: M=4 N=6 verifiedLo=0x1.f3a96bb0bf81fp-1 claimed=0x1.f3a96bb0bf81ep-1 (aux=0x1.f3a96bb0bf82p-1, minMargin=0x1.0c9e84224ca8bp-163, time=3808.4 us)
 PASS [C11 CLAIM-TEST]: equality, adjacent binary64 claims and nonfinite claims checked
 PASS [C11 TAMPER-TEST]: perturbed diagonal entry cleanly REJECTED
-calistra-ship run: native PQ-QUIC h100-2x-2 exit 0 in 333.91 ms (probe=136.99 ms, staged=0/1 files, zero Python, zero SSH, zero Podman)
+calistra-ship run: native PQ-QUIC H100x2-B exit 0 in 333.91 ms (probe=136.99 ms, staged=0/1 files, zero Python, zero SSH, zero Podman)
 === 2r_u15 ===
-calistra-ship run: Calistra::Build hubbard-thermo-csdp1-c11-verifier in 0.86 ms (graph=0.00ms dirty=0.05ms compile=0.00ms link=0.00ms | hit=1 compiled=0 patched=0) -> /build/calistra-build-state/fix-the-remaining-weak-hopping-hubbard-t-584f536c/bin/hubbard-thermo-csdp1-c11-verifier
+calistra-ship run: Calistra::Build hubbard-thermo-csdp1-c11-verifier in 0.86 ms (graph=0.00ms dirty=0.05ms compile=0.00ms link=0.00ms | hit=1 compiled=0 patched=0) -> bin/hubbard-thermo-csdp1-c11-verifier
 FAIL: 2-RDM block 0 (order=1) failed C11 outward PSD
 PASS [C11 CSDP1-2RDM]: M=8 N=3 verifiedLo=0x1.cb768c683edc7p-2 claimed=0x1.cb768c683edc7p-2 (aux=0x1.cb768c683edc8p-2, minMargin=0x1.4c958c7898516p-15, time=36510976.0 us)
 PASS [C11 TAMPER-TEST]: perturbed diagonal entry cleanly REJECTED
 [kronos-gpu-telemetry] gpus=1 samples=38 sm_avg_pct=0.0 sm_max_pct=0.0 mem_avg_pct=0.0 mem_max_pct=0.0 power_avg_w=119.4 power_max_w=119.5 wall_ms=38219.6
-calistra-ship run: native PQ-QUIC h100-2x-2 exit 0 in 38531.99 ms (probe=136.86 ms, staged=0/1 files, zero Python, zero SSH, zero Podman)
+calistra-ship run: native PQ-QUIC H100x2-B exit 0 in 38531.99 ms (probe=136.86 ms, staged=0/1 files, zero Python, zero SSH, zero Podman)
 === 2r_u30 ===
-calistra-ship run: Calistra::Build hubbard-thermo-csdp1-c11-verifier in 1.87 ms (graph=0.07ms dirty=0.09ms compile=0.00ms link=0.02ms | hit=1 compiled=0 patched=0) -> /build/calistra-build-state/fix-the-remaining-weak-hopping-hubbard-t-584f536c/bin/hubbard-thermo-csdp1-c11-verifier
+calistra-ship run: Calistra::Build hubbard-thermo-csdp1-c11-verifier in 1.87 ms (graph=0.07ms dirty=0.09ms compile=0.00ms link=0.02ms | hit=1 compiled=0 patched=0) -> bin/hubbard-thermo-csdp1-c11-verifier
 FAIL: 2-RDM block 0 (order=1) failed C11 outward PSD
 PASS [C11 CSDP1-2RDM]: M=8 N=6 verifiedLo=0x1.f2ed39875f981p-1 claimed=0x1.f2ed39875f981p-1 (aux=0x1.f2ed39875f982p-1, minMargin=0x1.03aed739b413bp-14, time=38693534.0 us)
 PASS [C11 TAMPER-TEST]: perturbed diagonal entry cleanly REJECTED
 [kronos-gpu-telemetry] gpus=1 samples=40 sm_avg_pct=0.0 sm_max_pct=0.0 mem_avg_pct=0.0 mem_max_pct=0.0 power_avg_w=119.4 power_max_w=119.4 wall_ms=40430.3
-calistra-ship run: native PQ-QUIC h100-2x-2 exit 0 in 40738.01 ms (probe=136.52 ms, staged=0/1 files, zero Python, zero SSH, zero Podman)
+calistra-ship run: native PQ-QUIC H100x2-B exit 0 in 40738.01 ms (probe=136.52 ms, staged=0/1 files, zero Python, zero SSH, zero Podman)
 === 2r_sym2b ===
-calistra-ship run: Calistra::Build hubbard-thermo-csdp1-c11-verifier in 0.49 ms (graph=0.01ms dirty=0.06ms compile=0.00ms link=0.00ms | hit=1 compiled=0 patched=0) -> /build/calistra-build-state/fix-the-remaining-weak-hopping-hubbard-t-584f536c/bin/hubbard-thermo-csdp1-c11-verifier
+calistra-ship run: Calistra::Build hubbard-thermo-csdp1-c11-verifier in 0.49 ms (graph=0.01ms dirty=0.06ms compile=0.00ms link=0.00ms | hit=1 compiled=0 patched=0) -> bin/hubbard-thermo-csdp1-c11-verifier
 FAIL: 2-RDM block 0 (order=1) failed C11 outward PSD
 PASS [C11 CSDP1-2RDM]: M=8 N=6 verifiedLo=0x1.f2c5b3609adcfp-1 claimed=0x1.f2c5b3609adcfp-1 (aux=0x1.f2c5b3609addp-1, minMargin=0x1.2724e97dab5a1p-13, time=29166578.4 us)
 PASS [C11 TAMPER-TEST]: perturbed diagonal entry cleanly REJECTED
 [kronos-gpu-telemetry] gpus=1 samples=31 sm_avg_pct=0.0 sm_max_pct=0.0 mem_avg_pct=0.0 mem_max_pct=0.0 power_avg_w=119.4 power_max_w=119.4 wall_ms=30728.8
-calistra-ship run: native PQ-QUIC h100-2x-2 exit 0 in 31039.23 ms (probe=137.56 ms, staged=0/1 files, zero Python, zero SSH, zero Podman)
+calistra-ship run: native PQ-QUIC H100x2-B exit 0 in 31039.23 ms (probe=137.56 ms, staged=0/1 files, zero Python, zero SSH, zero Podman)
 
 # Part 3. Result lines from the native C++ replay, then its independent header tests.
 # The last six commands used copies of the original ring_u15 payload with the listed claims.
-VERIFY /tmp/calistra_htpub_final584f_ring_u15.csdp1: PASS | mode=2 claimed=0x1.cbeacd422691p-2 verifiedLo=0x1.cbeacd422691p-2 minMargin=5.015e-13 maxResid=0.000e+00 time=1948.6 us
-VERIFY /tmp/calistra_htpub_final584f_ring_u30.csdp1: PASS | mode=2 claimed=0x1.f3a96bb0bf81fp-1 verifiedLo=0x1.f3a96bb0bf81fp-1 minMargin=5.030e-13 maxResid=0.000e+00 time=1935.9 us
-VERIFY /tmp/calistra_htpub_final584f_2r_u15.csdp1: PASS | mode=2 claimed=0x1.cb768c683edc7p-2 verifiedLo=0x1.cb768c683edc7p-2 minMargin=6.624e-01 maxResid=0.000e+00 time=34742378.5 us
-VERIFY /tmp/calistra_htpub_final584f_2r_u30.csdp1: PASS | mode=2 claimed=0x1.f2ed39875f981p-1 verifiedLo=0x1.f2ed39875f981p-1 minMargin=5.169e-01 maxResid=0.000e+00 time=35155412.4 us
-VERIFY /tmp/calistra_htpub_final584f_2r_sym2b.csdp1: PASS | mode=2 claimed=0x1.f2c5b3609adcfp-1 verifiedLo=0x1.f2c5b3609adcfp-1 minMargin=5.169e-01 maxResid=0.000e+00 time=36085200.1 us
-VERIFY /tmp/calistra_htpub_claim584f-equal.csdp1: PASS | mode=2 claimed=0x1.cbeacd422691p-2 verifiedLo=0x1.cbeacd422691p-2 minMargin=5.015e-13 maxResid=0.000e+00 time=1944.4 us
-VERIFY /tmp/calistra_htpub_claim584f-lower.csdp1: PASS | mode=2 claimed=0x1.cbeacd422690fp-2 verifiedLo=0x1.cbeacd422691p-2 minMargin=5.015e-13 maxResid=0.000e+00 time=1945.6 us
-VERIFY /tmp/calistra_htpub_claim584f-higher.csdp1: FAIL | mode=2 claimed=0x1.cbeacd4226911p-2 verifiedLo=0x1.cbeacd422691p-2 minMargin=5.015e-13 maxResid=0.000e+00 time=0.0 us
-VERIFY /tmp/calistra_htpub_claim584f-nan.csdp1: FAIL | mode=2 claimed=nan verifiedLo=0x1.cbeacd422691p-2 minMargin=5.015e-13 maxResid=0.000e+00 time=0.0 us
-VERIFY /tmp/calistra_htpub_claim584f-pinf.csdp1: FAIL | mode=2 claimed=inf verifiedLo=0x1.cbeacd422691p-2 minMargin=5.015e-13 maxResid=0.000e+00 time=0.0 us
-VERIFY /tmp/calistra_htpub_claim584f-ninf.csdp1: FAIL | mode=2 claimed=-inf verifiedLo=0x1.cbeacd422691p-2 minMargin=5.015e-13 maxResid=0.000e+00 time=0.0 us
+VERIFY scratch/run-htpub_final584f_ring_u15.csdp1: PASS | mode=2 claimed=0x1.cbeacd422691p-2 verifiedLo=0x1.cbeacd422691p-2 minMargin=5.015e-13 maxResid=0.000e+00 time=1948.6 us
+VERIFY scratch/run-htpub_final584f_ring_u30.csdp1: PASS | mode=2 claimed=0x1.f3a96bb0bf81fp-1 verifiedLo=0x1.f3a96bb0bf81fp-1 minMargin=5.030e-13 maxResid=0.000e+00 time=1935.9 us
+VERIFY scratch/run-htpub_final584f_2r_u15.csdp1: PASS | mode=2 claimed=0x1.cb768c683edc7p-2 verifiedLo=0x1.cb768c683edc7p-2 minMargin=6.624e-01 maxResid=0.000e+00 time=34742378.5 us
+VERIFY scratch/run-htpub_final584f_2r_u30.csdp1: PASS | mode=2 claimed=0x1.f2ed39875f981p-1 verifiedLo=0x1.f2ed39875f981p-1 minMargin=5.169e-01 maxResid=0.000e+00 time=35155412.4 us
+VERIFY scratch/run-htpub_final584f_2r_sym2b.csdp1: PASS | mode=2 claimed=0x1.f2c5b3609adcfp-1 verifiedLo=0x1.f2c5b3609adcfp-1 minMargin=5.169e-01 maxResid=0.000e+00 time=36085200.1 us
+VERIFY scratch/run-htpub_claim584f-equal.csdp1: PASS | mode=2 claimed=0x1.cbeacd422691p-2 verifiedLo=0x1.cbeacd422691p-2 minMargin=5.015e-13 maxResid=0.000e+00 time=1944.4 us
+VERIFY scratch/run-htpub_claim584f-lower.csdp1: PASS | mode=2 claimed=0x1.cbeacd422690fp-2 verifiedLo=0x1.cbeacd422691p-2 minMargin=5.015e-13 maxResid=0.000e+00 time=1945.6 us
+VERIFY scratch/run-htpub_claim584f-higher.csdp1: FAIL | mode=2 claimed=0x1.cbeacd4226911p-2 verifiedLo=0x1.cbeacd422691p-2 minMargin=5.015e-13 maxResid=0.000e+00 time=0.0 us
+VERIFY scratch/run-htpub_claim584f-nan.csdp1: FAIL | mode=2 claimed=nan verifiedLo=0x1.cbeacd422691p-2 minMargin=5.015e-13 maxResid=0.000e+00 time=0.0 us
+VERIFY scratch/run-htpub_claim584f-pinf.csdp1: FAIL | mode=2 claimed=inf verifiedLo=0x1.cbeacd422691p-2 minMargin=5.015e-13 maxResid=0.000e+00 time=0.0 us
+VERIFY scratch/run-htpub_claim584f-ninf.csdp1: FAIL | mode=2 claimed=-inf verifiedLo=0x1.cbeacd422691p-2 minMargin=5.015e-13 maxResid=0.000e+00 time=0.0 us
 
 # Part 4. SHA-256 for the two export runs, followed by the independent table audit.
 bd2a4d6839dfd5cfc8dc080466831f679758aebbaa133b2b25907f633e0e5f85  calistra_htpub_584f_2r_sym2b.csdp1
@@ -259,7 +259,7 @@ Every printed cell of Tables 1-4 agrees with the matching generated row, includi
 Table 5 agrees with the five original C11 replays, including the exact hexadecimal endpoints and all twelve decimal places rounded downward.
 The five archive header claims and payload constants have the stated one-step separation.
 
-# Both PDFs were built in three LaTeX passes on calistra-builder. The final logs had
+# Both PDFs were built in three LaTeX passes on build-host. The final logs had
 # zero overfull boxes and zero unresolved references. All 7 main and 39 supplement
 # pages were rendered for inspection. The final PDF SHA-256 digests were
 # 033d10be20a35e32deb32f5fa1793f321aeb0b4dae817f635308e2a7c6f9cc11  Certified-FlatBand-Cooper-Pairing.pdf

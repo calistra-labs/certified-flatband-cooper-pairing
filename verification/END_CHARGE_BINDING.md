@@ -293,7 +293,7 @@ Every accepted face, denominator, budget and sign is checked outward.
 The extra odd penalty is confined to the unmarked blocks. The original
 18-row mode retains its original penalties.
 
-On 2026-12-12 the native CPU run on `zen5-1` exited zero. Here are the
+On 2026-12-12 the native CPU run on `CPU-A` exited zero. Here are the
 witness and bounds as printed. The decimal witness entries are round-trip
 representations of binary64 values. The test margin is internal to the
 positive-definiteness algorithm. It has no interpretation as a physical eigenvalue bound.

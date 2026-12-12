@@ -649,7 +649,7 @@ rotated remainder can be retained with its sign. The three
 strict tail comparisons are independent of the slack in the form
 budget.
 
-The 2026-12-12 regression on `zen5-96` exited zero. It reproduced
+The 2026-12-12 regression on `CPU-D` exited zero. It reproduced
 both earlier margins, all 18 original rows and the four rectangles.
 All 11 original adversarial checks passed. Selected output follows.
 The displayed diagnostics identify the run. The QDI comparisons
